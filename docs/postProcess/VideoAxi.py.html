@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -422,49 +423,40 @@
                     </a>
                 </div>
                 
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co">#!/usr/bin/env python3</span></span>
+                <div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb1-1"><span class="co">#!/usr/bin/env python3</span></span>
 <span id="cb1-2"><span class="co"># -*- coding: utf-8 -*-</span></span></code></pre></div></div>
-                <h1 id="viscoelastic-visualization-tool">Viscoelastic
-                Visualization Tool</h1>
-                <p>This script processes and visualizes fluid dynamics
-                simulation data, particularly focused on droplet impact
-                and deformable soft matter like liquid drops, sheets,
-                and bubbles. It extracts interface positions and scalar
-                field data from simulation files and creates
-                visualizations showing physical quantities like strain
-                rates and stresses.</p>
-                <p>The script is designed to process multiple simulation
-                snapshots in parallel, extracting data using external
-                executables and generating visualizations with proper
-                colormaps, scales, and mathematical labels.</p>
-                <p>Features: - Extracts fluid interfaces and scalar
-                fields from simulation files - Generates visualizations
-                with proper colormaps and mathematical labels -
-                Processes multiple timesteps in parallel using
-                multiprocessing - Configurable via command-line
-                arguments for different simulation cases - Creates
-                publication-quality figures with LaTeX-rendered
-                mathematical expressions</p>
-                <p>Usage: python fluid_vis.py [options]</p>
-                <p>Command-line Arguments: –CPUs Number of CPUs to use
-                for parallel processing (default: all available) –nGFS
-                Number of restart files to process (default: 550) –ZMAX
-                Maximum Z coordinate for visualization (default: 4.0)
-                –RMAX Maximum R coordinate for visualization (default:
-                2.0) –ZMIN Minimum Z coordinate for visualization
-                (default: -4.0) –caseToProcess Path to simulation case
-                directory (default: ‘../simulationCases/dropImpact’)
-                –folderToSave Directory to save visualization images
-                (default: ‘dropImpact’)</p>
-                <p>Dependencies: External executables: getFacet2D,
-                getData-elastic-scalar2D Python libraries: numpy,
-                matplotlib, subprocess, multiprocessing</p>
-                <p>Author: Vatsal Sanjay Email: vatsalsanjay@gmail.com
-                Affiliation: Physics of Fluids Last updated: Jul 24,
-                2024</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<h1 id="viscoelastic-visualization-tool">Viscoelastic Visualization
+Tool</h1>
+<p>This script processes and visualizes fluid dynamics simulation data,
+particularly focused on droplet impact and deformable soft matter like
+liquid drops, sheets, and bubbles. It extracts interface positions and
+scalar field data from simulation files and creates visualizations
+showing physical quantities like strain rates and stresses.</p>
+<p>The script is designed to process multiple simulation snapshots in
+parallel, extracting data using external executables and generating
+visualizations with proper colormaps, scales, and mathematical
+labels.</p>
+<p>Features: - Extracts fluid interfaces and scalar fields from
+simulation files - Generates visualizations with proper colormaps and
+mathematical labels - Processes multiple timesteps in parallel using
+multiprocessing - Configurable via command-line arguments for different
+simulation cases - Creates publication-quality figures with
+LaTeX-rendered mathematical expressions</p>
+<p>Usage: python fluid_vis.py [options]</p>
+<p>Command-line Arguments: –CPUs Number of CPUs to use for parallel
+processing (default: all available) –nGFS Number of restart files to
+process (default: 550) –ZMAX Maximum Z coordinate for visualization
+(default: 4.0) –RMAX Maximum R coordinate for visualization (default:
+2.0) –ZMIN Minimum Z coordinate for visualization (default: -4.0)
+–caseToProcess Path to simulation case directory (default:
+‘../simulationCases/dropImpact’) –folderToSave Directory to save
+visualization images (default: ‘dropImpact’)</p>
+<p>Dependencies: External executables: getFacet2D,
+getData-elastic-scalar2D Python libraries: numpy, matplotlib,
+subprocess, multiprocessing</p>
+<p>Author: Vatsal Sanjay Email: vatsalsanjay@gmail.com Affiliation:
+Physics of Fluids Last updated: Jul 24, 2024</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb2-1"><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb2-2"><span class="im">import</span> os</span>
 <span id="cb2-3"><span class="im">import</span> subprocess <span class="im">as</span> sp</span>
 <span id="cb2-4"><span class="im">import</span> matplotlib</span>
@@ -476,39 +468,36 @@
 <span id="cb2-10"><span class="im">import</span> argparse</span>
 <span id="cb2-11"></span>
 <span id="cb2-12"><span class="im">import</span> matplotlib.colors <span class="im">as</span> mcolors</span>
-<span id="cb2-13">custom_colors <span class="op">=</span> [<span class="st">&quot;white&quot;</span>, <span class="st">&quot;#DA8A67&quot;</span>, <span class="st">&quot;#A0522D&quot;</span>, <span class="st">&quot;#400000&quot;</span>]</span>
-<span id="cb2-14">custom_cmap <span class="op">=</span> mcolors.LinearSegmentedColormap.from_list(<span class="st">&quot;custom_hot&quot;</span>, custom_colors)</span>
+<span id="cb2-13">custom_colors <span class="op">=</span> [<span class="st">"white"</span>, <span class="st">"#DA8A67"</span>, <span class="st">"#A0522D"</span>, <span class="st">"#400000"</span>]</span>
+<span id="cb2-14">custom_cmap <span class="op">=</span> mcolors.LinearSegmentedColormap.from_list(<span class="st">"custom_hot"</span>, custom_colors)</span>
 <span id="cb2-15"></span>
 <span id="cb2-16"><span class="co"># Configure matplotlib for publication-quality figures with LaTeX rendering</span></span>
-<span id="cb2-17">matplotlib.rcParams[<span class="st">&#39;font.family&#39;</span>] <span class="op">=</span> <span class="st">&#39;serif&#39;</span></span>
-<span id="cb2-18">matplotlib.rcParams[<span class="st">&#39;text.usetex&#39;</span>] <span class="op">=</span> <span class="va">True</span></span>
-<span id="cb2-19">matplotlib.rcParams[<span class="st">&#39;text.latex.preamble&#39;</span>] <span class="op">=</span> <span class="vs">r&#39;</span><span class="er">\</span><span class="vs">usepackage{amsmath}&#39;</span></span>
+<span id="cb2-17">matplotlib.rcParams[<span class="st">'font.family'</span>] <span class="op">=</span> <span class="st">'serif'</span></span>
+<span id="cb2-18">matplotlib.rcParams[<span class="st">'text.usetex'</span>] <span class="op">=</span> <span class="va">True</span></span>
+<span id="cb2-19">matplotlib.rcParams[<span class="st">'text.latex.preamble'</span>] <span class="op">=</span> <span class="vs">r'</span><span class="er">\</span><span class="vs">usepackage{amsmath}'</span></span>
 <span id="cb2-20"></span>
-<span id="cb2-21"><span class="kw">def</span> gettingFacets(filename, includeCoat<span class="op">=</span><span class="st">&#39;true&#39;</span>):</span></code></pre></div></div>
-                <p>Extract interface positions (facets) from simulation
-                files.</p>
-                <p>Args: filename (str): Path to simulation snapshot
-                file includeCoat (str, optional): Whether to include
-                coating layer. Defaults to ‘true’.</p>
-                <p>Returns: list: List of line segments defining fluid
-                interfaces</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb3-1">    exe <span class="op">=</span> [<span class="st">&quot;./getFacet2D&quot;</span>, filename, includeCoat]</span>
+<span id="cb2-21"><span class="kw">def</span> gettingFacets(filename, includeCoat<span class="op">=</span><span class="st">'true'</span>):</span></code></pre></div></div>
+<p>Extract interface positions (facets) from simulation files.</p>
+<p>Args: filename (str): Path to simulation snapshot file includeCoat
+(str, optional): Whether to include coating layer. Defaults to
+‘true’.</p>
+<p>Returns: list: List of line segments defining fluid interfaces</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb3-1">    exe <span class="op">=</span> [<span class="st">"./getFacet2D"</span>, filename, includeCoat]</span>
 <span id="cb3-2">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb3-3">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb3-4">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb3-5">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb3-4">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb3-5">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb3-6">    segs <span class="op">=</span> []</span>
 <span id="cb3-7">    skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb3-8">    <span class="cf">if</span> (<span class="bu">len</span>(temp2) <span class="op">&gt;</span> <span class="fl">1e2</span>):</span>
 <span id="cb3-9">        <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb3-10">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb3-11">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb3-10">            temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb3-11">            <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb3-12">                skip <span class="op">=</span> <span class="va">False</span></span>
 <span id="cb3-13">                <span class="cf">pass</span></span>
 <span id="cb3-14">            <span class="cf">else</span>:</span>
 <span id="cb3-15">                <span class="cf">if</span> <span class="kw">not</span> skip:</span>
-<span id="cb3-16">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">&quot; &quot;</span>)</span>
+<span id="cb3-16">                    temp4 <span class="op">=</span> temp2[n1<span class="op">+</span><span class="dv">1</span>].split(<span class="st">" "</span>)</span>
 <span id="cb3-17">                    r1, z1 <span class="op">=</span> np.array([<span class="bu">float</span>(temp3[<span class="dv">1</span>]), <span class="bu">float</span>(temp3[<span class="dv">0</span>])])</span>
 <span id="cb3-18">                    r2, z2 <span class="op">=</span> np.array([<span class="bu">float</span>(temp4[<span class="dv">1</span>]), <span class="bu">float</span>(temp4[<span class="dv">0</span>])])</span>
 <span id="cb3-19">                    segs.append(((r1, z1),(r2, z2)))</span>
@@ -517,25 +506,23 @@
 <span id="cb3-22">    <span class="cf">return</span> segs</span>
 <span id="cb3-23"></span>
 <span id="cb3-24"><span class="kw">def</span> gettingfield(filename, zmin, zmax, rmax, nr):</span></code></pre></div></div>
-                <p>Extract scalar field data from simulation files.</p>
-                <p>Args: filename (str): Path to simulation snapshot
-                file zmin (float): Minimum Z coordinate zmax (float):
-                Maximum Z coordinate rmax (float): Maximum R coordinate
-                nr (int): Number of grid points in R direction</p>
-                <p>Returns: tuple: (R, Z, D2, vel, taup, nz) arrays of
-                coordinates and field values</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb4-1">    exe <span class="op">=</span> [<span class="st">&quot;./getData-elastic-scalar2D&quot;</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(<span class="dv">0</span>), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr)]</span>
+<p>Extract scalar field data from simulation files.</p>
+<p>Args: filename (str): Path to simulation snapshot file zmin (float):
+Minimum Z coordinate zmax (float): Maximum Z coordinate rmax (float):
+Maximum R coordinate nr (int): Number of grid points in R direction</p>
+<p>Returns: tuple: (R, Z, D2, vel, taup, nz) arrays of coordinates and
+field values</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb4-1">    exe <span class="op">=</span> [<span class="st">"./getData-elastic-scalar2D"</span>, filename, <span class="bu">str</span>(zmin), <span class="bu">str</span>(<span class="dv">0</span>), <span class="bu">str</span>(zmax), <span class="bu">str</span>(rmax), <span class="bu">str</span>(nr)]</span>
 <span id="cb4-2">    p <span class="op">=</span> sp.Popen(exe, stdout<span class="op">=</span>sp.PIPE, stderr<span class="op">=</span>sp.PIPE)</span>
 <span id="cb4-3">    stdout, stderr <span class="op">=</span> p.communicate()</span>
-<span id="cb4-4">    temp1 <span class="op">=</span> stderr.decode(<span class="st">&quot;utf-8&quot;</span>)</span>
-<span id="cb4-5">    temp2 <span class="op">=</span> temp1.split(<span class="st">&quot;</span><span class="ch">\n</span><span class="st">&quot;</span>)</span>
+<span id="cb4-4">    temp1 <span class="op">=</span> stderr.decode(<span class="st">"utf-8"</span>)</span>
+<span id="cb4-5">    temp2 <span class="op">=</span> temp1.split(<span class="st">"</span><span class="ch">\n</span><span class="st">"</span>)</span>
 <span id="cb4-6">    <span class="co"># print(temp2) #debugging</span></span>
 <span id="cb4-7">    Rtemp, Ztemp, D2temp, veltemp, taupTemp  <span class="op">=</span> [],[],[],[],[]</span>
 <span id="cb4-8"></span>
 <span id="cb4-9">    <span class="cf">for</span> n1 <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(temp2)):</span>
-<span id="cb4-10">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">&quot; &quot;</span>)</span>
-<span id="cb4-11">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">&#39;&#39;</span>]:</span>
+<span id="cb4-10">        temp3 <span class="op">=</span> temp2[n1].split(<span class="st">" "</span>)</span>
+<span id="cb4-11">        <span class="cf">if</span> temp3 <span class="op">==</span> [<span class="st">''</span>]:</span>
 <span id="cb4-12">            <span class="cf">pass</span></span>
 <span id="cb4-13">        <span class="cf">else</span>:</span>
 <span id="cb4-14">            Ztemp.append(<span class="bu">float</span>(temp3[<span class="dv">0</span>]))</span>
@@ -551,8 +538,8 @@
 <span id="cb4-24">    taup <span class="op">=</span> np.asarray(taupTemp)</span>
 <span id="cb4-25">    nz <span class="op">=</span> <span class="bu">int</span>(<span class="bu">len</span>(Z)<span class="op">/</span>nr)</span>
 <span id="cb4-26"></span>
-<span id="cb4-27">    <span class="co"># print(&quot;nr is %d %d&quot; % (nr, len(R))) # debugging</span></span>
-<span id="cb4-28">    <span class="bu">print</span>(<span class="st">&quot;nz is </span><span class="sc">%d</span><span class="st">&quot;</span> <span class="op">%</span> nz)</span>
+<span id="cb4-27">    <span class="co"># print("nr is %d %d" % (nr, len(R))) # debugging</span></span>
+<span id="cb4-28">    <span class="bu">print</span>(<span class="st">"nz is </span><span class="sc">%d</span><span class="st">"</span> <span class="op">%</span> nz)</span>
 <span id="cb4-29"></span>
 <span id="cb4-30">    R.resize((nz, nr))</span>
 <span id="cb4-31">    Z.resize((nz, nr))</span>
@@ -564,34 +551,31 @@
 <span id="cb4-37"><span class="co"># ----------------------------------------------------------------------------------------------------------------------</span></span>
 <span id="cb4-38"></span>
 <span id="cb4-39"><span class="kw">def</span> process_timestep(ti, folder, nGFS, GridsPerR, rmin, rmax, zmin, zmax, lw, caseToProcess):</span></code></pre></div></div>
-                <p>Process a single timestep from simulation data and
-                generate visualization.</p>
-                <p>Args: ti (int): Timestep index folder (str):
-                Directory to save output images nGFS (int): Total number
-                of timesteps GridsPerR (int): Grid points per unit
-                length in R direction rmin (float): Minimum R coordinate
-                rmax (float): Maximum R coordinate zmin (float): Minimum
-                Z coordinate zmax (float): Maximum Z coordinate lw
-                (float): Line width for plot elements caseToProcess
-                (str): Path to simulation case directory</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb5-1">    t <span class="op">=</span> <span class="fl">0.01</span> <span class="op">*</span> ti</span>
-<span id="cb5-2">    place <span class="op">=</span> <span class="ss">f&quot;</span><span class="sc">{</span>caseToProcess<span class="sc">}</span><span class="ss">/intermediate/snapshot-</span><span class="sc">{</span>t<span class="sc">:.4f}</span><span class="ss">&quot;</span></span>
-<span id="cb5-3">    name <span class="op">=</span> <span class="ss">f&quot;</span><span class="sc">{</span>folder<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">int</span>(t<span class="op">*</span><span class="dv">1000</span>)<span class="sc">:08d}</span><span class="ss">.png&quot;</span></span>
+<p>Process a single timestep from simulation data and generate
+visualization.</p>
+<p>Args: ti (int): Timestep index folder (str): Directory to save output
+images nGFS (int): Total number of timesteps GridsPerR (int): Grid
+points per unit length in R direction rmin (float): Minimum R coordinate
+rmax (float): Maximum R coordinate zmin (float): Minimum Z coordinate
+zmax (float): Maximum Z coordinate lw (float): Line width for plot
+elements caseToProcess (str): Path to simulation case directory</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb5-1">    t <span class="op">=</span> <span class="fl">0.01</span> <span class="op">*</span> ti</span>
+<span id="cb5-2">    place <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>caseToProcess<span class="sc">}</span><span class="ss">/intermediate/snapshot-</span><span class="sc">{</span>t<span class="sc">:.4f}</span><span class="ss">"</span></span>
+<span id="cb5-3">    name <span class="op">=</span> <span class="ss">f"</span><span class="sc">{</span>folder<span class="sc">}</span><span class="ss">/</span><span class="sc">{</span><span class="bu">int</span>(t<span class="op">*</span><span class="dv">1000</span>)<span class="sc">:08d}</span><span class="ss">.png"</span></span>
 <span id="cb5-4"></span>
 <span id="cb5-5">    <span class="cf">if</span> <span class="kw">not</span> os.path.exists(place):</span>
-<span id="cb5-6">        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>place<span class="sc">}</span><span class="ss"> File not found!&quot;</span>)</span>
+<span id="cb5-6">        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>place<span class="sc">}</span><span class="ss"> File not found!"</span>)</span>
 <span id="cb5-7">        <span class="cf">return</span></span>
 <span id="cb5-8"></span>
 <span id="cb5-9">    <span class="cf">if</span> os.path.exists(name):</span>
-<span id="cb5-10">        <span class="bu">print</span>(<span class="ss">f&quot;</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> Image present!&quot;</span>)</span>
+<span id="cb5-10">        <span class="bu">print</span>(<span class="ss">f"</span><span class="sc">{</span>name<span class="sc">}</span><span class="ss"> Image present!"</span>)</span>
 <span id="cb5-11">        <span class="cf">return</span></span>
 <span id="cb5-12"></span>
 <span id="cb5-13">    segs1 <span class="op">=</span> gettingFacets(place)</span>
-<span id="cb5-14">    segs2 <span class="op">=</span> gettingFacets(place, <span class="st">&#39;false&#39;</span>)</span>
+<span id="cb5-14">    segs2 <span class="op">=</span> gettingFacets(place, <span class="st">'false'</span>)</span>
 <span id="cb5-15"></span>
 <span id="cb5-16">    <span class="cf">if</span> <span class="kw">not</span> segs1 <span class="kw">and</span> <span class="kw">not</span> segs2:</span>
-<span id="cb5-17">        <span class="bu">print</span>(<span class="ss">f&quot;Problem in the available file </span><span class="sc">{</span>place<span class="sc">}</span><span class="ss">&quot;</span>)</span>
+<span id="cb5-17">        <span class="bu">print</span>(<span class="ss">f"Problem in the available file </span><span class="sc">{</span>place<span class="sc">}</span><span class="ss">"</span>)</span>
 <span id="cb5-18">        <span class="cf">return</span></span>
 <span id="cb5-19"></span>
 <span id="cb5-20">    nr <span class="op">=</span> <span class="bu">int</span>(GridsPerR <span class="op">*</span> rmax)</span>
@@ -604,75 +588,74 @@
 <span id="cb5-27">    fig.set_size_inches(<span class="fl">19.20</span>, <span class="fl">10.80</span>)</span>
 <span id="cb5-28"></span>
 <span id="cb5-29">    <span class="co"># Draw domain boundaries</span></span>
-<span id="cb5-30">    ax.plot([<span class="dv">0</span>, <span class="dv">0</span>], [zmin, zmax], <span class="st">&#39;-.&#39;</span>, color<span class="op">=</span><span class="st">&#39;grey&#39;</span>, linewidth<span class="op">=</span>lw)</span>
-<span id="cb5-31">    ax.plot([rmin, rmin], [zmin, zmax], <span class="st">&#39;-&#39;</span>, color<span class="op">=</span><span class="st">&#39;black&#39;</span>, linewidth<span class="op">=</span>lw)</span>
-<span id="cb5-32">    ax.plot([rmin, rmax], [zmin, zmin], <span class="st">&#39;-&#39;</span>, color<span class="op">=</span><span class="st">&#39;black&#39;</span>, linewidth<span class="op">=</span>lw)</span>
-<span id="cb5-33">    ax.plot([rmin, rmax], [zmax, zmax], <span class="st">&#39;-&#39;</span>, color<span class="op">=</span><span class="st">&#39;black&#39;</span>, linewidth<span class="op">=</span>lw)</span>
-<span id="cb5-34">    ax.plot([rmax, rmax], [zmin, zmax], <span class="st">&#39;-&#39;</span>, color<span class="op">=</span><span class="st">&#39;black&#39;</span>, linewidth<span class="op">=</span>lw)</span>
+<span id="cb5-30">    ax.plot([<span class="dv">0</span>, <span class="dv">0</span>], [zmin, zmax], <span class="st">'-.'</span>, color<span class="op">=</span><span class="st">'grey'</span>, linewidth<span class="op">=</span>lw)</span>
+<span id="cb5-31">    ax.plot([rmin, rmin], [zmin, zmax], <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span>lw)</span>
+<span id="cb5-32">    ax.plot([rmin, rmax], [zmin, zmin], <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span>lw)</span>
+<span id="cb5-33">    ax.plot([rmin, rmax], [zmax, zmax], <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span>lw)</span>
+<span id="cb5-34">    ax.plot([rmax, rmax], [zmin, zmax], <span class="st">'-'</span>, color<span class="op">=</span><span class="st">'black'</span>, linewidth<span class="op">=</span>lw)</span>
 <span id="cb5-35"></span>
 <span id="cb5-36">    <span class="co"># Add fluid interfaces</span></span>
-<span id="cb5-37">    line_segments <span class="op">=</span> LineCollection(segs2, linewidths<span class="op">=</span><span class="dv">4</span>, colors<span class="op">=</span><span class="st">&#39;green&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;solid&#39;</span>)</span>
+<span id="cb5-37">    line_segments <span class="op">=</span> LineCollection(segs2, linewidths<span class="op">=</span><span class="dv">4</span>, colors<span class="op">=</span><span class="st">'green'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
 <span id="cb5-38">    ax.add_collection(line_segments)</span>
-<span id="cb5-39">    line_segments <span class="op">=</span> LineCollection(segs1, linewidths<span class="op">=</span><span class="dv">4</span>, colors<span class="op">=</span><span class="st">&#39;blue&#39;</span>, linestyle<span class="op">=</span><span class="st">&#39;solid&#39;</span>)</span>
+<span id="cb5-39">    line_segments <span class="op">=</span> LineCollection(segs1, linewidths<span class="op">=</span><span class="dv">4</span>, colors<span class="op">=</span><span class="st">'blue'</span>, linestyle<span class="op">=</span><span class="st">'solid'</span>)</span>
 <span id="cb5-40">    ax.add_collection(line_segments)</span>
 <span id="cb5-41"></span>
 <span id="cb5-42">    <span class="co"># Plot scalar fields with colormaps</span></span>
-<span id="cb5-43">    cntrl1 <span class="op">=</span> ax.imshow(taus, cmap<span class="op">=</span><span class="st">&quot;hot_r&quot;</span>, interpolation<span class="op">=</span><span class="st">&#39;Bilinear&#39;</span>, origin<span class="op">=</span><span class="st">&#39;lower&#39;</span>, </span>
+<span id="cb5-43">    cntrl1 <span class="op">=</span> ax.imshow(taus, cmap<span class="op">=</span><span class="st">"hot_r"</span>, interpolation<span class="op">=</span><span class="st">'Bilinear'</span>, origin<span class="op">=</span><span class="st">'lower'</span>, </span>
 <span id="cb5-44">                      extent<span class="op">=</span>[<span class="op">-</span>rminp, <span class="op">-</span>rmaxp, zminp, zmaxp], vmax<span class="op">=</span><span class="fl">2.0</span>, vmin<span class="op">=-</span><span class="fl">3.0</span>)</span>
 <span id="cb5-45"></span>
 <span id="cb5-46">    <span class="co"># </span><span class="al">TODO</span><span class="co">: fixme the colorbar bounds for taup must be set manually based on the simulated case.</span></span>
-<span id="cb5-47">    cntrl2 <span class="op">=</span> ax.imshow(taup, interpolation<span class="op">=</span><span class="st">&#39;Bilinear&#39;</span>, cmap<span class="op">=</span>custom_cmap, origin<span class="op">=</span><span class="st">&#39;lower&#39;</span>, </span>
+<span id="cb5-47">    cntrl2 <span class="op">=</span> ax.imshow(taup, interpolation<span class="op">=</span><span class="st">'Bilinear'</span>, cmap<span class="op">=</span>custom_cmap, origin<span class="op">=</span><span class="st">'lower'</span>, </span>
 <span id="cb5-48">                      extent<span class="op">=</span>[rminp, rmaxp, zminp, zmaxp], vmax<span class="op">=</span><span class="fl">2.0</span>, vmin<span class="op">=-</span><span class="fl">3.0</span>)</span>
 <span id="cb5-49"></span>
 <span id="cb5-50">    <span class="co"># Set plot properties</span></span>
-<span id="cb5-51">    ax.set_aspect(<span class="st">&#39;equal&#39;</span>)</span>
+<span id="cb5-51">    ax.set_aspect(<span class="st">'equal'</span>)</span>
 <span id="cb5-52">    ax.set_xlim(rmin, rmax)</span>
 <span id="cb5-53">    ax.set_ylim(zmin, zmax)</span>
-<span id="cb5-54">    ax.set_title(<span class="ss">f&#39;$t/</span><span class="ch">\\</span><span class="ss">tau_</span><span class="ch">\\</span><span class="ss">gamma$ = </span><span class="sc">{</span>t<span class="sc">:4.3f}</span><span class="ss">&#39;</span>, fontsize<span class="op">=</span>TickLabel)</span>
+<span id="cb5-54">    ax.set_title(<span class="ss">f'$t/</span><span class="ch">\\</span><span class="ss">tau_</span><span class="ch">\\</span><span class="ss">gamma$ = </span><span class="sc">{</span>t<span class="sc">:4.3f}</span><span class="ss">'</span>, fontsize<span class="op">=</span>TickLabel)</span>
 <span id="cb5-55"></span>
 <span id="cb5-56">    <span class="co"># Add colorbars</span></span>
 <span id="cb5-57">    l, b, w, h <span class="op">=</span> ax.get_position().bounds</span>
 <span id="cb5-58">    <span class="co"># Left colorbar</span></span>
 <span id="cb5-59">    cb1 <span class="op">=</span> fig.add_axes([l<span class="op">-</span><span class="fl">0.04</span>, b, <span class="fl">0.03</span>, h])</span>
-<span id="cb5-60">    c1 <span class="op">=</span> plt.colorbar(cntrl1, cax<span class="op">=</span>cb1, orientation<span class="op">=</span><span class="st">&#39;vertical&#39;</span>)</span>
-<span id="cb5-61">    c1.set_label(<span class="vs">r&#39;</span><span class="dv">$</span><span class="er">\</span><span class="vs">log_</span><span class="op">{10}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="ch">\|</span><span class="dv">\m</span><span class="vs">athcal{D}</span><span class="ch">\|\r</span><span class="vs">ight</span><span class="kw">)</span><span class="dv">$</span><span class="vs">&#39;</span>, fontsize<span class="op">=</span>TickLabel, labelpad<span class="op">=</span><span class="dv">5</span>)</span>
+<span id="cb5-60">    c1 <span class="op">=</span> plt.colorbar(cntrl1, cax<span class="op">=</span>cb1, orientation<span class="op">=</span><span class="st">'vertical'</span>)</span>
+<span id="cb5-61">    c1.set_label(<span class="vs">r'</span><span class="dv">$</span><span class="er">\</span><span class="vs">log_</span><span class="op">{10}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="ch">\|</span><span class="dv">\m</span><span class="vs">athcal{D}</span><span class="ch">\|\r</span><span class="vs">ight</span><span class="kw">)</span><span class="dv">$</span><span class="vs">'</span>, fontsize<span class="op">=</span>TickLabel, labelpad<span class="op">=</span><span class="dv">5</span>)</span>
 <span id="cb5-62">    c1.ax.tick_params(labelsize<span class="op">=</span>TickLabel)</span>
-<span id="cb5-63">    c1.ax.yaxis.set_ticks_position(<span class="st">&#39;left&#39;</span>)</span>
-<span id="cb5-64">    c1.ax.yaxis.set_label_position(<span class="st">&#39;left&#39;</span>)</span>
-<span id="cb5-65">    c1.ax.yaxis.set_major_formatter(StrMethodFormatter(<span class="st">&#39;</span><span class="sc">{x:,.1f}</span><span class="st">&#39;</span>))</span>
+<span id="cb5-63">    c1.ax.yaxis.set_ticks_position(<span class="st">'left'</span>)</span>
+<span id="cb5-64">    c1.ax.yaxis.set_label_position(<span class="st">'left'</span>)</span>
+<span id="cb5-65">    c1.ax.yaxis.set_major_formatter(StrMethodFormatter(<span class="st">'</span><span class="sc">{x:,.1f}</span><span class="st">'</span>))</span>
 <span id="cb5-66">    </span>
 <span id="cb5-67">    <span class="co"># Right colorbar</span></span>
 <span id="cb5-68">    cb2 <span class="op">=</span> fig.add_axes([l<span class="op">+</span>w<span class="op">+</span><span class="fl">0.01</span>, b, <span class="fl">0.03</span>, h])</span>
-<span id="cb5-69">    c2 <span class="op">=</span> plt.colorbar(cntrl2, cax<span class="op">=</span>cb2, orientation<span class="op">=</span><span class="st">&#39;vertical&#39;</span>)</span>
+<span id="cb5-69">    c2 <span class="op">=</span> plt.colorbar(cntrl2, cax<span class="op">=</span>cb2, orientation<span class="op">=</span><span class="st">'vertical'</span>)</span>
 <span id="cb5-70">    c2.ax.tick_params(labelsize<span class="op">=</span>TickLabel)</span>
-<span id="cb5-71">    c2.set_label(<span class="vs">r&#39;</span><span class="dv">$</span><span class="er">\</span><span class="vs">log_</span><span class="op">{10}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="ch">\t</span><span class="vs">ext{tr}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="dv">\m</span><span class="vs">athcal{A}</span><span class="ch">\r</span><span class="vs">ight</span><span class="kw">)</span><span class="vs">-1</span><span class="ch">\r</span><span class="vs">ight</span><span class="kw">)</span><span class="dv">$</span><span class="vs">&#39;</span>, fontsize<span class="op">=</span>TickLabel)</span>
-<span id="cb5-72">    c2.ax.yaxis.set_major_formatter(StrMethodFormatter(<span class="st">&#39;</span><span class="sc">{x:,.2f}</span><span class="st">&#39;</span>))</span>
-<span id="cb5-73">    ax.axis(<span class="st">&#39;off&#39;</span>)</span>
+<span id="cb5-71">    c2.set_label(<span class="vs">r'</span><span class="dv">$</span><span class="er">\</span><span class="vs">log_</span><span class="op">{10}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="ch">\t</span><span class="vs">ext{tr}</span><span class="er">\</span><span class="vs">left</span><span class="kw">(</span><span class="dv">\m</span><span class="vs">athcal{A}</span><span class="ch">\r</span><span class="vs">ight</span><span class="kw">)</span><span class="vs">-1</span><span class="ch">\r</span><span class="vs">ight</span><span class="kw">)</span><span class="dv">$</span><span class="vs">'</span>, fontsize<span class="op">=</span>TickLabel)</span>
+<span id="cb5-72">    c2.ax.yaxis.set_major_formatter(StrMethodFormatter(<span class="st">'</span><span class="sc">{x:,.2f}</span><span class="st">'</span>))</span>
+<span id="cb5-73">    ax.axis(<span class="st">'off'</span>)</span>
 <span id="cb5-74"></span>
-<span id="cb5-75">    plt.savefig(name, bbox_inches<span class="op">=</span><span class="st">&quot;tight&quot;</span>)</span>
+<span id="cb5-75">    plt.savefig(name, bbox_inches<span class="op">=</span><span class="st">"tight"</span>)</span>
 <span id="cb5-76">    plt.close()</span>
 <span id="cb5-77"></span>
 <span id="cb5-78"><span class="kw">def</span> main():</span></code></pre></div></div>
-                <p>Main function that parses command-line arguments and
-                parallelizes processing of timesteps.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode python"><code class="sourceCode python"><span id="cb6-1">    <span class="co"># Set up command-line argument parsing</span></span>
-<span id="cb6-2">    parser <span class="op">=</span> argparse.ArgumentParser(description<span class="op">=</span><span class="st">&#39;Process fluid dynamics simulation data and create visualizations&#39;</span>)</span>
-<span id="cb6-3">    parser.add_argument(<span class="st">&#39;--CPUs&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span>mp.cpu_count(), </span>
-<span id="cb6-4">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Number of CPUs to use (default: all available)&#39;</span>)</span>
-<span id="cb6-5">    parser.add_argument(<span class="st">&#39;--nGFS&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span><span class="dv">550</span>, </span>
-<span id="cb6-6">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Number of restart files to process (default: 550)&#39;</span>)</span>
-<span id="cb6-7">    parser.add_argument(<span class="st">&#39;--ZMAX&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">4.0</span>, </span>
-<span id="cb6-8">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Maximum Z value (default: 4.0)&#39;</span>)</span>
-<span id="cb6-9">    parser.add_argument(<span class="st">&#39;--RMAX&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">2.0</span>, </span>
-<span id="cb6-10">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Maximum R value (default: 2.0)&#39;</span>)</span>
-<span id="cb6-11">    parser.add_argument(<span class="st">&#39;--ZMIN&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=-</span><span class="fl">4.0</span>, </span>
-<span id="cb6-12">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Minimum Z value (default: -4.0)&#39;</span>)</span>
-<span id="cb6-13">    parser.add_argument(<span class="st">&#39;--caseToProcess&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, </span>
-<span id="cb6-14">                        default<span class="op">=</span><span class="st">&#39;../simulationCases/dropImpact&#39;</span>, </span>
-<span id="cb6-15">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Case to process (default: ../simulationCases/dropImpact)&#39;</span>)  </span>
-<span id="cb6-16">    parser.add_argument(<span class="st">&#39;--folderToSave&#39;</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, default<span class="op">=</span><span class="st">&#39;dropImpact&#39;</span>, </span>
-<span id="cb6-17">                        <span class="bu">help</span><span class="op">=</span><span class="st">&#39;Folder to save output images (default: dropImpact)&#39;</span>)</span>
+<p>Main function that parses command-line arguments and parallelizes
+processing of timesteps.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode python"><code class="sourceCode python"><span id="cb6-1">    <span class="co"># Set up command-line argument parsing</span></span>
+<span id="cb6-2">    parser <span class="op">=</span> argparse.ArgumentParser(description<span class="op">=</span><span class="st">'Process fluid dynamics simulation data and create visualizations'</span>)</span>
+<span id="cb6-3">    parser.add_argument(<span class="st">'--CPUs'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span>mp.cpu_count(), </span>
+<span id="cb6-4">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Number of CPUs to use (default: all available)'</span>)</span>
+<span id="cb6-5">    parser.add_argument(<span class="st">'--nGFS'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">int</span>, default<span class="op">=</span><span class="dv">550</span>, </span>
+<span id="cb6-6">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Number of restart files to process (default: 550)'</span>)</span>
+<span id="cb6-7">    parser.add_argument(<span class="st">'--ZMAX'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">4.0</span>, </span>
+<span id="cb6-8">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Maximum Z value (default: 4.0)'</span>)</span>
+<span id="cb6-9">    parser.add_argument(<span class="st">'--RMAX'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=</span><span class="fl">2.0</span>, </span>
+<span id="cb6-10">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Maximum R value (default: 2.0)'</span>)</span>
+<span id="cb6-11">    parser.add_argument(<span class="st">'--ZMIN'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">float</span>, default<span class="op">=-</span><span class="fl">4.0</span>, </span>
+<span id="cb6-12">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Minimum Z value (default: -4.0)'</span>)</span>
+<span id="cb6-13">    parser.add_argument(<span class="st">'--caseToProcess'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, </span>
+<span id="cb6-14">                        default<span class="op">=</span><span class="st">'../simulationCases/dropImpact'</span>, </span>
+<span id="cb6-15">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Case to process (default: ../simulationCases/dropImpact)'</span>)  </span>
+<span id="cb6-16">    parser.add_argument(<span class="st">'--folderToSave'</span>, <span class="bu">type</span><span class="op">=</span><span class="bu">str</span>, default<span class="op">=</span><span class="st">'dropImpact'</span>, </span>
+<span id="cb6-17">                        <span class="bu">help</span><span class="op">=</span><span class="st">'Folder to save output images (default: dropImpact)'</span>)</span>
 <span id="cb6-18">    args <span class="op">=</span> parser.parse_args()</span>
 <span id="cb6-19"></span>
 <span id="cb6-20">    <span class="co"># Extract arguments</span></span>
@@ -690,7 +673,7 @@
 <span id="cb6-32">    folder <span class="op">=</span> args.folderToSave</span>
 <span id="cb6-33">    caseToProcess <span class="op">=</span> args.caseToProcess</span>
 <span id="cb6-34"></span>
-<span id="cb6-35">    <span class="co"># Create output directory if it doesn&#39;t exist</span></span>
+<span id="cb6-35">    <span class="co"># Create output directory if it doesn't exist</span></span>
 <span id="cb6-36">    <span class="cf">if</span> <span class="kw">not</span> os.path.isdir(folder):</span>
 <span id="cb6-37">        os.makedirs(folder)</span>
 <span id="cb6-38"></span>
@@ -704,8 +687,9 @@
 <span id="cb6-46">        <span class="co"># Map the process_func to all timesteps</span></span>
 <span id="cb6-47">        pool.<span class="bu">map</span>(process_func, <span class="bu">range</span>(nGFS))</span>
 <span id="cb6-48"></span>
-<span id="cb6-49"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">&quot;__main__&quot;</span>:</span>
+<span id="cb6-49"><span class="cf">if</span> <span class="va">__name__</span> <span class="op">==</span> <span class="st">"__main__"</span>:</span>
 <span id="cb6-50">    main()</span></code></pre></div></div>
+
             </div>
         </main>
 

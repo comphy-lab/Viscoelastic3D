@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>src-local/eigen_decomposition.h | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,66 +411,54 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/eigen_decomposition.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/src-local/eigen_decomposition.h" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
-                <h1 id="matrix-eigenvalue-solver">Matrix Eigenvalue
-                Solver</h1>
-                <p>This module provides algorithms for computing
-                eigenvalues and eigenvectors of 3x3 symmetric matrices,
-                which are commonly encountered in computational fluid
-                dynamics, solid mechanics, and other physics-based
-                simulations.</p>
-                <h2 id="mathematical-background">Mathematical
-                Background</h2>
-                <p>The implementation uses the Householder
-                transformation to reduce a symmetric matrix to
-                tridiagonal form, followed by the QL algorithm with
-                implicit shifts to compute the eigenvalues and
-                eigenvectors.</p>
-                <p>For a 3x3 symmetric matrix, these methods are
-                particularly efficient and numerically stable, providing
-                accurate results even for matrices with closely spaced
-                eigenvalues.</p>
-                <h3
-                id="tridiagonalize-a-3x3-symmetric-matrix">Tridiagonalize
-                a 3x3 Symmetric Matrix</h3>
-                <p>Reduces a 3x3 symmetric matrix to tridiagonal form
-                using the Householder method, which applies a series of
-                orthogonal transformations to eliminate elements below
-                the subdiagonal.</p>
-                <ul>
-                <li>Parameters:
-                <ul>
-                <li>matrix[in]: Input 3x3 symmetric matrix to be
-                tridiagonalized</li>
-                <li>eigenvectors[out]: Orthogonal matrix of Householder
-                vectors</li>
-                <li>diagonal[out]: Diagonal elements of the resulting
-                tridiagonal matrix</li>
-                <li>subdiagonal[out]: Subdiagonal elements of the
-                tridiagonal matrix</li>
-                </ul></li>
-                <li>Implementation Notes:
-                <ul>
-                <li>The original matrix is preserved</li>
-                <li>The eigenvectors matrix is initialized to identity
-                and then transformed</li>
-                <li>The algorithm exploits the symmetry of the input
-                matrix</li>
-                </ul></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#define SQUARE</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span><span class="pp"></span><span class="dv">36</span><span class="pp"></span></span>
+                
+                <h1 id="matrix-eigenvalue-solver">Matrix Eigenvalue Solver</h1>
+<p>This module provides algorithms for computing eigenvalues and
+eigenvectors of 3x3 symmetric matrices, which are commonly encountered
+in computational fluid dynamics, solid mechanics, and other
+physics-based simulations.</p>
+<h2 id="mathematical-background">Mathematical Background</h2>
+<p>The implementation uses the Householder transformation to reduce a
+symmetric matrix to tridiagonal form, followed by the QL algorithm with
+implicit shifts to compute the eigenvalues and eigenvectors.</p>
+<p>For a 3x3 symmetric matrix, these methods are particularly efficient
+and numerically stable, providing accurate results even for matrices
+with closely spaced eigenvalues.</p>
+<h3 id="tridiagonalize-a-3x3-symmetric-matrix">Tridiagonalize a 3x3
+Symmetric Matrix</h3>
+<p>Reduces a 3x3 symmetric matrix to tridiagonal form using the
+Householder method, which applies a series of orthogonal transformations
+to eliminate elements below the subdiagonal.</p>
+<ul>
+<li>Parameters:
+<ul>
+<li>matrix[in]: Input 3x3 symmetric matrix to be tridiagonalized</li>
+<li>eigenvectors[out]: Orthogonal matrix of Householder vectors</li>
+<li>diagonal[out]: Diagonal elements of the resulting tridiagonal
+matrix</li>
+<li>subdiagonal[out]: Subdiagonal elements of the tridiagonal
+matrix</li>
+</ul></li>
+<li>Implementation Notes:
+<ul>
+<li>The original matrix is preserved</li>
+<li>The eigenvectors matrix is initialized to identity and then
+transformed</li>
+<li>The algorithm exploits the symmetry of the input matrix</li>
+</ul></li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#define SQUARE</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span><span class="pp"></span><span class="dv">36</span><span class="pp"></span></span>
 <span id="cb1-2"></span>
 <span id="cb1-3"><span class="dt">static</span> <span class="dt">void</span> tridiagonalize_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
 <span id="cb1-4">                                         <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
@@ -529,43 +518,38 @@
 <span id="cb1-58">    subdiagonal<span class="op">[</span><span class="dv">1</span><span class="op">]</span> <span class="op">=</span> matrix<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
 <span id="cb1-59">  <span class="op">}</span></span>
 <span id="cb1-60"><span class="op">}</span></span></code></pre></div></div>
-                <p>### Compute Eigenvalues and Eigenvectors of a 3x3
-                Symmetric Matrix</p>
-                <p>Calculates the complete eigensystem (eigenvalues and
-                eigenvectors) of a 3x3 symmetric matrix using the QL
-                algorithm with implicit shifts, after first reducing the
-                matrix to tridiagonal form.</p>
-                <ul>
-                <li><p>Parameters:</p>
-                <ul>
-                <li>matrix[in]: Input 3x3 symmetric matrix whose
-                eigensystem will be computed</li>
-                <li>eigenvectors[out]: Matrix whose columns are the
-                eigenvectors</li>
-                <li>eigenvalues[out]: Array containing the
-                eigenvalues</li>
-                </ul></li>
-                <li><p>Return Value:</p>
-                <ul>
-                <li>0: Computation successful</li>
-                <li>-1: Algorithm failed to converge within the maximum
-                number of iterations</li>
-                </ul></li>
-                <li><p>Algorithm Details:</p>
-                <ul>
-                <li>First checks if the matrix is already diagonal</li>
-                <li>If not, tridiagonalizes the matrix using Householder
-                transformations</li>
-                <li>Applies the QL algorithm with implicit shifts to
-                compute eigenvalues</li>
-                <li>Maximum of 30 iterations are allowed for
-                convergence</li>
-                <li>Numerical tolerance of 1e-15 is used for detecting
-                diagonal matrices</li>
-                </ul></li>
-                <li><p>Usage Example:</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">{{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.3</span><span class="op">},</span></span>
+<p>### Compute Eigenvalues and Eigenvectors of a 3x3 Symmetric
+Matrix</p>
+<p>Calculates the complete eigensystem (eigenvalues and eigenvectors) of
+a 3x3 symmetric matrix using the QL algorithm with implicit shifts,
+after first reducing the matrix to tridiagonal form.</p>
+<ul>
+<li><p>Parameters:</p>
+<ul>
+<li>matrix[in]: Input 3x3 symmetric matrix whose eigensystem will be
+computed</li>
+<li>eigenvectors[out]: Matrix whose columns are the eigenvectors</li>
+<li>eigenvalues[out]: Array containing the eigenvalues</li>
+</ul></li>
+<li><p>Return Value:</p>
+<ul>
+<li>0: Computation successful</li>
+<li>-1: Algorithm failed to converge within the maximum number of
+iterations</li>
+</ul></li>
+<li><p>Algorithm Details:</p>
+<ul>
+<li>First checks if the matrix is already diagonal</li>
+<li>If not, tridiagonalizes the matrix using Householder
+transformations</li>
+<li>Applies the QL algorithm with implicit shifts to compute
+eigenvalues</li>
+<li>Maximum of 30 iterations are allowed for convergence</li>
+<li>Numerical tolerance of 1e-15 is used for detecting diagonal
+matrices</li>
+</ul></li>
+<li><p>Usage Example:</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">]</span> <span class="op">=</span> <span class="op">{{</span><span class="fl">1.0</span><span class="op">,</span> <span class="fl">0.5</span><span class="op">,</span> <span class="fl">0.3</span><span class="op">},</span></span>
 <span id="cb2-2">                       <span class="op">{</span><span class="fl">0.5</span><span class="op">,</span> <span class="fl">2.0</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">},</span></span>
 <span id="cb2-3">                       <span class="op">{</span><span class="fl">0.3</span><span class="op">,</span> <span class="fl">0.1</span><span class="op">,</span> <span class="fl">3.0</span><span class="op">}};</span></span>
 <span id="cb2-4"><span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">];</span></span>
@@ -575,9 +559,8 @@
 <span id="cb2-8"><span class="cf">if</span> <span class="op">(</span>result <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb2-9">  <span class="co">// Computation successful</span></span>
 <span id="cb2-10"><span class="op">}</span></span></code></pre></div></div></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="dt">static</span> <span class="dt">int</span> compute_eigensystem_symmetric_3x3<span class="op">(</span><span class="dt">double</span> matrix<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
 <span id="cb3-2">                                            <span class="dt">double</span> eigenvectors<span class="op">[</span><span class="dv">3</span><span class="op">][</span><span class="dv">3</span><span class="op">],</span></span>
 <span id="cb3-3">                                            <span class="dt">double</span> eigenvalues<span class="op">[</span><span class="dv">3</span><span class="op">])</span></span>
 <span id="cb3-4"><span class="op">{</span></span>
@@ -659,6 +642,7 @@
 <span id="cb3-80"></span>
 <span id="cb3-81">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb3-82"><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 

@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/dropImpact.c | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -201,7 +201,7 @@
   <meta name="description" content="This file contains the simulation code for drop impact on a solid surface using a Volume of Fluid (VOF) method with viscoelastic fluid modeling capabilities....">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="axi.h, dropimpact, grid/octree.h, grid/quadtree.h, log-conform-viscoelastic-scalar-2d.h, log-conform-viscoelastic-scalar-3d.h, method, navier-stokes/conserving.h, tension.h, two-phaseve.h">
+  <meta name="keywords" content="dropimpact, grid/octree.h, log-conform-viscoelastic-scalar-2d.h, log-conform-viscoelastic-scalar-3d.h, log-conform-viscoelastic.h, method, navier-stokes/centered.h, navier-stokes/conserving.h, tension.h, two-phaseve.h">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,154 +411,132 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/dropImpact.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/simulationCases/dropImpact.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
-                <h1 id="drop-impact-simulation">Drop Impact
-                Simulation</h1>
-                <p>This file contains the simulation code for drop
-                impact on a solid surface using a Volume of Fluid (VOF)
-                method with viscoelastic fluid modeling
-                capabilities.</p>
-                <p>The simulation uses an adaptive mesh refinement
-                approach to efficiently resolve the interface dynamics
-                during impact. The model can handle both Newtonian and
-                viscoelastic fluids through a log-conformation
-                formulation for the polymeric stress tensor.</p>
-                <h2 id="physical-model">Physical Model</h2>
-                <p>The simulation solves the Navier-Stokes equations for
-                incompressible flow coupled with a viscoelastic
-                constitutive equation. The interface between the two
-                fluids is tracked using a VOF method with surface
-                tension.</p>
-                <h3 id="key-dimensionless-parameters">Key dimensionless
-                parameters:</h3>
-                <ul>
-                <li><strong>Weber number</strong> (<span
-                class="math inline">\(We\)</span>): Ratio of inertia to
-                surface tension</li>
-                <li><strong>Ohnesorge number</strong> (<span
-                class="math inline">\(Oh\)</span>): Ratio of viscous to
-                inertial and surface tension forces</li>
-                <li><strong>Deborah number</strong> (<span
-                class="math inline">\(De\)</span>): Ratio of relaxation
-                time to characteristic flow time</li>
-                <li><strong>Elastocapillary number</strong> (<span
-                class="math inline">\(Ec\)</span>): Ratio of elastic to
-                capillary forces</li>
-                </ul>
-                <p><span class="citation" data-cites="file">@file</span>
-                dropImpact.c <span class="citation"
-                data-cites="author">@author</span> Vatsal Sanjay <span
-                class="citation" data-cites="version">@version</span>
-                0.2 <span class="citation"
-                data-cites="date">@date</span> Oct 18, 2024</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="co">// #include &quot;axi.h&quot;</span></span>
-<span id="cb1-2"><span class="pp">#include </span><a href="http://basilisk.fr/src/grid/octree.h" title="Link to Basilisk source for grid/octree.h"><span class="im">"grid/octree.h"</span></a></span>
-<span id="cb1-3"><span class="co">// #include &quot;grid/quadtree.h&quot;</span></span>
-<span id="cb1-4"><span class="pp">#include </span><a href="http://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h"><span class="im">"navier-stokes/centered.h"</span></a></span>
+                
+                <h1 id="drop-impact-simulation">Drop Impact Simulation</h1>
+<p>This file contains the simulation code for drop impact on a solid
+surface using a Volume of Fluid (VOF) method with viscoelastic fluid
+modeling capabilities.</p>
+<p>The simulation uses an adaptive mesh refinement approach to
+efficiently resolve the interface dynamics during impact. The model can
+handle both Newtonian and viscoelastic fluids through a log-conformation
+formulation for the polymeric stress tensor.</p>
+<h2 id="physical-model">Physical Model</h2>
+<p>The simulation solves the Navier-Stokes equations for incompressible
+flow coupled with a viscoelastic constitutive equation. The interface
+between the two fluids is tracked using a VOF method with surface
+tension.</p>
+<h3 id="key-dimensionless-parameters">Key dimensionless parameters:</h3>
+<ul>
+<li><strong>Weber number</strong> (<span class="math inline">\(We\)</span>): Ratio of inertia to surface
+tension</li>
+<li><strong>Ohnesorge number</strong> (<span class="math inline">\(Oh\)</span>): Ratio of viscous to inertial and
+surface tension forces</li>
+<li><strong>Deborah number</strong> (<span class="math inline">\(De\)</span>): Ratio of relaxation time to
+characteristic flow time</li>
+<li><strong>Elastocapillary number</strong> (<span class="math inline">\(Ec\)</span>): Ratio of elastic to capillary
+forces</li>
+</ul>
+<p><span class="citation">@file</span> dropImpact.c
+<span class="citation">@author</span> Vatsal Sanjay
+<span class="citation">@version</span> 0.2 <span class="citation">@date</span> Oct 18, 2024</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="co">// #include "axi.h"</span></span>
+<span id="cb1-2"><span class="pp">#include </span><a href="https://basilisk.fr/src/grid/octree.h" title="Link to Basilisk source for grid/octree.h" rel="noopener noreferrer"><span class="im">"grid/octree.h"</span></a></span>
+<span id="cb1-3"><span class="co">// #include "grid/quadtree.h"</span></span>
+<span id="cb1-4"><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/centered.h" title="Link to Basilisk source for navier-stokes/centered.h" rel="noopener noreferrer"><span class="im">"navier-stokes/centered.h"</span></a></span>
 <span id="cb1-5"></span>
 <span id="cb1-6"><span class="pp">#define VANILLA </span><span class="dv">0</span><span class="pp"></span><span class="dv">36</span><span class="pp"></span></span>
 <span id="cb1-7"><span class="pp">#if VANILLA</span></span>
-<span id="cb1-8"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic.h.html" title="Link to local documentation for log-conform-viscoelastic.h"><span class="im">"log-conform-viscoelastic.h"</span></a></span>
-<span id="cb1-9"><span class="pp">#define logFile </span><span class="st">&quot;logAxi-vanilla.dat&quot;</span><span class="pp"></span><span class="dv">39</span><span class="pp"></span></span>
+<span id="cb1-8"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic.h.html" title="Link to local documentation for log-conform-viscoelastic.h" rel="noopener noreferrer"><span class="im">"log-conform-viscoelastic.h"</span></a></span>
+<span id="cb1-9"><span class="pp">#define logFile </span><span class="st">"logAxi-vanilla.dat"</span><span class="pp"></span><span class="dv">39</span><span class="pp"></span></span>
 <span id="cb1-10"><span class="pp">#else</span></span>
 <span id="cb1-11"><span class="pp">#if AXI</span></span>
-<span id="cb1-12"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic-scalar-2D.h.html" title="Link to local documentation for log-conform-viscoelastic-scalar-2D.h"><span class="im">"log-conform-viscoelastic-scalar-2D.h"</span></a></span>
-<span id="cb1-13"><span class="pp">#define logFile </span><span class="st">&quot;logAxi-scalar.dat&quot;</span><span class="pp"></span><span class="dv">43</span><span class="pp"></span></span>
+<span id="cb1-12"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic-scalar-2D.h.html" title="Link to local documentation for log-conform-viscoelastic-scalar-2D.h" rel="noopener noreferrer"><span class="im">"log-conform-viscoelastic-scalar-2D.h"</span></a></span>
+<span id="cb1-13"><span class="pp">#define logFile </span><span class="st">"logAxi-scalar.dat"</span><span class="pp"></span><span class="dv">43</span><span class="pp"></span></span>
 <span id="cb1-14"><span class="pp">#else</span></span>
-<span id="cb1-15"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic-scalar-3D.h.html" title="Link to local documentation for log-conform-viscoelastic-scalar-3D.h"><span class="im">"log-conform-viscoelastic-scalar-3D.h"</span></a></span>
-<span id="cb1-16"><span class="pp">#define logFile </span><span class="st">&quot;log3D-scalar.dat&quot;</span><span class="pp"></span><span class="dv">46</span><span class="pp"></span></span>
+<span id="cb1-15"><span class="pp">#include </span><a href="../src-local/log-conform-viscoelastic-scalar-3D.h.html" title="Link to local documentation for log-conform-viscoelastic-scalar-3D.h" rel="noopener noreferrer"><span class="im">"log-conform-viscoelastic-scalar-3D.h"</span></a></span>
+<span id="cb1-16"><span class="pp">#define logFile </span><span class="st">"log3D-scalar.dat"</span><span class="pp"></span><span class="dv">46</span><span class="pp"></span></span>
 <span id="cb1-17"><span class="pp">#endif</span></span>
 <span id="cb1-18"><span class="pp">#endif</span></span>
 <span id="cb1-19"></span>
 <span id="cb1-20"><span class="pp">#define FILTERED </span><span class="co">// Smear density and viscosity jumps</span></span>
-<span id="cb1-21"><span class="pp">#include </span><a href="../src-local/two-phaseVE.h.html" title="Link to local documentation for two-phaseVE.h"><span class="im">"two-phaseVE.h"</span></a></span>
+<span id="cb1-21"><span class="pp">#include </span><a href="../src-local/two-phaseVE.h.html" title="Link to local documentation for two-phaseVE.h" rel="noopener noreferrer"><span class="im">"two-phaseVE.h"</span></a></span>
 <span id="cb1-22"></span>
-<span id="cb1-23"><span class="pp">#include </span><a href="http://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h"><span class="im">"navier-stokes/conserving.h"</span></a></span>
-<span id="cb1-24"><span class="pp">#include </span><a href="http://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h"><span class="im">"tension.h"</span></a><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="simulation-parameters">Simulation
-                Parameters</h2>
-                <h3 id="timing-parameters">Timing Parameters</h3>
-                <ul>
-                <li>tsnap: Time interval between snapshots (1e-2)</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="pp">#define tsnap </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">62</span><span class="pp"></span><span class="dv">63</span><span class="pp"></span></span></code></pre></div></div>
-                <h3 id="numerical-error-tolerances">Numerical Error
-                Tolerances</h3>
-                <ul>
-                <li>fErr: Error tolerance in VOF function f1 (1e-3)</li>
-                <li>KErr: Error tolerance in VOF curvature calculated
-                using height function method (1e-6)</li>
-                <li>VelErr: Error tolerances in velocity (1e-2)
-                <ul>
-                <li>Use 1e-2 for low Oh and 1e-3 to 5e-3 for high
-                Oh/moderate to high J</li>
-                </ul></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="pp">#define fErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp"></span><span class="dv">71</span><span class="pp"></span></span>
+<span id="cb1-23"><span class="pp">#include </span><a href="https://basilisk.fr/src/navier-stokes/conserving.h" title="Link to Basilisk source for navier-stokes/conserving.h" rel="noopener noreferrer"><span class="im">"navier-stokes/conserving.h"</span></a></span>
+<span id="cb1-24"><span class="pp">#include </span><a href="https://basilisk.fr/src/tension.h" title="Link to Basilisk source for tension.h" rel="noopener noreferrer"><span class="im">"tension.h"</span></a><span class="pp"></span></span></code></pre></div></div>
+<h2 id="simulation-parameters">Simulation Parameters</h2>
+<h3 id="timing-parameters">Timing Parameters</h3>
+<ul>
+<li>tsnap: Time interval between snapshots (1e-2)</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="pp">#define tsnap </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">62</span><span class="pp"></span><span class="dv">63</span><span class="pp"></span></span></code></pre></div></div>
+<h3 id="numerical-error-tolerances">Numerical Error Tolerances</h3>
+<ul>
+<li>fErr: Error tolerance in VOF function f1 (1e-3)</li>
+<li>KErr: Error tolerance in VOF curvature calculated using height
+function method (1e-6)</li>
+<li>VelErr: Error tolerances in velocity (1e-2)
+<ul>
+<li>Use 1e-2 for low Oh and 1e-3 to 5e-3 for high Oh/moderate to high
+J</li>
+</ul></li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="pp">#define fErr </span><span class="op">(</span><span class="fl">1e-3</span><span class="op">)</span><span class="pp"></span><span class="dv">71</span><span class="pp"></span></span>
 <span id="cb3-2"><span class="pp">#define KErr </span><span class="op">(</span><span class="fl">1e-6</span><span class="op">)</span><span class="pp"></span><span class="dv">72</span><span class="pp"></span></span>
 <span id="cb3-3"><span class="pp">#define VelErr </span><span class="op">(</span><span class="fl">1e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">73</span><span class="pp"></span><span class="dv">74</span><span class="pp"></span></span></code></pre></div></div>
-                <h3 id="domain-configuration">Domain Configuration</h3>
-                <ul>
-                <li>xDist: Initial horizontal displacement of droplet
-                center from boundary (5e-2)</li>
-                <li>R2: Function to calculate squared distance from
-                droplet center</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="pp">#define xDist </span><span class="op">(</span><span class="fl">5e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">80</span><span class="pp"></span></span>
+<h3 id="domain-configuration">Domain Configuration</h3>
+<ul>
+<li>xDist: Initial horizontal displacement of droplet center from
+boundary (5e-2)</li>
+<li>R2: Function to calculate squared distance from droplet center</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="pp">#define xDist </span><span class="op">(</span><span class="fl">5e-2</span><span class="op">)</span><span class="pp"></span><span class="dv">80</span><span class="pp"></span></span>
 <span id="cb4-2"><span class="pp">#define R2</span><span class="op">(</span><span class="pp">x</span><span class="op">,</span><span class="pp"> y</span><span class="op">,</span><span class="pp"> z</span><span class="op">)</span><span class="pp">  </span><span class="op">(</span><span class="pp">sq</span><span class="op">(</span><span class="pp">x </span><span class="op">-</span><span class="pp"> </span><span class="fl">1.</span><span class="pp"> </span><span class="op">-</span><span class="pp"> xDist</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> sq</span><span class="op">(</span><span class="pp">y</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> sq</span><span class="op">(</span><span class="pp">z</span><span class="op">))</span><span class="pp"></span><span class="dv">81</span><span class="pp"></span><span class="dv">82</span><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="boundary-conditions">Boundary Conditions</h2>
-                <p>Dirichlet boundary condition for volume fraction at
-                left boundary. Note: No-slip boundary conditions are
-                commented out for testing purposes.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="co">// u.t[left] = dirichlet(0.); // todo: later on use no-slip. For testing, free-slip is faster.</span></span>
+<h2 id="boundary-conditions">Boundary Conditions</h2>
+<p>Dirichlet boundary condition for volume fraction at left boundary.
+Note: No-slip boundary conditions are commented out for testing
+purposes.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="co">// u.t[left] = dirichlet(0.); // todo: later on use no-slip. For testing, free-slip is faster.</span></span>
 <span id="cb5-2"><span class="co">// u.r[left] = dirichlet(0.); // todo: later on use no-slip. For testing, free-slip is faster.</span></span>
 <span id="cb5-3">f<span class="op">[</span>left<span class="op">]</span> <span class="op">=</span> dirichlet<span class="op">(</span><span class="fl">0.0</span><span class="op">);</span></span></code></pre></div></div>
-                <h2 id="global-variables">Global Variables</h2>
-                <ul>
-                <li>MAXlevel: Maximum level of grid refinement</li>
-                <li>We: Weber number of the drop</li>
-                <li>Oh: Solvent Ohnesorge number</li>
-                <li>Oha: Air Ohnesorge number</li>
-                <li>De: Deborah number</li>
-                <li>Ec: Elasto-capillary number</li>
-                <li>tmax: Maximum simulation time</li>
-                <li>nameOut: Output filename for snapshots</li>
-                <li>dumpFile: Filename for restart dumps</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="dt">int</span> MAXlevel<span class="op">;</span></span>
+<h2 id="global-variables">Global Variables</h2>
+<ul>
+<li>MAXlevel: Maximum level of grid refinement</li>
+<li>We: Weber number of the drop</li>
+<li>Oh: Solvent Ohnesorge number</li>
+<li>Oha: Air Ohnesorge number</li>
+<li>De: Deborah number</li>
+<li>Ec: Elasto-capillary number</li>
+<li>tmax: Maximum simulation time</li>
+<li>nameOut: Output filename for snapshots</li>
+<li>dumpFile: Filename for restart dumps</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="dt">int</span> MAXlevel<span class="op">;</span></span>
 <span id="cb6-2"><span class="dt">double</span> We<span class="op">,</span> Oh<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">,</span> tmax<span class="op">;</span></span>
 <span id="cb6-3"><span class="dt">char</span> nameOut<span class="op">[</span><span class="dv">80</span><span class="op">],</span> dumpFile<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Initializes the simulation parameters and grid, then
-                starts the simulation.</p>
-                <h3 id="parameters">Parameters</h3>
-                <ul>
-                <li>argc: Command-line argument count</li>
-                <li>argv: Command-line argument array</li>
-                </ul>
-                <h3 id="return-value">Return Value</h3>
-                <p>Returns 0 on successful completion</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
+<h2 id="main-function">Main Function</h2>
+<p>Initializes the simulation parameters and grid, then starts the
+simulation.</p>
+<h3 id="parameters">Parameters</h3>
+<ul>
+<li>argc: Command-line argument count</li>
+<li>argv: Command-line argument array</li>
+</ul>
+<h3 id="return-value">Return Value</h3>
+<p>Returns 0 on successful completion</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
 <span id="cb7-2"></span>
-<span id="cb7-3">  dtmax <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
+<span id="cb7-3">  DT <span class="op">=</span> <span class="fl">1e-5</span><span class="op">;</span></span>
 <span id="cb7-4"></span>
 <span id="cb7-5">  L0 <span class="op">=</span> <span class="fl">4.0</span><span class="op">;</span></span>
 <span id="cb7-6"></span>
@@ -574,11 +553,11 @@
 <span id="cb7-17"></span>
 <span id="cb7-18">  <span class="co">// Create a folder named intermediate where all the simulation snapshots are stored</span></span>
 <span id="cb7-19">  <span class="dt">char</span> comm<span class="op">[</span><span class="dv">80</span><span class="op">];</span></span>
-<span id="cb7-20">  sprintf<span class="op">(</span>comm<span class="op">,</span> <span class="st">&quot;mkdir -p intermediate&quot;</span><span class="op">);</span></span>
+<span id="cb7-20">  sprintf<span class="op">(</span>comm<span class="op">,</span> <span class="st">"mkdir -p intermediate"</span><span class="op">);</span></span>
 <span id="cb7-21">  system<span class="op">(</span>comm<span class="op">);</span></span>
 <span id="cb7-22"></span>
 <span id="cb7-23">  <span class="co">// Name of the restart file</span></span>
-<span id="cb7-24">  sprintf<span class="op">(</span>dumpFile<span class="op">,</span> <span class="st">&quot;restart&quot;</span><span class="op">);</span></span>
+<span id="cb7-24">  sprintf<span class="op">(</span>dumpFile<span class="op">,</span> <span class="st">"restart"</span><span class="op">);</span></span>
 <span id="cb7-25"></span>
 <span id="cb7-26">  <span class="co">// Set fluid properties for both phases</span></span>
 <span id="cb7-27">  rho1 <span class="op">=</span> <span class="fl">1.0</span><span class="op">,</span> rho2 <span class="op">=</span> <span class="fl">1e-3</span><span class="op">;</span></span>
@@ -592,18 +571,14 @@
 <span id="cb7-35"></span>
 <span id="cb7-36">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb7-37"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="initialization-event">Initialization Event</h2>
-                <p>Sets up the initial condition for the droplet and
-                velocity field.</p>
-                <p>The event initializes a spherical droplet using the
-                VOF method and sets an initial horizontal velocity. If a
-                restart file exists, the simulation state is restored
-                from it instead.</p>
-                <p><span class="citation"
-                data-cites="param">@param</span> t Time (set to 0 for
-                initialization)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<h2 id="initialization-event">Initialization Event</h2>
+<p>Sets up the initial condition for the droplet and velocity field.</p>
+<p>The event initializes a spherical droplet using the VOF method and
+sets an initial horizontal velocity. If a restart file exists, the
+simulation state is restored from it instead.</p>
+<p><span class="citation">@param</span> t Time (set
+to 0 for initialization)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">event init<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb8-2">  <span class="cf">if</span> <span class="op">(!</span>restore<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">))</span> <span class="op">{</span></span>
 <span id="cb8-3">    refine<span class="op">(</span>R2<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> z<span class="op">)</span> <span class="op">&lt;</span> <span class="op">(</span><span class="fl">1.1</span><span class="op">)</span> <span class="op">&amp;&amp;</span> R2<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> z<span class="op">)</span> <span class="op">&gt;</span> <span class="op">(</span><span class="fl">0.9</span><span class="op">)</span> <span class="op">&amp;&amp;</span> level <span class="op">&lt;</span> MAXlevel<span class="op">);</span></span>
 <span id="cb8-4">    fraction<span class="op">(</span>f<span class="op">,</span> <span class="op">(</span><span class="dv">1</span> <span class="op">-</span> R2<span class="op">(</span>x<span class="op">,</span> y<span class="op">,</span> z<span class="op">)));</span></span>
@@ -612,67 +587,49 @@
 <span id="cb8-7">    <span class="op">}</span></span>
 <span id="cb8-8">  <span class="op">}</span></span>
 <span id="cb8-9"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="adaptive-mesh-refinement">Adaptive Mesh
-                Refinement</h2>
-                <p>Refines the computational mesh based on wavelet error
-                estimates for the tracked fields to efficiently allocate
-                computational resources.</p>
-                <p>The refinement criteria track errors in: - Volume
-                fraction field (f) - Velocity components (u.x, u.y,
-                u.z)</p>
-                <p><span class="citation"
-                data-cites="param">@param</span> i Current iteration
-                number</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">event adapt<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
+<h2 id="adaptive-mesh-refinement">Adaptive Mesh Refinement</h2>
+<p>Refines the computational mesh based on wavelet error estimates for
+the tracked fields to efficiently allocate computational resources.</p>
+<p>The refinement criteria track errors in: - Volume fraction field (f)
+- Velocity components (u.x, u.y, u.z)</p>
+<p><span class="citation">@param</span> i Current
+iteration number</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">event adapt<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb9-2">  adapt_wavelet<span class="op">((</span>scalar <span class="op">*){</span>f<span class="op">,</span> u<span class="op">.</span>x<span class="op">,</span> u<span class="op">.</span>y<span class="op">,</span> u<span class="op">.</span>z<span class="op">},</span></span>
 <span id="cb9-3">      <span class="op">(</span><span class="dt">double</span><span class="op">[]){</span>fErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">,</span> VelErr<span class="op">},</span></span>
 <span id="cb9-4">      MAXlevel<span class="op">,</span> <span class="dv">4</span><span class="op">);</span></span>
 <span id="cb9-5"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="snapshot-writing">Snapshot Writing</h2>
-                <p>Creates periodic dumps of the simulation state for
-                visualization and restarts.</p>
-                <p><span class="citation"
-                data-cites="param">@param</span> t Current simulation
-                time <span class="citation"
-                data-cites="param">@param</span> tsnap Time interval
-                between snapshots <span class="citation"
-                data-cites="param">@param</span> tmax Maximum simulation
-                time</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1">event writingFiles<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;=</span> tmax<span class="op">)</span> <span class="op">{</span></span>
+<h2 id="snapshot-writing">Snapshot Writing</h2>
+<p>Creates periodic dumps of the simulation state for visualization and
+restarts.</p>
+<p><span class="citation">@param</span> t Current
+simulation time <span class="citation">@param</span>
+tsnap Time interval between snapshots <span class="citation">@param</span> tmax Maximum simulation time</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1">event writingFiles<span class="op">(</span>t <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> t <span class="op">+=</span> tsnap<span class="op">;</span> t <span class="op">&lt;=</span> tmax<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb10-2">  dump<span class="op">(</span>file <span class="op">=</span> dumpFile<span class="op">);</span></span>
-<span id="cb10-3">  sprintf<span class="op">(</span>nameOut<span class="op">,</span> <span class="st">&quot;intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">&quot;</span><span class="op">,</span> t<span class="op">);</span></span>
+<span id="cb10-3">  sprintf<span class="op">(</span>nameOut<span class="op">,</span> <span class="st">"intermediate/snapshot-</span><span class="sc">%5.4f</span><span class="st">"</span><span class="op">,</span> t<span class="op">);</span></span>
 <span id="cb10-4">  dump<span class="op">(</span>file <span class="op">=</span> nameOut<span class="op">);</span></span>
 <span id="cb10-5"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="simulation-termination">Simulation
-                Termination</h2>
-                <p>Outputs final simulation parameters to standard error
-                when the simulation ends.</p>
-                <p><span class="citation"
-                data-cites="param">@param</span> t End time</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1">event end<span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
+<h2 id="simulation-termination">Simulation Termination</h2>
+<p>Outputs final simulation parameters to standard error when the
+simulation ends.</p>
+<p><span class="citation">@param</span> t End
+time</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1">event end<span class="op">(</span>t <span class="op">=</span> end<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb11-2">  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span></span>
-<span id="cb11-3">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb11-3">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb11-4">            MAXlevel<span class="op">,</span> Oh<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
 <span id="cb11-5"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="simulation-logging">Simulation Logging</h2>
-                <p>Records simulation progress and checks for numerical
-                stability.</p>
-                <p>This event: 1. Calculates the total kinetic energy of
-                the system 2. Writes simulation data to the log file 3.
-                Checks for numerical stability based on kinetic energy
-                values 4. Terminates the simulation if energy values
-                indicate instability</p>
-                <p><span class="citation"
-                data-cites="param">@param</span> i Current iteration
-                number <span class="citation"
-                data-cites="return">@return</span> Returns 1
-                (terminating the simulation) if instability is
-                detected</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb12-1">event logWriting<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
+<h2 id="simulation-logging">Simulation Logging</h2>
+<p>Records simulation progress and checks for numerical stability.</p>
+<p>This event: 1. Calculates the total kinetic energy of the system 2.
+Writes simulation data to the log file 3. Checks for numerical stability
+based on kinetic energy values 4. Terminates the simulation if energy
+values indicate instability</p>
+<p><span class="citation">@param</span> i Current
+iteration number <span class="citation">@return</span> Returns 1 (terminating the
+simulation) if instability is detected</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1">event logWriting<span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb12-2"></span>
 <span id="cb12-3">  <span class="co">// Calculate kinetic energy</span></span>
 <span id="cb12-4">  <span class="dt">double</span> ke <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
@@ -682,24 +639,24 @@
 <span id="cb12-8"></span>
 <span id="cb12-9">  <span class="dt">static</span> <span class="dt">FILE</span> <span class="op">*</span>fp<span class="op">;</span></span>
 <span id="cb12-10">  <span class="cf">if</span> <span class="op">(</span>pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-11">    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>mode <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="st">&quot;w&quot;</span> <span class="op">:</span> <span class="st">&quot;a&quot;</span><span class="op">;</span></span>
+<span id="cb12-11">    <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>mode <span class="op">=</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">?</span> <span class="st">"w"</span> <span class="op">:</span> <span class="st">"a"</span><span class="op">;</span></span>
 <span id="cb12-12">    fp <span class="op">=</span> fopen<span class="op">(</span>logFile<span class="op">,</span> mode<span class="op">);</span></span>
 <span id="cb12-13">    <span class="cf">if</span> <span class="op">(</span>fp <span class="op">==</span> NULL<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-14">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Error opening log file</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb12-14">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Error opening log file</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb12-15">      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb12-16">    <span class="op">}</span></span>
 <span id="cb12-17"></span>
 <span id="cb12-18">    <span class="cf">if</span> <span class="op">(</span>i <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb12-19">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb12-19">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb12-20">              MAXlevel<span class="op">,</span> Oh<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
-<span id="cb12-21">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;i dt t ke</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb12-22">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb12-21">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"i dt t ke</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb12-22">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"Level </span><span class="sc">%d</span><span class="st">, Oh </span><span class="sc">%2.1e</span><span class="st">, We </span><span class="sc">%2.1e</span><span class="st">, Oha </span><span class="sc">%2.1e</span><span class="st">, De </span><span class="sc">%2.1e</span><span class="st">, Ec </span><span class="sc">%2.1e\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb12-23">              MAXlevel<span class="op">,</span> Oh<span class="op">,</span> We<span class="op">,</span> Oha<span class="op">,</span> De<span class="op">,</span> Ec<span class="op">);</span></span>
-<span id="cb12-24">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;i dt t ke rM</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb12-24">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"i dt t ke rM</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb12-25">    <span class="op">}</span></span>
 <span id="cb12-26"></span>
-<span id="cb12-27">    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
-<span id="cb12-28">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
+<span id="cb12-27">    fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
+<span id="cb12-28">    fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"</span><span class="sc">%d</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> dt<span class="op">,</span> t<span class="op">,</span> ke<span class="op">);</span></span>
 <span id="cb12-29"></span>
 <span id="cb12-30">    fflush<span class="op">(</span>fp<span class="op">);</span></span>
 <span id="cb12-31">    fclose<span class="op">(</span>fp<span class="op">);</span></span>
@@ -711,13 +668,13 @@
 <span id="cb12-37">  <span class="cf">if</span> <span class="op">(</span>i <span class="op">&gt;</span> <span class="fl">1e1</span> <span class="op">&amp;&amp;</span> pid<span class="op">()</span> <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb12-38">    <span class="cf">if</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span> <span class="op">||</span> ke <span class="op">&lt;</span> <span class="fl">1e-8</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb12-39">      <span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span>message <span class="op">=</span> <span class="op">(</span>ke <span class="op">&gt;</span> <span class="fl">1e2</span><span class="op">)</span> <span class="op">?</span></span>
-<span id="cb12-40">        <span class="st">&quot;The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">&quot;</span> <span class="op">:</span></span>
-<span id="cb12-41">        <span class="st">&quot;Kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">;</span></span>
+<span id="cb12-40">        <span class="st">"The kinetic energy blew up. Stopping simulation</span><span class="sc">\n</span><span class="st">"</span> <span class="op">:</span></span>
+<span id="cb12-41">        <span class="st">"Kinetic energy too small now! Stopping!</span><span class="sc">\n</span><span class="st">"</span><span class="op">;</span></span>
 <span id="cb12-42"></span>
-<span id="cb12-43">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> message<span class="op">);</span></span>
+<span id="cb12-43">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> message<span class="op">);</span></span>
 <span id="cb12-44"></span>
-<span id="cb12-45">      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">&quot;log&quot;</span><span class="op">,</span> <span class="st">&quot;a&quot;</span><span class="op">);</span></span>
-<span id="cb12-46">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> message<span class="op">);</span></span>
+<span id="cb12-45">      fp <span class="op">=</span> fopen<span class="op">(</span><span class="st">"log"</span><span class="op">,</span> <span class="st">"a"</span><span class="op">);</span></span>
+<span id="cb12-46">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> message<span class="op">);</span></span>
 <span id="cb12-47">      fflush<span class="op">(</span>fp<span class="op">);</span></span>
 <span id="cb12-48">      fclose<span class="op">(</span>fp<span class="op">);</span></span>
 <span id="cb12-49"></span>
@@ -727,6 +684,7 @@
 <span id="cb12-53">  <span class="op">}</span></span>
 <span id="cb12-54"></span>
 <span id="cb12-55"><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 

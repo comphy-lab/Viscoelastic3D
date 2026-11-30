@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>src-local/two-phaseVE.h | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,54 +411,45 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/two-phaseVE.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/src-local/two-phaseVE.h" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
+                
                 <ul>
-                <li>Modification by Vatsal Sanjay</li>
-                <li>Version 2.0, Oct 17, 2024</li>
-                </ul>
-                <h1 id="changelog">Changelog</h1>
-                <ul>
-                <li>Oct 17, 2024: added support for VE simulations.</li>
-                </ul>
-                <h1 id="brief-history">Brief history</h1>
-                <ul>
-                <li>v1.0 is the vanilla Basilisk code for two-phase
-                flows: http://basilisk.fr/src/two-phase.h +
-                http://basilisk.fr/src/two-phase-generic.h</li>
-                <li>v2.0 is the modification for viscoelastic fluids
-                using the log-conformation method.</li>
-                </ul>
-                <h1 id="two-phase-interfacial-flows">Two-phase
-                interfacial flows</h1>
-                <p>This is a modified version of <a
-                href="http://basilisk.fr/src/two-phase.h">two-phase.h</a>.
-                It contains the implementation of Viscoplastic Fluid
-                (Bingham Fluid).<br/> This file helps setup simulations
-                for flows of two fluids separated by an interface
-                (i.e. immiscible fluids). It is typically used in
-                combination with a <a
-                href="navier-stokes/centered.h">Navier–Stokes
-                solver</a>.</p>
-                <p>The interface between the fluids is tracked with a
-                Volume-Of-Fluid method. The volume fraction in fluid 1
-                is <span class="math inline">\(f=1\)</span> and <span
-                class="math inline">\(f=0\)</span> in fluid 2. The
-                densities and dynamic viscosities for fluid 1 and 2 are
-                <em>rho1</em>, <em>mu1</em>, <em>rho2</em>,
-                <em>mu2</em>, respectively.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#include </span><a href="http://basilisk.fr/src/vof.h" title="Link to Basilisk source for vof.h"><span class="im">"vof.h"</span></a></span>
+<li>Modification by Vatsal Sanjay</li>
+<li>Version 2.0, Oct 17, 2024</li>
+</ul>
+<h1 id="changelog">Changelog</h1>
+<ul>
+<li>Oct 17, 2024: added support for VE simulations.</li>
+</ul>
+<h1 id="brief-history">Brief history</h1>
+<ul>
+<li>v1.0 is the vanilla Basilisk code for two-phase flows:
+http://basilisk.fr/src/two-phase.h +
+http://basilisk.fr/src/two-phase-generic.h</li>
+<li>v2.0 is the modification for viscoelastic fluids using the
+log-conformation method.</li>
+</ul>
+<h1 id="two-phase-interfacial-flows">Two-phase interfacial flows</h1>
+<p>This is a modified version of <a href="http://basilisk.fr/src/two-phase.h" rel="noopener noreferrer">two-phase.h</a>. It contains
+the implementation of Viscoplastic Fluid (Bingham Fluid).<br> This file
+helps setup simulations for flows of two fluids separated by an
+interface (i.e.&nbsp;immiscible fluids). It is typically used in combination
+with a <a href="navier-stokes/centered.h" rel="noopener noreferrer">Navier–Stokes solver</a>.</p>
+<p>The interface between the fluids is tracked with a Volume-Of-Fluid
+method. The volume fraction in fluid 1 is <span class="math inline">\(f=1\)</span> and <span class="math inline">\(f=0\)</span> in fluid 2. The densities and dynamic
+viscosities for fluid 1 and 2 are <em>rho1</em>, <em>mu1</em>,
+<em>rho2</em>, <em>mu2</em>, respectively.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#include </span><a href="https://basilisk.fr/src/vof.h" title="Link to Basilisk source for vof.h" rel="noopener noreferrer"><span class="im">"vof.h"</span></a></span>
 <span id="cb1-2"></span>
 <span id="cb1-3">scalar f<span class="op">[],</span> <span class="op">*</span> interfaces <span class="op">=</span> <span class="op">{</span>f<span class="op">};</span></span>
 <span id="cb1-4"></span>
@@ -465,12 +457,10 @@
 <span id="cb1-6"><span class="dt">double</span> G1 <span class="op">=</span> <span class="fl">0.</span><span class="op">,</span> G2 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span> <span class="co">// elastic moduli</span></span>
 <span id="cb1-7"><span class="dt">double</span> lambda1 <span class="op">=</span> <span class="fl">0.</span><span class="op">,</span> lambda2 <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span> <span class="co">// relaxation times</span></span>
 <span id="cb1-8"><span class="dt">double</span> TOLelastic <span class="op">=</span> <span class="fl">1e-2</span><span class="op">;</span> <span class="co">// tolerance for elastic modulus #TOFIX: this must always be a very small number.</span></span></code></pre></div></div>
-                <p>Auxilliary fields are necessary to define the
-                (variable) specific volume <span
-                class="math inline">\(\alpha=1/\rho\)</span> as well as
-                the cell-centered density.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1">face vector alphav<span class="op">[];</span></span>
+<p>Auxilliary fields are necessary to define the (variable) specific
+volume <span class="math inline">\(\alpha=1/\rho\)</span> as well as the
+cell-centered density.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1">face vector alphav<span class="op">[];</span></span>
 <span id="cb2-2">scalar rhov<span class="op">[];</span></span>
 <span id="cb2-3">scalar Gpd<span class="op">[];</span></span>
 <span id="cb2-4">scalar lambdapd<span class="op">[];</span></span>
@@ -480,38 +470,32 @@
 <span id="cb2-8">  rho <span class="op">=</span> rhov<span class="op">;</span></span>
 <span id="cb2-9">  Gp <span class="op">=</span> Gpd<span class="op">;</span></span>
 <span id="cb2-10">  lambda <span class="op">=</span> lambdapd<span class="op">;</span></span></code></pre></div></div>
-                <p>If the viscosity is non-zero, we need to allocate the
-                face-centered viscosity field.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1">  mu <span class="op">=</span> new face vector<span class="op">;</span></span>
+<p>If the viscosity is non-zero, we need to allocate the face-centered
+viscosity field.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1">  mu <span class="op">=</span> new face vector<span class="op">;</span></span>
 <span id="cb3-2"><span class="op">}</span></span></code></pre></div></div>
-                <p>The density and viscosity are defined using
-                arithmetic averages by default. The user can overload
-                these definitions to use other types of averages
-                (i.e. harmonic).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="pp">#ifndef rho</span></span>
+<p>The density and viscosity are defined using arithmetic averages by
+default. The user can overload these definitions to use other types of
+averages (i.e.&nbsp;harmonic).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="pp">#ifndef rho</span></span>
 <span id="cb4-2"><span class="pp"># define rho</span><span class="op">(</span><span class="pp">f</span><span class="op">)</span><span class="pp"> </span><span class="op">(</span><span class="pp">clamp</span><span class="op">(</span><span class="pp">f</span><span class="op">,</span><span class="fl">0.</span><span class="op">,</span><span class="fl">1.</span><span class="op">)*(</span><span class="pp">rho1 </span><span class="op">-</span><span class="pp"> rho2</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> rho2</span><span class="op">)</span><span class="pp"></span><span class="dv">62</span><span class="pp"></span></span>
 <span id="cb4-3"><span class="pp">#endif</span></span>
 <span id="cb4-4"><span class="pp">#ifndef mu</span></span>
 <span id="cb4-5"><span class="co">// for Arithmetic mean, use this</span></span>
 <span id="cb4-6"><span class="pp"># define mu</span><span class="op">(</span><span class="pp">f</span><span class="op">)</span><span class="pp">  </span><span class="op">(</span><span class="pp">clamp</span><span class="op">(</span><span class="pp">f</span><span class="op">,</span><span class="fl">0.</span><span class="op">,</span><span class="fl">1.</span><span class="op">)*(</span><span class="pp">mu1 </span><span class="op">-</span><span class="pp"> mu2</span><span class="op">)</span><span class="pp"> </span><span class="op">+</span><span class="pp"> mu2</span><span class="op">)</span><span class="pp"></span><span class="dv">66</span><span class="pp"></span></span>
 <span id="cb4-7"><span class="pp">#endif</span></span></code></pre></div></div>
-                <p>We have the option of using some “smearing” of the
-                density/viscosity jump.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="pp">#ifdef FILTERED</span></span>
+<p>We have the option of using some “smearing” of the density/viscosity
+jump.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="pp">#ifdef FILTERED</span></span>
 <span id="cb5-2">scalar sf<span class="op">[];</span></span>
 <span id="cb5-3"><span class="pp">#else</span></span>
 <span id="cb5-4"><span class="pp"># define sf f</span><span class="dv">76</span><span class="pp"></span></span>
 <span id="cb5-5"><span class="pp">#endif</span></span>
 <span id="cb5-6"></span>
 <span id="cb5-7">event tracer_advection <span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span></code></pre></div></div>
-                <p>When using smearing of the density jump, we
-                initialise <em>sf</em> with the vertex-average of
-                <em>f</em>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="pp">#ifndef sf</span></span>
+<p>When using smearing of the density jump, we initialise <em>sf</em>
+with the vertex-average of <em>f</em>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="pp">#ifndef sf</span></span>
 <span id="cb6-2"><span class="pp">#if dimension &lt;=</span></span>
 <span id="cb6-3">  foreach<span class="op">()</span></span>
 <span id="cb6-4">    sf<span class="op">[]</span> <span class="op">=</span> <span class="op">(</span><span class="fl">4.</span><span class="op">*</span>f<span class="op">[]</span> <span class="op">+</span></span>
@@ -530,41 +514,40 @@
 <span id="cb6-17"><span class="pp">#endif</span></span>
 <span id="cb6-18"></span>
 <span id="cb6-19"><span class="pp">#if TREE</span></span>
-<span id="cb6-20">  sf<span class="op">.</span>prolongation <span class="op">=</span> refine_bilinear<span class="op">;</span></span>
-<span id="cb6-21">  sf<span class="op">.</span>dirty <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> <span class="co">// boundary conditions need to be updated</span></span>
-<span id="cb6-22"><span class="pp">#endif</span></span>
-<span id="cb6-23"><span class="op">}</span></span>
-<span id="cb6-24"></span>
-<span id="cb6-25">event properties <span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-26"></span>
-<span id="cb6-27">  foreach_face<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb6-28">    <span class="dt">double</span> ff <span class="op">=</span> <span class="op">(</span>sf<span class="op">[]</span> <span class="op">+</span> sf<span class="op">[-</span><span class="dv">1</span><span class="op">])/</span><span class="fl">2.</span><span class="op">;</span></span>
-<span id="cb6-29">    alphav<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> fm<span class="op">.</span>x<span class="op">[]/</span>rho<span class="op">(</span>ff<span class="op">);</span></span>
-<span id="cb6-30">    face vector muv <span class="op">=</span> mu<span class="op">;</span></span>
-<span id="cb6-31">    muv<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> fm<span class="op">.</span>x<span class="op">[]*</span>mu<span class="op">(</span>ff<span class="op">);</span></span>
-<span id="cb6-32">  <span class="op">}</span></span>
-<span id="cb6-33"></span>
-<span id="cb6-34">  foreach<span class="op">(){</span></span>
-<span id="cb6-35">    rhov<span class="op">[]</span> <span class="op">=</span> cm<span class="op">[]*</span>rho<span class="op">(</span>sf<span class="op">[]);</span></span>
-<span id="cb6-36"></span>
-<span id="cb6-37">    Gpd<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb6-38">    lambdapd<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
-<span id="cb6-39"></span>
-<span id="cb6-40">    <span class="cf">if</span> <span class="op">(</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">)</span> <span class="op">&gt;</span> TOLelastic<span class="op">){</span></span>
-<span id="cb6-41">      Gpd<span class="op">[]</span> <span class="op">+=</span> G1<span class="op">*</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
-<span id="cb6-42">      lambdapd<span class="op">[]</span> <span class="op">+=</span> lambda1<span class="op">*</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
-<span id="cb6-43">    <span class="op">}</span></span>
-<span id="cb6-44">    <span class="cf">if</span> <span class="op">(</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">)</span> <span class="op">&gt;</span> TOLelastic<span class="op">){</span></span>
-<span id="cb6-45">      Gpd<span class="op">[]</span> <span class="op">+=</span> G2<span class="op">*</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
-<span id="cb6-46">      lambdapd<span class="op">[]</span> <span class="op">+=</span> lambda2<span class="op">*</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
-<span id="cb6-47">    <span class="op">}</span></span>
-<span id="cb6-48">  <span class="op">}</span></span>
-<span id="cb6-49"></span>
-<span id="cb6-50"><span class="pp">#if TREE</span></span>
-<span id="cb6-51">  sf<span class="op">.</span>prolongation <span class="op">=</span> fraction_refine<span class="op">;</span></span>
-<span id="cb6-52">  sf<span class="op">.</span>dirty <span class="op">=</span> <span class="kw">true</span><span class="op">;</span> <span class="co">// boundary conditions need to be updated</span></span>
-<span id="cb6-53"><span class="pp">#endif</span></span>
-<span id="cb6-54"><span class="op">}</span></span></code></pre></div></div>
+<span id="cb6-20">  set_prolongation <span class="op">(</span>sf<span class="op">,</span> refine_bilinear<span class="op">);</span></span>
+<span id="cb6-21"><span class="pp">#endif</span></span>
+<span id="cb6-22"><span class="op">}</span></span>
+<span id="cb6-23"></span>
+<span id="cb6-24">event properties <span class="op">(</span>i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-25"></span>
+<span id="cb6-26">  foreach_face<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-27">    <span class="dt">double</span> ff <span class="op">=</span> <span class="op">(</span>sf<span class="op">[]</span> <span class="op">+</span> sf<span class="op">[-</span><span class="dv">1</span><span class="op">])/</span><span class="fl">2.</span><span class="op">;</span></span>
+<span id="cb6-28">    alphav<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> fm<span class="op">.</span>x<span class="op">[]/</span>rho<span class="op">(</span>ff<span class="op">);</span></span>
+<span id="cb6-29">    face vector muv <span class="op">=</span> mu<span class="op">;</span></span>
+<span id="cb6-30">    muv<span class="op">.</span>x<span class="op">[]</span> <span class="op">=</span> fm<span class="op">.</span>x<span class="op">[]*</span>mu<span class="op">(</span>ff<span class="op">);</span></span>
+<span id="cb6-31">  <span class="op">}</span></span>
+<span id="cb6-32"></span>
+<span id="cb6-33">  foreach<span class="op">(){</span></span>
+<span id="cb6-34">    rhov<span class="op">[]</span> <span class="op">=</span> cm<span class="op">[]*</span>rho<span class="op">(</span>sf<span class="op">[]);</span></span>
+<span id="cb6-35"></span>
+<span id="cb6-36">    Gpd<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
+<span id="cb6-37">    lambdapd<span class="op">[]</span> <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
+<span id="cb6-38"></span>
+<span id="cb6-39">    <span class="cf">if</span> <span class="op">(</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">)</span> <span class="op">&gt;</span> TOLelastic<span class="op">){</span></span>
+<span id="cb6-40">      Gpd<span class="op">[]</span> <span class="op">+=</span> G1<span class="op">*</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
+<span id="cb6-41">      lambdapd<span class="op">[]</span> <span class="op">+=</span> lambda1<span class="op">*</span>clamp<span class="op">(</span>sf<span class="op">[],</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
+<span id="cb6-42">    <span class="op">}</span></span>
+<span id="cb6-43">    <span class="cf">if</span> <span class="op">(</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">)</span> <span class="op">&gt;</span> TOLelastic<span class="op">){</span></span>
+<span id="cb6-44">      Gpd<span class="op">[]</span> <span class="op">+=</span> G2<span class="op">*</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
+<span id="cb6-45">      lambdapd<span class="op">[]</span> <span class="op">+=</span> lambda2<span class="op">*</span>clamp<span class="op">((</span><span class="dv">1</span><span class="op">-</span>sf<span class="op">[]),</span> <span class="fl">0.</span><span class="op">,</span> <span class="fl">1.</span><span class="op">);</span></span>
+<span id="cb6-46">    <span class="op">}</span></span>
+<span id="cb6-47">  <span class="op">}</span></span>
+<span id="cb6-48"></span>
+<span id="cb6-49"><span class="pp">#if TREE</span></span>
+<span id="cb6-50">  set_prolongation <span class="op">(</span>sf<span class="op">,</span> fraction_refine<span class="op">);</span></span>
+<span id="cb6-51"><span class="pp">#endif</span></span>
+<span id="cb6-52"><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 

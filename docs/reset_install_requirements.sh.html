@@ -198,7 +198,7 @@
   </style>
 
   <!-- Critical Meta Tags -->
-  <meta name="description" content="rm -rf basilisk rm -rf .projectconfig darcs clone http://basilisk.fr/basilisk cd basilisk/src if [[ '\$OSTYPE' == 'darwin' ]]; then echo 'Using MacOS' ln -s ...">
+  <meta name="description" content="set -euo pipefail REF=&#x27;\${1:-v2026-08-30}&#x27; curl -sL &#x27;https://raw.githubusercontent.com/comphy-lab/basilisk-C/\${REF}/resetinstallbasilisk-ref-locked.sh&#x27; \ | ...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
   <meta name="keywords" content="install, requirements, reset">
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -422,33 +423,15 @@
                     </a>
                 </div>
                 
-                <h1
-                id="reset_install_requirements.sh">reset_install_requirements.sh</h1>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/bin/zsh</span></span>
-<span id="cb1-2"><span class="co"># MacOS only. modify using http://basilisk.fr/src/INSTALL </span></span>
-<span id="cb1-3"><span class="co"># ensures that we are always using the latest version of basilisk</span></span>
+                <h1 id="reset_install_requirements.sh">reset_install_requirements.sh</h1>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode bash"><code class="sourceCode bash"><span id="cb1-1"><span class="co">#!/usr/bin/env bash</span></span>
+<span id="cb1-2"><span class="co"># Install the CoMPhy ref-locked Basilisk tree into ./basilisk (gitignored).</span></span>
+<span id="cb1-3"><span class="bu">set</span> <span class="at">-euo</span> pipefail</span>
 <span id="cb1-4"></span>
-<span id="cb1-5"><span class="fu">rm</span> <span class="at">-rf</span> basilisk</span>
-<span id="cb1-6"><span class="fu">rm</span> <span class="at">-rf</span> .project_config</span>
-<span id="cb1-7"></span>
-<span id="cb1-8"><span class="ex">darcs</span> clone http://basilisk.fr/basilisk</span>
-<span id="cb1-9"><span class="bu">cd</span> basilisk/src</span>
-<span id="cb1-10"></span>
-<span id="cb1-11"><span class="cf">if</span> <span class="kw">[[</span> <span class="st">&quot;</span><span class="dt">\$</span><span class="st">OSTYPE&quot;</span> <span class="ot">==</span> <span class="st">&quot;darwin&quot;</span><span class="pp">*</span> <span class="kw">]];</span> <span class="cf">then</span></span>
-<span id="cb1-12">    <span class="bu">echo</span> <span class="st">&quot;Using MacOS&quot;</span></span>
-<span id="cb1-13">    <span class="fu">ln</span> <span class="at">-s</span> config.osx config</span>
-<span id="cb1-14"><span class="cf">else</span></span>
-<span id="cb1-15">    <span class="bu">echo</span> <span class="st">&quot;Using Linux&quot;</span></span>
-<span id="cb1-16">    <span class="fu">ln</span> <span class="at">-s</span> config.gcc config</span>
-<span id="cb1-17"><span class="cf">fi</span></span>
-<span id="cb1-18"><span class="fu">make</span></span>
-<span id="cb1-19"></span>
-<span id="cb1-20"><span class="bu">echo</span> <span class="st">&quot;export BASILISK=</span><span class="dt">\$</span><span class="st">PWD&quot;</span> <span class="op">&gt;&gt;</span> ../../.project_config</span>
-<span id="cb1-21"><span class="bu">echo</span> <span class="st">&quot;export PATH=</span><span class="dt">\\</span><span class="va">$PATH</span><span class="st">:</span><span class="dt">\\</span><span class="va">$BASILISK</span><span class="st">&quot;</span> <span class="op">&gt;&gt;</span> ../../.project_config</span>
-<span id="cb1-22"></span>
-<span id="cb1-23"><span class="bu">source</span> ../../.project_config </span>
-<span id="cb1-24"></span></code></pre></div></div>
+<span id="cb1-5"><span class="va">REF</span><span class="op">=</span><span class="st">"</span><span class="dt">\$</span><span class="st">{1:-v2026-08-30}"</span></span>
+<span id="cb1-6"><span class="ex">curl</span> <span class="at">-sL</span> <span class="st">"https://raw.githubusercontent.com/comphy-lab/basilisk-C/</span><span class="dt">\$</span><span class="st">{REF}/reset_install_basilisk-ref-locked.sh"</span> <span class="dt">\</span></span>
+<span id="cb1-7">  <span class="kw">|</span> <span class="fu">bash</span> <span class="at">-s</span> <span class="at">--</span> <span class="at">--ref</span><span class="op">=</span><span class="st">"</span><span class="dt">\$</span><span class="st">{REF}"</span> <span class="at">--hard</span></span></code></pre></div></div>
+
             </div>
         </main>
 

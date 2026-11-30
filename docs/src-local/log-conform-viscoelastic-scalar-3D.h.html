@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>src-local/log-conform-viscoelastic-scalar-3D.h | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,294 +411,228 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">src-local/log-conform-viscoelastic-scalar-3D.h</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/src-local/log-conform-viscoelastic-scalar-3D.h" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
-                <h1
-                id="log-conformation-method-for-3d-viscoelastic-fluids">Log-Conformation
-                Method for 3D Viscoelastic Fluids</h1>
-                <h2 id="overview">Overview</h2>
-                <ul>
-                <li><strong>Title</strong>:
-                log-conform-viscoelastic-3D.h</li>
-                <li><strong>Version</strong>: 2.6</li>
-                <li><strong>Description</strong>: Implementation of the
-                log-conformation method for viscoelastic fluids in
-                3D</li>
-                </ul>
-                <h3 id="key-features">Key Features</h3>
-                <ol type="1">
-                <li>Conformation tensor A exists across the domain and
-                relaxes according to λ</li>
-                <li>Stress acts according to elastic modulus G</li>
-                <li>3D implementation extending
-                log-conform-viscoelastic-scalar-2D.h</li>
-                <li>Eigenvalue clamping for numerical stability</li>
-                </ol>
-                <h3 id="author-information">Author Information</h3>
-                <ul>
-                <li><strong>Name</strong>: Vatsal Sanjay</li>
-                <li><strong>Email</strong>: vatsalsanjay@gmail.com</li>
-                <li><strong>Institution</strong>: Physics of Fluids</li>
-                <li><strong>Last Updated</strong>: Mar 16, 2025</li>
-                </ul>
-                <h3 id="dependencies">Dependencies</h3>
-                <ul>
-                <li>bcg.h: Bell-Collela-Glaz scheme for advection</li>
-                <li>eigen_decomposition.h: For 3D eigenvalue
-                computation</li>
-                <li>navier-stokes/centered.h: For base flow solver</li>
-                </ul>
-                <h3 id="references">References</h3>
-                <ul>
-                <li>Fattal &amp; Kupferman (2004, 2005): Original
-                log-conformation method</li>
-                <li>Comminal et al. (2015): Constitutive model
-                functions</li>
-                <li>Hao &amp; Pan (2007): Split scheme
-                implementation</li>
-                </ul>
-                <h2 id="version-history">Version History</h2>
-                <h3 id="v1.0-oct-19-2024">v1.0 (Oct 19, 2024)</h3>
-                <ul>
-                <li>Initial 3D implementation</li>
-                <li>Scalar implementation approach</li>
-                </ul>
-                <h3 id="v1.1-oct-20-2024">v1.1 (Oct 20, 2024)</h3>
-                <ul>
-                <li>Added negative eigenvalue detection</li>
-                <li>Added error reporting system</li>
-                </ul>
-                <h3 id="v2.0-oct-29-2024">v2.0 (Oct 29, 2024)</h3>
-                <ul>
-                <li>Major matrix algebra corrections for 3D</li>
-                <li>Optimized tensor calculations</li>
-                <li>Improved code structure and documentation</li>
-                </ul>
-                <h3 id="v2.1-oct-29-2024">v2.1 (Oct 29, 2024)</h3>
-                <ul>
-                <li>Added initialization functions for tensor
-                structures</li>
-                </ul>
-                <h3 id="v2.2-nov-3-2024">v2.2 (Nov 3, 2024)</h3>
-                <ul>
-                <li>Refactored tensor operations</li>
-                <li>Improved code maintainability</li>
-                <li>Enhanced tensor manipulation consistency</li>
-                </ul>
-                <h3 id="v2.3-nov-14-2024">v2.3 (Nov 14, 2024)</h3>
-                <ul>
-                <li>Added infinite Deborah number support</li>
-                </ul>
-                <h3 id="v2.5-nov-23-2024">v2.5 (Nov 23, 2024)</h3>
-                <ul>
-                <li>Documentation improvements</li>
-                <li>Added mathematical explanations</li>
-                </ul>
-                <h3 id="v2.6-mar-16-2025">v2.6 (Mar 16, 2025)</h3>
-                <ul>
-                <li>Implemented eigenvalue clamping system</li>
-                <li>Added minimum eigenvalue threshold (EIGENVALUE_MIN =
-                1e-8)</li>
-                <li>Improved numerical stability handling</li>
-                <li>Added diagnostic capabilities</li>
-                <li>Fixed 3D velocity gradient calculation</li>
-                </ul>
-                <h2 id="implementation-notes">Implementation Notes</h2>
-                <ol type="1">
-                <li>The code extends the standard Basilisk
-                log-conformation implementation</li>
-                <li>Uses G-λ formulation for better physical
-                interpretation</li>
-                <li>Fixes surface tension coupling with polymeric
-                stress</li>
-                <li>Includes both 2D and 3D implementations</li>
-                <li>Uses atomic operations for thread-safe
-                diagnostics</li>
-                </ol>
-                <h2 id="future-work">Future Work</h2>
-                <h3 id="axisymmetric-compatibility">Axisymmetric
-                Compatibility</h3>
-                <ul>
-                <li>Currently not implemented</li>
-                <li>Use log-conform-viscoelastic-scalar-2D.h for axi
-                cases</li>
-                <li>Or use log-conform-viscoelastic.h for better
-                efficiency</li>
-                </ul>
-                <h3 id="metric-terms-improvements">Metric Terms
-                Improvements</h3>
-                <ul class="task-list">
-                <li><label><input type="checkbox" />Enforce tensor
-                compatibility using foreach_dimension</label></li>
-                <li><label><input type="checkbox" />Complete metric
-                terms (cm, fm) implementation</label></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#if AXI</span></span>
-<span id="cb1-2"><span class="pp">#error &quot;axi compatibility is not there. To keep the code easy to read, we will not implement axi compatibility just yet.&quot;</span></span>
+                
+                <h1 id="log-conformation-method-for-3d-viscoelastic-fluids">Log-Conformation
+Method for 3D Viscoelastic Fluids</h1>
+<h2 id="overview">Overview</h2>
+<ul>
+<li><strong>Title</strong>: log-conform-viscoelastic-3D.h</li>
+<li><strong>Version</strong>: 2.6</li>
+<li><strong>Description</strong>: Implementation of the log-conformation
+method for viscoelastic fluids in 3D</li>
+</ul>
+<h3 id="key-features">Key Features</h3>
+<ol type="1">
+<li>Conformation tensor A exists across the domain and relaxes according
+to λ</li>
+<li>Stress acts according to elastic modulus G</li>
+<li>3D implementation extending
+log-conform-viscoelastic-scalar-2D.h</li>
+<li>Eigenvalue clamping for numerical stability</li>
+</ol>
+<h3 id="author-information">Author Information</h3>
+<ul>
+<li><strong>Name</strong>: Vatsal Sanjay</li>
+<li><strong>Email</strong>: vatsalsanjay@gmail.com</li>
+<li><strong>Institution</strong>: Physics of Fluids</li>
+<li><strong>Last Updated</strong>: Mar 16, 2025</li>
+</ul>
+<h3 id="dependencies">Dependencies</h3>
+<ul>
+<li>bcg.h: Bell-Collela-Glaz scheme for advection</li>
+<li>eigen_decomposition.h: For 3D eigenvalue computation</li>
+<li>navier-stokes/centered.h: For base flow solver</li>
+</ul>
+<h3 id="references">References</h3>
+<ul>
+<li>Fattal &amp; Kupferman (2004, 2005): Original log-conformation
+method</li>
+<li>Comminal et al.&nbsp;(2015): Constitutive model functions</li>
+<li>Hao &amp; Pan (2007): Split scheme implementation</li>
+</ul>
+<h2 id="version-history">Version History</h2>
+<h3 id="v1.0-oct-19-2024">v1.0 (Oct 19, 2024)</h3>
+<ul>
+<li>Initial 3D implementation</li>
+<li>Scalar implementation approach</li>
+</ul>
+<h3 id="v1.1-oct-20-2024">v1.1 (Oct 20, 2024)</h3>
+<ul>
+<li>Added negative eigenvalue detection</li>
+<li>Added error reporting system</li>
+</ul>
+<h3 id="v2.0-oct-29-2024">v2.0 (Oct 29, 2024)</h3>
+<ul>
+<li>Major matrix algebra corrections for 3D</li>
+<li>Optimized tensor calculations</li>
+<li>Improved code structure and documentation</li>
+</ul>
+<h3 id="v2.1-oct-29-2024">v2.1 (Oct 29, 2024)</h3>
+<ul>
+<li>Added initialization functions for tensor structures</li>
+</ul>
+<h3 id="v2.2-nov-3-2024">v2.2 (Nov 3, 2024)</h3>
+<ul>
+<li>Refactored tensor operations</li>
+<li>Improved code maintainability</li>
+<li>Enhanced tensor manipulation consistency</li>
+</ul>
+<h3 id="v2.3-nov-14-2024">v2.3 (Nov 14, 2024)</h3>
+<ul>
+<li>Added infinite Deborah number support</li>
+</ul>
+<h3 id="v2.5-nov-23-2024">v2.5 (Nov 23, 2024)</h3>
+<ul>
+<li>Documentation improvements</li>
+<li>Added mathematical explanations</li>
+</ul>
+<h3 id="v2.6-mar-16-2025">v2.6 (Mar 16, 2025)</h3>
+<ul>
+<li>Implemented eigenvalue clamping system</li>
+<li>Added minimum eigenvalue threshold (EIGENVALUE_MIN = 1e-8)</li>
+<li>Improved numerical stability handling</li>
+<li>Added diagnostic capabilities</li>
+<li>Fixed 3D velocity gradient calculation</li>
+</ul>
+<h2 id="implementation-notes">Implementation Notes</h2>
+<ol type="1">
+<li>The code extends the standard Basilisk log-conformation
+implementation</li>
+<li>Uses G-λ formulation for better physical interpretation</li>
+<li>Fixes surface tension coupling with polymeric stress</li>
+<li>Includes both 2D and 3D implementations</li>
+<li>Uses atomic operations for thread-safe diagnostics</li>
+</ol>
+<h2 id="future-work">Future Work</h2>
+<h3 id="axisymmetric-compatibility">Axisymmetric Compatibility</h3>
+<ul>
+<li>Currently not implemented</li>
+<li>Use log-conform-viscoelastic-scalar-2D.h for axi cases</li>
+<li>Or use log-conform-viscoelastic.h for better efficiency</li>
+</ul>
+<h3 id="metric-terms-improvements">Metric Terms Improvements</h3>
+<ul class="task-list">
+<li>Enforce tensor compatibility using
+foreach_dimension</li>
+<li>Complete metric terms (cm, fm)
+implementation</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#if AXI</span></span>
+<span id="cb1-2"><span class="pp">#error "axi compatibility is not there. To keep the code easy to read, we will not implement axi compatibility just yet."</span></span>
 <span id="cb1-3"><span class="pp">#endif</span></span></code></pre></div></div>
-                <h1
-                id="the-log-conformation-method-for-some-viscoelastic-constitutive-models">The
-                log-conformation method for some viscoelastic
-                constitutive models</h1>
-                <h2 id="introduction">Introduction</h2>
-                <p>Viscoelastic fluids exhibit both viscous and elastic
-                behaviour when subjected to deformation. Therefore these
-                materials are governed by the Navier–Stokes equations
-                enriched with an extra <em>elastic</em> stress <span
-                class="math inline">\(Tij\)</span> <span
-                class="math display">\[
-                \rho\left[\partial_t\mathbf{u}+\nabla\cdot(\mathbf{u}\otimes\mathbf{u})\right]
-                =
-                - \nabla p + \nabla\cdot(2\mu_s\mathbf{D}) +
-                \nabla\cdot\mathbf{T}
-                + \rho\mathbf{a}
-                \]</span> where <span
-                class="math inline">\(\mathbf{D}=[\nabla\mathbf{u} +
-                (\nabla\mathbf{u})^T]/2\)</span> is the deformation
-                tensor and <span class="math inline">\(\mu_s\)</span> is
-                the solvent viscosity of the viscoelastic fluid.</p>
-                <p>The <em>polymeric</em> stress <span
-                class="math inline">\(\mathbf{T}\)</span> represents
-                memory effects due to the polymers. Several constitutive
-                rheological models are available in the literature where
-                the polymeric stress <span
-                class="math inline">\(\mathbf{T}\)</span> is typically a
-                function <span
-                class="math inline">\(\mathbf{f_s}(\cdot)\)</span> of
-                the conformation tensor <span
-                class="math inline">\(\mathbf{A}\)</span> such as <span
-                class="math display">\[
-                \mathbf{T} = G_p \mathbf{f_s}(\mathbf{A})
-                \]</span> where <span class="math inline">\(G_p\)</span>
-                is the elastic modulus and <span
-                class="math inline">\(\mathbf{f_s}(\cdot)\)</span> is
-                the relaxation function.</p>
-                <p>The conformation tensor <span
-                class="math inline">\(\mathbf{A}\)</span> is related to
-                the deformation of the polymer chains. <span
-                class="math inline">\(\mathbf{A}\)</span> is governed by
-                the equation <span class="math display">\[
-                D_t \mathbf{A} - \mathbf{A} \cdot \nabla \mathbf{u} -
-                \nabla
-                \mathbf{u}^{T} \cdot \mathbf{A} =
-                -\frac{\mathbf{f_r}(\mathbf{A})}{\lambda}
-                \]</span> where <span class="math inline">\(D_t\)</span>
-                denotes the material derivative and <span
-                class="math inline">\(\mathbf{f_r}(\cdot)\)</span> is
-                the relaxation function. Here, <span
-                class="math inline">\(\lambda\)</span> is the relaxation
-                time.</p>
-                <p>In the case of an Oldroyd-B viscoelastic fluid, <span
-                class="math inline">\(\mathbf{f}_s
-                (\mathbf{A}) = \mathbf{f}_r (\mathbf{A}) = \mathbf{A}
-                -\mathbf{I}\)</span>, and the above equations can be
-                combined to avoid the use of <span
-                class="math inline">\(\mathbf{A}\)</span> <span
-                class="math display">\[
-                \mathbf{T} + \lambda (D_t \mathbf{T} -
-                \mathbf{T} \cdot \nabla \mathbf{u} -
-                \nabla \mathbf{u}^{T} \cdot \mathbf{T})  = 2 G_p\lambda
-                \mathbf{D}
-                \]</span></p>
-                <p><a href="#comminal2015">Comminal et al. (2015)</a>
-                gathered the functions <span
-                class="math inline">\(\mathbf{f}_s (\mathbf{A})\)</span>
-                and <span class="math inline">\(\mathbf{f}_r
-                (\mathbf{A})\)</span> for different constitutive
-                models.</p>
-                <h2 id="parameters">Parameters</h2>
-                <p>The primary parameters are the relaxation time <span
-                class="math inline">\(\lambda\)</span> and the elastic
-                modulus <span class="math inline">\(G_p\)</span>. The
-                solvent viscosity <span
-                class="math inline">\(\mu_s\)</span> is defined in the
-                <a href="navier-stokes/centered.h">Navier-Stokes
-                solver</a>.</p>
-                <p>Gp and lambda are defined in <a
-                href="two-phaseVE.h">two-phaseVE.h</a>.</p>
-                <h2 id="the-log-conformation-approach">The log
-                conformation approach</h2>
-                <p>The numerical resolution of viscoelastic fluid
-                problems often faces the <a
-                href="http://www.ma.huji.ac.il/~razk/iWeb/My_Site/Research_files/Visco1.pdf">High-Weissenberg
-                Number Problem</a>. This is a numerical instability
-                appearing when strongly elastic flows create regions of
-                high stress and fine features. This instability poses
-                practical limits to the values of the relaxation time of
-                the viscoelastic fluid, <span
-                class="math inline">\(\lambda\)</span>. <a
-                href="#fattal2004">Fattal &amp; Kupferman (2004,
-                2005)</a> identified the exponential nature of the
-                solution as the origin of the instability. They proposed
-                to use the logarithm of the conformation tensor <span
-                class="math inline">\(\Psi = \log \, \mathbf{A}\)</span>
-                rather than the viscoelastic stress tensor to circumvent
-                the instability.</p>
-                <p>The constitutive equation for the log of the
-                conformation tensor is <span class="math display">\[
-                D_t \Psi = (\Omega \cdot \Psi -\Psi \cdot \Omega) + 2
-                \mathbf{B} +
-                \frac{e^{-\Psi} \mathbf{f}_r (e^{\Psi})}{\lambda}
-                \]</span> where <span
-                class="math inline">\(\Omega\)</span> and <span
-                class="math inline">\(\mathbf{B}\)</span> are tensors
-                that result from the decomposition of the transpose of
-                the tensor gradient of the velocity <span
-                class="math display">\[
-                (\nabla \mathbf{u})^T = \Omega + \mathbf{B} + N
-                \mathbf{A}^{-1}
-                \]</span></p>
-                <p>The antisymmetric tensor <span
-                class="math inline">\(\Omega\)</span> requires only the
-                memory of a scalar in 2D since, <span
-                class="math display">\[
-                \Omega = \left(
-                \begin{array}{cc}
-                0 &amp; \Omega_{12} \\
-                -\Omega_{12} &amp; 0
-                \end{array}
-                \right)
-                \]</span></p>
-                <p>For 3D, <span class="math inline">\(\Omega\)</span>
-                is a skew-symmetric tensor given by</p>
-                <p><span class="math display">\[
-                \Omega = \left(
-                \begin{array}{ccc}
-                0 &amp; \Omega_{12} &amp; \Omega_{13} \\
-                -\Omega_{12} &amp; 0 &amp; \Omega_{23} \\
-                -\Omega_{13} &amp; -\Omega_{23} &amp; 0
-                \end{array}
-                \right)
-                \]</span></p>
-                <p>The log-conformation tensor, <span
-                class="math inline">\(\Psi\)</span>, is related to the
-                polymeric stress tensor <span
-                class="math inline">\(\mathbf{T}\)</span>, by the strain
-                function <span class="math inline">\(\mathbf{f}_s
-                (\mathbf{A})\)</span> <span class="math display">\[
-                \Psi = \log \, \mathbf{A} \quad \mathrm{and} \quad
-                \mathbf{T} =
-                \frac{G_p}{\lambda} \mathbf{f}_s (\mathbf{A})
-                \]</span> where <span class="math inline">\(Tr\)</span>
-                denotes the trace of the tensor and <span
-                class="math inline">\(L\)</span> is an additional
-                property of the viscoelastic fluid.</p>
-                <p>We will use the Bell–Collela–Glaz scheme to advect
-                the log-conformation tensor <span
-                class="math inline">\(\Psi\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="co">/*</span></span>
+<h1 id="the-log-conformation-method-for-some-viscoelastic-constitutive-models">The
+log-conformation method for some viscoelastic constitutive models</h1>
+<h2 id="introduction">Introduction</h2>
+<p>Viscoelastic fluids exhibit both viscous and elastic behaviour when
+subjected to deformation. Therefore these materials are governed by the
+Navier–Stokes equations enriched with an extra <em>elastic</em> stress
+<span class="math inline">\(Tij\)</span> <span class="math display">\[
+\rho\left[\partial_t\mathbf{u}+\nabla\cdot(\mathbf{u}\otimes\mathbf{u})\right]
+=
+- \nabla p + \nabla\cdot(2\mu_s\mathbf{D}) + \nabla\cdot\mathbf{T}
++ \rho\mathbf{a}
+\]</span> where <span class="math inline">\(\mathbf{D}=[\nabla\mathbf{u}
++ (\nabla\mathbf{u})^T]/2\)</span> is the deformation tensor and <span class="math inline">\(\mu_s\)</span> is the solvent viscosity of the
+viscoelastic fluid.</p>
+<p>The <em>polymeric</em> stress <span class="math inline">\(\mathbf{T}\)</span> represents memory effects due
+to the polymers. Several constitutive rheological models are available
+in the literature where the polymeric stress <span class="math inline">\(\mathbf{T}\)</span> is typically a function <span class="math inline">\(\mathbf{f_s}(\cdot)\)</span> of the conformation
+tensor <span class="math inline">\(\mathbf{A}\)</span> such as <span class="math display">\[
+\mathbf{T} = G_p \mathbf{f_s}(\mathbf{A})
+\]</span> where <span class="math inline">\(G_p\)</span> is the elastic
+modulus and <span class="math inline">\(\mathbf{f_s}(\cdot)\)</span> is
+the relaxation function.</p>
+<p>The conformation tensor <span class="math inline">\(\mathbf{A}\)</span> is related to the deformation
+of the polymer chains. <span class="math inline">\(\mathbf{A}\)</span>
+is governed by the equation <span class="math display">\[
+D_t \mathbf{A} - \mathbf{A} \cdot \nabla \mathbf{u} - \nabla
+\mathbf{u}^{T} \cdot \mathbf{A} =
+-\frac{\mathbf{f_r}(\mathbf{A})}{\lambda}
+\]</span> where <span class="math inline">\(D_t\)</span> denotes the
+material derivative and <span class="math inline">\(\mathbf{f_r}(\cdot)\)</span> is the relaxation
+function. Here, <span class="math inline">\(\lambda\)</span> is the
+relaxation time.</p>
+<p>In the case of an Oldroyd-B viscoelastic fluid, <span class="math inline">\(\mathbf{f}_s
+(\mathbf{A}) = \mathbf{f}_r (\mathbf{A}) = \mathbf{A}
+-\mathbf{I}\)</span>, and the above equations can be combined to avoid
+the use of <span class="math inline">\(\mathbf{A}\)</span> <span class="math display">\[
+\mathbf{T} + \lambda (D_t \mathbf{T} -
+\mathbf{T} \cdot \nabla \mathbf{u} -
+\nabla \mathbf{u}^{T} \cdot \mathbf{T})  = 2 G_p\lambda \mathbf{D}
+\]</span></p>
+<p><a href="#comminal2015" rel="noopener noreferrer">Comminal et al.&nbsp;(2015)</a> gathered the
+functions <span class="math inline">\(\mathbf{f}_s (\mathbf{A})\)</span>
+and <span class="math inline">\(\mathbf{f}_r (\mathbf{A})\)</span> for
+different constitutive models.</p>
+<h2 id="parameters">Parameters</h2>
+<p>The primary parameters are the relaxation time <span class="math inline">\(\lambda\)</span> and the elastic modulus <span class="math inline">\(G_p\)</span>. The solvent viscosity <span class="math inline">\(\mu_s\)</span> is defined in the <a href="navier-stokes/centered.h" rel="noopener noreferrer">Navier-Stokes solver</a>.</p>
+<p>Gp and lambda are defined in <a href="two-phaseVE.h" rel="noopener noreferrer">two-phaseVE.h</a>.</p>
+<h2 id="the-log-conformation-approach">The log conformation
+approach</h2>
+<p>The numerical resolution of viscoelastic fluid problems often faces
+the <a href="http://www.ma.huji.ac.il/~razk/iWeb/My_Site/Research_files/Visco1.pdf" rel="noopener noreferrer">High-Weissenberg
+Number Problem</a>. This is a numerical instability appearing when
+strongly elastic flows create regions of high stress and fine features.
+This instability poses practical limits to the values of the relaxation
+time of the viscoelastic fluid, <span class="math inline">\(\lambda\)</span>. <a href="#fattal2004" rel="noopener noreferrer">Fattal
+&amp; Kupferman (2004, 2005)</a> identified the exponential nature of
+the solution as the origin of the instability. They proposed to use the
+logarithm of the conformation tensor <span class="math inline">\(\Psi =
+\log \, \mathbf{A}\)</span> rather than the viscoelastic stress tensor
+to circumvent the instability.</p>
+<p>The constitutive equation for the log of the conformation tensor is
+<span class="math display">\[
+D_t \Psi = (\Omega \cdot \Psi -\Psi \cdot \Omega) + 2 \mathbf{B} +
+\frac{e^{-\Psi} \mathbf{f}_r (e^{\Psi})}{\lambda}
+\]</span> where <span class="math inline">\(\Omega\)</span> and <span class="math inline">\(\mathbf{B}\)</span> are tensors that result from
+the decomposition of the transpose of the tensor gradient of the
+velocity <span class="math display">\[
+(\nabla \mathbf{u})^T = \Omega + \mathbf{B} + N
+\mathbf{A}^{-1}
+\]</span></p>
+<p>The antisymmetric tensor <span class="math inline">\(\Omega\)</span>
+requires only the memory of a scalar in 2D since, <span class="math display">\[
+\Omega = \left(
+\begin{array}{cc}
+0 &amp; \Omega_{12} \\
+-\Omega_{12} &amp; 0
+\end{array}
+\right)
+\]</span></p>
+<p>For 3D, <span class="math inline">\(\Omega\)</span> is a
+skew-symmetric tensor given by</p>
+<p><span class="math display">\[
+\Omega = \left(
+\begin{array}{ccc}
+0 &amp; \Omega_{12} &amp; \Omega_{13} \\
+-\Omega_{12} &amp; 0 &amp; \Omega_{23} \\
+-\Omega_{13} &amp; -\Omega_{23} &amp; 0
+\end{array}
+\right)
+\]</span></p>
+<p>The log-conformation tensor, <span class="math inline">\(\Psi\)</span>, is related to the polymeric stress
+tensor <span class="math inline">\(\mathbf{T}\)</span>, by the strain
+function <span class="math inline">\(\mathbf{f}_s (\mathbf{A})\)</span>
+<span class="math display">\[
+\Psi = \log \, \mathbf{A} \quad \mathrm{and} \quad \mathbf{T} =
+\frac{G_p}{\lambda} \mathbf{f}_s (\mathbf{A})
+\]</span> where <span class="math inline">\(Tr\)</span> denotes the
+trace of the tensor and <span class="math inline">\(L\)</span> is an
+additional property of the viscoelastic fluid.</p>
+<p>We will use the Bell–Collela–Glaz scheme to advect the
+log-conformation tensor <span class="math inline">\(\Psi\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="co">/*</span></span>
 <span id="cb2-2"><span class="al">TODO</span><span class="co">:</span></span>
 <span id="cb2-3"><span class="co">- Perhaps, instead of the Bell--Collela--Glaz scheme, we can use the conservative form of the advection equation and transport the log-conformation tensor with the VoF color function, similar to [http://basilisk.fr/src/navier-stokes/conserving.h](http://basilisk.fr/src/navier-stokes/conserving.h)</span></span>
 <span id="cb2-4"><span class="co">*/</span></span>
@@ -708,7 +643,7 @@
 <span id="cb2-9"><span class="dt">static</span> <span class="dt">int</span> eigenvalue_corrections <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb2-10"><span class="pp">#endif</span></span>
 <span id="cb2-11"></span>
-<span id="cb2-12"><span class="pp">#include </span><a href="http://basilisk.fr/src/bcg.h" title="Link to Basilisk source for bcg.h"><span class="im">"bcg.h"</span></a></span>
+<span id="cb2-12"><span class="pp">#include </span><a href="https://basilisk.fr/src/bcg.h" title="Link to Basilisk source for bcg.h" rel="noopener noreferrer"><span class="im">"bcg.h"</span></a></span>
 <span id="cb2-13"></span>
 <span id="cb2-14"><span class="op">(</span><span class="dt">const</span><span class="op">)</span> scalar Gp <span class="op">=</span> unity<span class="op">;</span> <span class="co">// elastic modulus</span></span>
 <span id="cb2-15"><span class="op">(</span><span class="dt">const</span><span class="op">)</span> scalar lambda <span class="op">=</span> unity<span class="op">;</span> <span class="co">// relaxation time</span></span>
@@ -761,16 +696,12 @@
 <span id="cb2-62"><span class="pp">#endif</span></span>
 <span id="cb2-63">  <span class="op">}</span></span>
 <span id="cb2-64"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="useful-functions-in-2d">Useful functions in
-                2D</h2>
-                <p>The first step is to implement a routine to calculate
-                the eigenvalues and eigenvectors of the conformation
-                tensor <span
-                class="math inline">\(\mathbf{A}\)</span>.</p>
-                <p>These structs ressemble Basilisk vectors and tensors
-                but are just arrays not related to the grid.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="pp">#if dimension ==</span></span>
+<h2 id="useful-functions-in-2d">Useful functions in 2D</h2>
+<p>The first step is to implement a routine to calculate the eigenvalues
+and eigenvectors of the conformation tensor <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<p>These structs ressemble Basilisk vectors and tensors but are just
+arrays not related to the grid.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="pp">#if dimension ==</span></span>
 <span id="cb3-2"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> <span class="dt">double</span> x<span class="op">,</span> y<span class="op">;}</span>   pseudo_v<span class="op">;</span></span>
 <span id="cb3-3"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> pseudo_v x<span class="op">,</span> y<span class="op">;}</span> pseudo_t<span class="op">;</span></span>
 <span id="cb3-4"></span>
@@ -788,13 +719,9 @@
 <span id="cb3-16"></span>
 <span id="cb3-17"><span class="dt">static</span> <span class="dt">void</span> diagonalization_2D <span class="op">(</span>pseudo_v <span class="op">*</span> Lambda<span class="op">,</span> pseudo_t <span class="op">*</span> R<span class="op">,</span> pseudo_t <span class="op">*</span> A<span class="op">)</span></span>
 <span id="cb3-18"><span class="op">{</span></span></code></pre></div></div>
-                <p>The eigenvalues are saved in vector <span
-                class="math inline">\(\Lambda\)</span> computed from the
-                trace and the determinant of the symmetric conformation
-                tensor <span
-                class="math inline">\(\mathbf{A}\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1">  <span class="cf">if</span> <span class="op">(</span>sq<span class="op">(</span>A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
+<p>The eigenvalues are saved in vector <span class="math inline">\(\Lambda\)</span> computed from the trace and the
+determinant of the symmetric conformation tensor <span class="math inline">\(\mathbf{A}\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1">  <span class="cf">if</span> <span class="op">(</span>sq<span class="op">(</span>A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb4-2">    R<span class="op">-&gt;</span>x<span class="op">.</span>x <span class="op">=</span> R<span class="op">-&gt;</span>y<span class="op">.</span>y <span class="op">=</span> <span class="fl">1.</span><span class="op">;</span></span>
 <span id="cb4-3">    R<span class="op">-&gt;</span>y<span class="op">.</span>x <span class="op">=</span> R<span class="op">-&gt;</span>x<span class="op">.</span>y <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
 <span id="cb4-4">    Lambda<span class="op">-&gt;</span>x <span class="op">=</span> A<span class="op">-&gt;</span>x<span class="op">.</span>x<span class="op">;</span> Lambda<span class="op">-&gt;</span>y <span class="op">=</span> A<span class="op">-&gt;</span>y<span class="op">.</span>y<span class="op">;</span></span>
@@ -803,12 +730,10 @@
 <span id="cb4-7"></span>
 <span id="cb4-8">  <span class="dt">double</span> T <span class="op">=</span> A<span class="op">-&gt;</span>x<span class="op">.</span>x <span class="op">+</span> A<span class="op">-&gt;</span>y<span class="op">.</span>y<span class="op">;</span> <span class="co">// Trace of the tensor</span></span>
 <span id="cb4-9">  <span class="dt">double</span> D <span class="op">=</span> A<span class="op">-&gt;</span>x<span class="op">.</span>x<span class="op">*</span>A<span class="op">-&gt;</span>y<span class="op">.</span>y <span class="op">-</span> sq<span class="op">(</span>A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">);</span> <span class="co">// Determinant</span></span></code></pre></div></div>
-                <p>The eigenvectors, <span
-                class="math inline">\(\mathbf{v}_i\)</span> are saved by
-                columns in tensor <span class="math inline">\(\mathbf{R}
-                = (\mathbf{v}_1|\mathbf{v}_2)\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1">  R<span class="op">-&gt;</span>x<span class="op">.</span>x <span class="op">=</span> R<span class="op">-&gt;</span>x<span class="op">.</span>y <span class="op">=</span> A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">;</span></span>
+<p>The eigenvectors, <span class="math inline">\(\mathbf{v}_i\)</span>
+are saved by columns in tensor <span class="math inline">\(\mathbf{R} =
+(\mathbf{v}_1|\mathbf{v}_2)\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1">  R<span class="op">-&gt;</span>x<span class="op">.</span>x <span class="op">=</span> R<span class="op">-&gt;</span>x<span class="op">.</span>y <span class="op">=</span> A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">;</span></span>
 <span id="cb5-2">  R<span class="op">-&gt;</span>y<span class="op">.</span>x <span class="op">=</span> R<span class="op">-&gt;</span>y<span class="op">.</span>y <span class="op">=</span> <span class="op">-</span>A<span class="op">-&gt;</span>x<span class="op">.</span>x<span class="op">;</span></span>
 <span id="cb5-3">  <span class="dt">double</span> s <span class="op">=</span> <span class="fl">1.</span><span class="op">;</span></span>
 <span id="cb5-4">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> dimension<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
@@ -830,7 +755,7 @@
 <span id="cb5-20"><span class="co">*/</span></span>
 <span id="cb5-21"><span class="pp">#if dimension ==</span></span>
 <span id="cb5-22"></span>
-<span id="cb5-23"><span class="pp">#include </span><a href="../src-local/eigen_decomposition.h.html" title="Link to local documentation for eigen_decomposition.h"><span class="im">"eigen_decomposition.h"</span></a></span>
+<span id="cb5-23"><span class="pp">#include </span><a href="../src-local/eigen_decomposition.h.html" title="Link to local documentation for eigen_decomposition.h" rel="noopener noreferrer"><span class="im">"eigen_decomposition.h"</span></a></span>
 <span id="cb5-24"></span>
 <span id="cb5-25"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> <span class="dt">double</span> x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_v3d<span class="op">;</span></span>
 <span id="cb5-26"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> pseudo_v3d x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_t3d<span class="op">;</span></span>
@@ -881,80 +806,58 @@
 <span id="cb5-71"></span>
 <span id="cb5-72"><span class="op">}</span></span>
 <span id="cb5-73"><span class="pp">#endif</span></span></code></pre></div></div>
-                <p>The stress tensor depends on previous instants and
-                has to be integrated in time. In the log-conformation
-                scheme the advection of the stress tensor is
-                circumvented, instead the conformation tensor, <span
-                class="math inline">\(\mathbf{A}\)</span> (or more
-                precisely the related variable <span
-                class="math inline">\(\Psi\)</span>) is advanced in
-                time.</p>
-                <p>In what follows we will adopt a scheme similar to
-                that of <a href="#hao2007">Hao &amp; Pan (2007)</a>. We
-                use a split scheme, solving successively</p>
-                <ol type="a">
-                <li>the upper convective term: <span
-                class="math display">\[
-                \partial_t \Psi = 2 \mathbf{B} + (\Omega \cdot \Psi
-                -\Psi \cdot \Omega)
-                \]</span></li>
-                <li>the advection term: <span class="math display">\[
-                \partial_t \Psi + \nabla \cdot (\Psi \mathbf{u}) = 0
-                \]</span></li>
-                <li>the model term (but set in terms of the conformation
-                tensor <span class="math inline">\(\mathbf{A}\)</span>).
-                In an Oldroyd-B viscoelastic fluid, the model is <span
-                class="math display">\[
-                \partial_t \mathbf{A} = -\frac{\mathbf{f}_r
-                (\mathbf{A})}{\lambda}
-                \]</span></li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="pp">#if dimension ==</span></span></code></pre></div></div>
-                <p>Advances the log-conformation tensor and updates the
-                corresponding conformation and stress tensors.</p>
-                <p>This event function performs three primary steps
-                within the viscoelastic fluid simulation: - Diagonalizes
-                the conformation tensor and computes its logarithm (Ψ)
-                while applying eigenvalue clamping to ensure numerical
-                stability. - Advances Ψ in time by incorporating the
-                upper convective term computed from the velocity
-                gradient, which is used to update the log-conformation
-                tensor. - Recovers the physical conformation tensor and
-                stress tensor by exponentiating the diagonalized
-                eigenvalues and integrating the relaxation term.</p>
-                <p>Note: Although the overall simulation targets 3D
-                viscoelastic fluids, this implementation uses a 2D
-                diagonalization routine.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1">event tracer_advection<span class="op">(</span>i<span class="op">++)</span></span>
+<p>The stress tensor depends on previous instants and has to be
+integrated in time. In the log-conformation scheme the advection of the
+stress tensor is circumvented, instead the conformation tensor, <span class="math inline">\(\mathbf{A}\)</span> (or more precisely the related
+variable <span class="math inline">\(\Psi\)</span>) is advanced in
+time.</p>
+<p>In what follows we will adopt a scheme similar to that of <a href="#hao2007" rel="noopener noreferrer">Hao &amp; Pan (2007)</a>. We use a split scheme, solving
+successively</p>
+<ol type="a">
+<li>the upper convective term: <span class="math display">\[
+\partial_t \Psi = 2 \mathbf{B} + (\Omega \cdot \Psi -\Psi \cdot \Omega)
+\]</span></li>
+<li>the advection term: <span class="math display">\[
+\partial_t \Psi + \nabla \cdot (\Psi \mathbf{u}) = 0
+\]</span></li>
+<li>the model term (but set in terms of the conformation tensor <span class="math inline">\(\mathbf{A}\)</span>). In an Oldroyd-B viscoelastic
+fluid, the model is <span class="math display">\[
+\partial_t \mathbf{A} = -\frac{\mathbf{f}_r (\mathbf{A})}{\lambda}
+\]</span></li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="pp">#if dimension ==</span></span></code></pre></div></div>
+<p>Advances the log-conformation tensor and updates the corresponding
+conformation and stress tensors.</p>
+<p>This event function performs three primary steps within the
+viscoelastic fluid simulation: - Diagonalizes the conformation tensor
+and computes its logarithm (Ψ) while applying eigenvalue clamping to
+ensure numerical stability. - Advances Ψ in time by incorporating the
+upper convective term computed from the velocity gradient, which is used
+to update the log-conformation tensor. - Recovers the physical
+conformation tensor and stress tensor by exponentiating the diagonalized
+eigenvalues and integrating the relaxation term.</p>
+<p>Note: Although the overall simulation targets 3D viscoelastic fluids,
+this implementation uses a 2D diagonalization routine.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1">event tracer_advection<span class="op">(</span>i<span class="op">++)</span></span>
 <span id="cb7-2"><span class="op">{</span></span>
 <span id="cb7-3">  scalar Psi11 <span class="op">=</span> A11<span class="op">;</span></span>
 <span id="cb7-4">  scalar Psi12 <span class="op">=</span> A12<span class="op">;</span></span>
 <span id="cb7-5">  scalar Psi22 <span class="op">=</span> A22<span class="op">;</span></span></code></pre></div></div>
-                <h3
-                id="computation-of-psi-log-mathbfa-and-upper-convective-term">Computation
-                of <span class="math inline">\(\Psi = \log
-                \mathbf{A}\)</span> and upper convective term</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">  foreach<span class="op">()</span> <span class="op">{</span></span></code></pre></div></div>
-                <p>We assume that the stress tensor <span
-                class="math inline">\(\mathbf{\tau}_p\)</span> depends
-                on the conformation tensor <span
-                class="math inline">\(\mathbf{A}\)</span> as follows
-                <span class="math display">\[
-                  \mathbf{\tau}_p = G_p (\mathbf{A}) =
-                  G_p (\mathbf{A} - I)
-                  \]</span></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">    pseudo_t A <span class="op">=</span> <span class="op">{{</span>A11<span class="op">[],</span> A12<span class="op">[]},</span> <span class="op">{</span>A12<span class="op">[],</span> A22<span class="op">[]}};</span></span></code></pre></div></div>
-                <p>The conformation tensor is diagonalized through the
-                eigenvector tensor <span
-                class="math inline">\(\mathbf{R}\)</span> and the
-                eigenvalues diagonal tensor, <span
-                class="math inline">\(\Lambda\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1">    pseudo_v Lambda<span class="op">;</span></span>
+<h3 id="computation-of-psi-log-mathbfa-and-upper-convective-term">Computation
+of <span class="math inline">\(\Psi = \log \mathbf{A}\)</span> and upper
+convective term</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1">  foreach<span class="op">()</span> <span class="op">{</span></span></code></pre></div></div>
+<p>We assume that the stress tensor <span class="math inline">\(\mathbf{\tau}_p\)</span> depends on the
+conformation tensor <span class="math inline">\(\mathbf{A}\)</span> as
+follows <span class="math display">\[
+  \mathbf{\tau}_p = G_p (\mathbf{A}) =
+  G_p (\mathbf{A} - I)
+  \]</span></p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1">    pseudo_t A <span class="op">=</span> <span class="op">{{</span>A11<span class="op">[],</span> A12<span class="op">[]},</span> <span class="op">{</span>A12<span class="op">[],</span> A22<span class="op">[]}};</span></span></code></pre></div></div>
+<p>The conformation tensor is diagonalized through the eigenvector
+tensor <span class="math inline">\(\mathbf{R}\)</span> and the
+eigenvalues diagonal tensor, <span class="math inline">\(\Lambda\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1">    pseudo_v Lambda<span class="op">;</span></span>
 <span id="cb10-2">    init_pseudo_v<span class="op">(&amp;</span>Lambda<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
 <span id="cb10-3">    pseudo_t R<span class="op">;</span></span>
 <span id="cb10-4">    init_pseudo_t<span class="op">(&amp;</span>R<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
@@ -965,7 +868,7 @@
 <span id="cb10-9"><span class="co">    This prevents numerical instabilities while maintaining physical meaning.</span></span>
 <span id="cb10-10"><span class="co">    */</span></span>
 <span id="cb10-11">    <span class="cf">if</span> <span class="op">(</span>Lambda<span class="op">.</span>x <span class="op">&lt;=</span> <span class="fl">0.</span> <span class="op">||</span> Lambda<span class="op">.</span>y <span class="op">&lt;=</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb10-12">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;WARNING: Negative eigenvalue detected at (</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">): [</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb10-12">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"WARNING: Negative eigenvalue detected at (</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">): [</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb10-13">              x<span class="op">,</span> y<span class="op">,</span> Lambda<span class="op">.</span>x<span class="op">,</span> Lambda<span class="op">.</span>y<span class="op">);</span></span>
 <span id="cb10-14"></span>
 <span id="cb10-15">      <span class="pp">#ifdef DEBUG_EIGENVALUES</span></span>
@@ -975,60 +878,44 @@
 <span id="cb10-19">      Lambda<span class="op">.</span>x <span class="op">=</span> max<span class="op">(</span>Lambda<span class="op">.</span>x<span class="op">,</span> EIGENVALUE_MIN<span class="op">);</span></span>
 <span id="cb10-20">      Lambda<span class="op">.</span>y <span class="op">=</span> max<span class="op">(</span>Lambda<span class="op">.</span>y<span class="op">,</span> EIGENVALUE_MIN<span class="op">);</span></span>
 <span id="cb10-21">    <span class="op">}</span></span></code></pre></div></div>
-                <p><span class="math inline">\(\Psi = \log
-                \mathbf{A}\)</span> is easily obtained after
-                diagonalization, <span class="math inline">\(\Psi = R
-                \cdot \log(\Lambda) \cdot R^T\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1">    Psi12<span class="op">[]</span> <span class="op">=</span> R<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>R<span class="op">.</span>y<span class="op">.</span>x<span class="op">*</span>log<span class="op">(</span>Lambda<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> R<span class="op">.</span>y<span class="op">.</span>y<span class="op">*</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">*</span>log<span class="op">(</span>Lambda<span class="op">.</span>y<span class="op">);</span></span>
+<p><span class="math inline">\(\Psi = \log \mathbf{A}\)</span> is easily
+obtained after diagonalization, <span class="math inline">\(\Psi = R
+\cdot \log(\Lambda) \cdot R^T\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1">    Psi12<span class="op">[]</span> <span class="op">=</span> R<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>R<span class="op">.</span>y<span class="op">.</span>x<span class="op">*</span>log<span class="op">(</span>Lambda<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> R<span class="op">.</span>y<span class="op">.</span>y<span class="op">*</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">*</span>log<span class="op">(</span>Lambda<span class="op">.</span>y<span class="op">);</span></span>
 <span id="cb11-2">    Psi11<span class="op">[]</span> <span class="op">=</span> sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>x<span class="op">)*</span>log<span class="op">(</span>Lambda<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">)*</span>log<span class="op">(</span>Lambda<span class="op">.</span>y<span class="op">);</span></span>
 <span id="cb11-3">    Psi22<span class="op">[]</span> <span class="op">=</span> sq<span class="op">(</span>R<span class="op">.</span>y<span class="op">.</span>y<span class="op">)*</span>log<span class="op">(</span>Lambda<span class="op">.</span>y<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>R<span class="op">.</span>y<span class="op">.</span>x<span class="op">)*</span>log<span class="op">(</span>Lambda<span class="op">.</span>x<span class="op">);</span></span></code></pre></div></div>
-                <p>We now compute the upper convective term <span
-                class="math inline">\(2 \mathbf{B} +
-                (\Omega \cdot \Psi -\Psi \cdot \Omega)\)</span>.</p>
-                <p>The diagonalization will be applied to the velocity
-                gradient <span class="math inline">\((\nabla
-                u)^T\)</span> to obtain the antisymmetric tensor <span
-                class="math inline">\(\Omega\)</span> and the traceless,
-                symmetric tensor, <span
-                class="math inline">\(\mathbf{B}\)</span>. If the
-                conformation tensor is <span
-                class="math inline">\(\mathbf{I}\)</span>, <span
-                class="math inline">\(\Omega = 0\)</span> and <span
-                class="math inline">\(\mathbf{B}=
-                \mathbf{D}\)</span>.</p>
-                <p>Otherwise, compute M = R * (nablaU)^T * R^T, where
-                nablaU is the velocity gradient tensor. Then,</p>
-                <ol type="1">
-                <li><p>Calculate omega using the off-diagonal elements
-                of M and eigenvalues: omega = (Lambda.y<em>M.x.y +
-                Lambda.x</em>M.y.x)/(Lambda.y - Lambda.x) This
-                represents the rotation rate in the eigenvector
-                basis.</p></li>
-                <li><p>Transform omega back to physical space to get OM:
-                OM = (R.x.x<em>R.y.y - R.x.y</em>R.y.x)*omega This gives
-                us the rotation tensor Omega in the original coordinate
-                system.</p></li>
-                <li><p>Compute B tensor components using M and R: B is
-                related to M and R through:</p>
-                <p>In 2D: <span class="math display">\[
-                B_{xx} = R_{xx}^2 M_{xx} + R_{xy}^2 M_{yy} \\
-                B_{xy} = R_{xx}R_{yx} M_{xx} + R_{xy}R_{yy} M_{yy} \\
-                B_{yx} = B_{xy} \\
-                B_{yy} = -B_{xx}
-                \]</span></p>
-                <p>Where:</p>
-                <ul>
-                <li>R is the eigenvector matrix of the conformation
-                tensor</li>
-                <li>M is the velocity gradient tensor in the eigenvector
-                basis</li>
-                <li>The construction ensures B is symmetric and
-                traceless</li>
-                </ul></li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb12-1">    pseudo_t B<span class="op">;</span></span>
+<p>We now compute the upper convective term <span class="math inline">\(2 \mathbf{B} +
+(\Omega \cdot \Psi -\Psi \cdot \Omega)\)</span>.</p>
+<p>The diagonalization will be applied to the velocity gradient <span class="math inline">\((\nabla u)^T\)</span> to obtain the antisymmetric
+tensor <span class="math inline">\(\Omega\)</span> and the traceless,
+symmetric tensor, <span class="math inline">\(\mathbf{B}\)</span>. If
+the conformation tensor is <span class="math inline">\(\mathbf{I}\)</span>, <span class="math inline">\(\Omega = 0\)</span> and <span class="math inline">\(\mathbf{B}= \mathbf{D}\)</span>.</p>
+<p>Otherwise, compute M = R * (nablaU)^T * R^T, where nablaU is the
+velocity gradient tensor. Then,</p>
+<ol type="1">
+<li><p>Calculate omega using the off-diagonal elements of M and
+eigenvalues: omega = (Lambda.y<em>M.x.y + Lambda.x</em>M.y.x)/(Lambda.y
+- Lambda.x) This represents the rotation rate in the eigenvector
+basis.</p></li>
+<li><p>Transform omega back to physical space to get OM: OM =
+(R.x.x<em>R.y.y - R.x.y</em>R.y.x)*omega This gives us the rotation
+tensor Omega in the original coordinate system.</p></li>
+<li><p>Compute B tensor components using M and R: B is related to M and
+R through:</p>
+<p>In 2D: <span class="math display">\[
+B_{xx} = R_{xx}^2 M_{xx} + R_{xy}^2 M_{yy} \\
+B_{xy} = R_{xx}R_{yx} M_{xx} + R_{xy}R_{yy} M_{yy} \\
+B_{yx} = B_{xy} \\
+B_{yy} = -B_{xx}
+\]</span></p>
+<p>Where:</p>
+<ul>
+<li>R is the eigenvector matrix of the conformation tensor</li>
+<li>M is the velocity gradient tensor in the eigenvector basis</li>
+<li>The construction ensures B is symmetric and traceless</li>
+</ul></li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb12-1">    pseudo_t B<span class="op">;</span></span>
 <span id="cb12-2">    init_pseudo_t<span class="op">(&amp;</span>B<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
 <span id="cb12-3">    <span class="dt">double</span> OM <span class="op">=</span> <span class="fl">0.</span><span class="op">;</span></span>
 <span id="cb12-4">    <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(</span>Lambda<span class="op">.</span>x <span class="op">-</span> Lambda<span class="op">.</span>y<span class="op">)</span> <span class="op">&lt;=</span> <span class="fl">1e-20</span><span class="op">)</span> <span class="op">{</span></span>
@@ -1055,33 +942,24 @@
 <span id="cb12-25">      foreach_dimension<span class="op">()</span></span>
 <span id="cb12-26">        B<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> M<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>x<span class="op">)+</span>M<span class="op">.</span>y<span class="op">.</span>y<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">);</span></span>
 <span id="cb12-27">    <span class="op">}</span></span></code></pre></div></div>
-                <p>We now advance <span
-                class="math inline">\(\Psi\)</span> in time, adding the
-                upper convective contribution.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb13-1">    <span class="dt">double</span> s <span class="op">=</span> <span class="op">-</span>Psi12<span class="op">[];</span></span>
+<p>We now advance <span class="math inline">\(\Psi\)</span> in time,
+adding the upper convective contribution.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb13-1">    <span class="dt">double</span> s <span class="op">=</span> <span class="op">-</span>Psi12<span class="op">[];</span></span>
 <span id="cb13-2">    Psi12<span class="op">[]</span> <span class="op">+=</span> dt <span class="op">*</span> <span class="op">(</span><span class="fl">2.</span> <span class="op">*</span> B<span class="op">.</span>x<span class="op">.</span>y <span class="op">+</span> OM <span class="op">*</span> <span class="op">(</span>Psi22<span class="op">[]</span> <span class="op">-</span> Psi11<span class="op">[]));</span></span>
 <span id="cb13-3">    s <span class="op">*=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
 <span id="cb13-4">    Psi11<span class="op">[]</span> <span class="op">+=</span> dt <span class="op">*</span> <span class="fl">2.</span> <span class="op">*</span> <span class="op">(</span>B<span class="op">.</span>x<span class="op">.</span>x <span class="op">+</span> s <span class="op">*</span> OM<span class="op">);</span></span>
 <span id="cb13-5">    s <span class="op">*=</span> <span class="op">-</span><span class="dv">1</span><span class="op">;</span></span>
 <span id="cb13-6">    Psi22<span class="op">[]</span> <span class="op">+=</span> dt <span class="op">*</span> <span class="fl">2.</span> <span class="op">*</span> <span class="op">(</span>B<span class="op">.</span>y<span class="op">.</span>y <span class="op">+</span> s <span class="op">*</span> OM<span class="op">);</span></span>
 <span id="cb13-7">  <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="advection-of-psi">Advection of <span
-                class="math inline">\(\Psi\)</span></h3>
-                <p>We proceed with step (b), the advection of the log of
-                the conformation tensor <span
-                class="math inline">\(\Psi\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb14-1">  advection <span class="op">({</span>Psi11<span class="op">,</span> Psi12<span class="op">,</span> Psi22<span class="op">},</span> uf<span class="op">,</span> dt<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="convert-back-to-aij">Convert back to Aij</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb15-1">  foreach<span class="op">()</span> <span class="op">{</span></span></code></pre></div></div>
-                <p>It is time to undo the log-conformation, again by
-                diagonalization, to recover the conformation tensor
-                <span class="math inline">\(\mathbf{A}\)</span> and to
-                perform step (c).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb16-1">    pseudo_t A <span class="op">=</span> <span class="op">{{</span>Psi11<span class="op">[],</span> Psi12<span class="op">[]},</span> <span class="op">{</span>Psi12<span class="op">[],</span> Psi22<span class="op">[]}},</span> R<span class="op">;</span></span>
+<h3 id="advection-of-psi">Advection of <span class="math inline">\(\Psi\)</span></h3>
+<p>We proceed with step (b), the advection of the log of the
+conformation tensor <span class="math inline">\(\Psi\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb14-1">  advection <span class="op">({</span>Psi11<span class="op">,</span> Psi12<span class="op">,</span> Psi22<span class="op">},</span> uf<span class="op">,</span> dt<span class="op">);</span></span></code></pre></div></div>
+<h3 id="convert-back-to-aij">Convert back to Aij</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb15-1">  foreach<span class="op">()</span> <span class="op">{</span></span></code></pre></div></div>
+<p>It is time to undo the log-conformation, again by diagonalization, to
+recover the conformation tensor <span class="math inline">\(\mathbf{A}\)</span> and to perform step (c).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb16-1">    pseudo_t A <span class="op">=</span> <span class="op">{{</span>Psi11<span class="op">[],</span> Psi12<span class="op">[]},</span> <span class="op">{</span>Psi12<span class="op">[],</span> Psi22<span class="op">[]}},</span> R<span class="op">;</span></span>
 <span id="cb16-2">    init_pseudo_t<span class="op">(&amp;</span>R<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
 <span id="cb16-3">    pseudo_v Lambda<span class="op">;</span></span>
 <span id="cb16-4">    init_pseudo_v<span class="op">(&amp;</span>Lambda<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
@@ -1092,27 +970,20 @@
 <span id="cb16-9">    A<span class="op">.</span>x<span class="op">.</span>y <span class="op">=</span> R<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>R<span class="op">.</span>y<span class="op">.</span>x<span class="op">*</span>Lambda<span class="op">.</span>x <span class="op">+</span> R<span class="op">.</span>y<span class="op">.</span>y<span class="op">*</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">*</span>Lambda<span class="op">.</span>y<span class="op">;</span></span>
 <span id="cb16-10">    foreach_dimension<span class="op">()</span></span>
 <span id="cb16-11">      A<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>x<span class="op">)*</span>Lambda<span class="op">.</span>x <span class="op">+</span> sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">)*</span>Lambda<span class="op">.</span>y<span class="op">;</span></span></code></pre></div></div>
-                <p>We perform now step (c) by integrating <span
-                class="math inline">\(\mathbf{A}_t = -\mathbf{f}_r
-                (\mathbf{A})/\lambda\)</span> to obtain <span
-                class="math inline">\(\mathbf{A}^{n+1}\)</span>. This
-                step is analytic, <span class="math display">\[
-                \int_{t^n}^{t^{n+1}}\frac{d \mathbf{A}}{\mathbf{I}-
-                \mathbf{A}} =
-                \frac{\Delta t}{\lambda}
-                \]</span></p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb17-1">    <span class="dt">double</span> intFactor <span class="op">=</span> <span class="op">(</span>lambda<span class="op">[]</span> <span class="op">!=</span> <span class="fl">0.</span> <span class="op">?</span> <span class="op">(</span>lambda<span class="op">[]</span> <span class="op">==</span> <span class="fl">1e30</span> <span class="op">?</span> <span class="dv">1</span><span class="op">:</span> exp<span class="op">(-</span>dt<span class="op">/</span>lambda<span class="op">[])):</span> <span class="fl">0.</span><span class="op">);</span></span>
+<p>We perform now step (c) by integrating <span class="math inline">\(\mathbf{A}_t = -\mathbf{f}_r
+(\mathbf{A})/\lambda\)</span> to obtain <span class="math inline">\(\mathbf{A}^{n+1}\)</span>. This step is analytic,
+<span class="math display">\[
+\int_{t^n}^{t^{n+1}}\frac{d \mathbf{A}}{\mathbf{I}- \mathbf{A}} =
+\frac{\Delta t}{\lambda}
+\]</span></p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb17-1">    <span class="dt">double</span> intFactor <span class="op">=</span> <span class="op">(</span>lambda<span class="op">[]</span> <span class="op">!=</span> <span class="fl">0.</span> <span class="op">?</span> <span class="op">(</span>lambda<span class="op">[]</span> <span class="op">==</span> <span class="fl">1e30</span> <span class="op">?</span> <span class="dv">1</span><span class="op">:</span> exp<span class="op">(-</span>dt<span class="op">/</span>lambda<span class="op">[])):</span> <span class="fl">0.</span><span class="op">);</span></span>
 <span id="cb17-2"></span>
 <span id="cb17-3">    A<span class="op">.</span>x<span class="op">.</span>y <span class="op">*=</span> intFactor<span class="op">;</span></span>
 <span id="cb17-4">    foreach_dimension<span class="op">()</span></span>
 <span id="cb17-5">      A<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> <span class="op">(</span><span class="fl">1.</span> <span class="op">-</span> intFactor<span class="op">)</span> <span class="op">+</span> A<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>intFactor<span class="op">;</span></span></code></pre></div></div>
-                <p>Then the Conformation tensor <span
-                class="math inline">\(\mathcal{A}_p^{n+1}\)</span> is
-                restored from <span
-                class="math inline">\(\mathbf{A}^{n+1}\)</span>.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb18-1">    A12<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>x<span class="op">.</span>y<span class="op">;</span></span>
+<p>Then the Conformation tensor <span class="math inline">\(\mathcal{A}_p^{n+1}\)</span> is restored from
+<span class="math inline">\(\mathbf{A}^{n+1}\)</span>.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb18-1">    A12<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>x<span class="op">.</span>y<span class="op">;</span></span>
 <span id="cb18-2">    T12<span class="op">[]</span> <span class="op">=</span> Gp<span class="op">[]*</span>A<span class="op">.</span>x<span class="op">.</span>y<span class="op">;</span></span>
 <span id="cb18-3">    A11<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>x<span class="op">.</span>x<span class="op">;</span></span>
 <span id="cb18-4">    T11<span class="op">[]</span> <span class="op">=</span> Gp<span class="op">[]*(</span>A<span class="op">.</span>x<span class="op">.</span>x <span class="op">-</span> <span class="fl">1.</span><span class="op">);</span></span>
@@ -1122,45 +993,34 @@
 <span id="cb18-8"><span class="op">}</span></span>
 <span id="cb18-9"></span>
 <span id="cb18-10"><span class="pp">#elif dimension ==</span></span></code></pre></div></div>
-                <p>Advances the log-conformation tensor and computes the
-                corresponding conformation and stress tensors for 3D
-                viscoelastic fluid simulations.</p>
-                <p>This event function performs a two-step update for
-                the viscoelastic fluid model using the log-conformation
-                method. In the first part, it computes the logarithm of
-                the conformation tensor <span
-                class="math inline">\(\Psi\)</span> from A by: -
-                Diagonalizing A to obtain eigenvalues (<span
-                class="math inline">\(\Lambda\)</span>) and eigenvectors
-                (R). - Clamping any negative eigenvalues to prevent
-                numerical instabilities (using EIGENVALUE_MIN). -
-                Evaluating <span class="math inline">\(\Psi =
-                \log(A)\)</span> and incorporating the upper convective
-                contribution via the symmetric tensor B and the
-                skew-symmetric tensor <span
-                class="math inline">\(\Omega\)</span>.</p>
-                <p><span class="math inline">\(\Psi\)</span> is then
-                advanced in time using central difference approximations
-                for the velocity gradients, where degenerate eigenvalue
-                cases are handled with simplified calculations.</p>
-                <p>In the second part, the function converts the updated
-                log-conformation tensor back to the conformation tensor
-                A by exponentiating the eigenvalues and applies the
-                relaxation factor derived from the relaxation time.
-                Finally, it computes the polymeric stress tensor T from
-                A.</p>
-                <p>Warnings are printed if negative eigenvalues are
-                detected, and a debug counter is incremented when
-                debugging is enabled.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb19-1">event tracer_advection<span class="op">(</span>i<span class="op">++)</span></span>
+<p>Advances the log-conformation tensor and computes the corresponding
+conformation and stress tensors for 3D viscoelastic fluid
+simulations.</p>
+<p>This event function performs a two-step update for the viscoelastic
+fluid model using the log-conformation method. In the first part, it
+computes the logarithm of the conformation tensor <span class="math inline">\(\Psi\)</span> from A by: - Diagonalizing A to
+obtain eigenvalues (<span class="math inline">\(\Lambda\)</span>) and
+eigenvectors (R). - Clamping any negative eigenvalues to prevent
+numerical instabilities (using EIGENVALUE_MIN). - Evaluating <span class="math inline">\(\Psi = \log(A)\)</span> and incorporating the
+upper convective contribution via the symmetric tensor B and the
+skew-symmetric tensor <span class="math inline">\(\Omega\)</span>.</p>
+<p><span class="math inline">\(\Psi\)</span> is then advanced in time
+using central difference approximations for the velocity gradients,
+where degenerate eigenvalue cases are handled with simplified
+calculations.</p>
+<p>In the second part, the function converts the updated
+log-conformation tensor back to the conformation tensor A by
+exponentiating the eigenvalues and applies the relaxation factor derived
+from the relaxation time. Finally, it computes the polymeric stress
+tensor T from A.</p>
+<p>Warnings are printed if negative eigenvalues are detected, and a
+debug counter is incremented when debugging is enabled.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb19-1">event tracer_advection<span class="op">(</span>i<span class="op">++)</span></span>
 <span id="cb19-2"><span class="op">{</span></span></code></pre></div></div>
-                <h3
-                id="computation-of-psi-log-mathbfa-and-upper-convective-term-1">Computation
-                of <span class="math inline">\(\Psi = \log
-                \mathbf{A}\)</span> and upper convective term</h3>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb20-1">  <span class="co">// start by declaring the scalar variables that will store the components of $\Psi$</span></span>
+<h3 id="computation-of-psi-log-mathbfa-and-upper-convective-term-1">Computation
+of <span class="math inline">\(\Psi = \log \mathbf{A}\)</span> and upper
+convective term</h3>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb20-1">  <span class="co">// start by declaring the scalar variables that will store the components of $\Psi$</span></span>
 <span id="cb20-2">  scalar Psi11 <span class="op">=</span> A11<span class="op">,</span> Psi12 <span class="op">=</span> A12<span class="op">,</span> Psi13 <span class="op">=</span> A13<span class="op">,</span></span>
 <span id="cb20-3">         Psi22 <span class="op">=</span> A22<span class="op">,</span> Psi23 <span class="op">=</span> A23<span class="op">,</span> Psi33 <span class="op">=</span> A33<span class="op">;</span></span>
 <span id="cb20-4"></span>
@@ -1182,7 +1042,7 @@
 <span id="cb20-20"><span class="co">    This prevents numerical instabilities while maintaining physical meaning.</span></span>
 <span id="cb20-21"><span class="co">    */</span></span>
 <span id="cb20-22">    <span class="cf">if</span> <span class="op">(</span>Lambda<span class="op">.</span>x <span class="op">&lt;=</span> <span class="fl">0.</span> <span class="op">||</span> Lambda<span class="op">.</span>y <span class="op">&lt;=</span> <span class="fl">0.</span> <span class="op">||</span> Lambda<span class="op">.</span>z <span class="op">&lt;=</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb20-23">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">&quot;WARNING: Negative eigenvalue detected at (</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">): [</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">]</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb20-23">      fprintf<span class="op">(</span>ferr<span class="op">,</span> <span class="st">"WARNING: Negative eigenvalue detected at (</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">): [</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">,</span><span class="sc">%g</span><span class="st">]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb20-24">              x<span class="op">,</span> y<span class="op">,</span> z<span class="op">,</span> Lambda<span class="op">.</span>x<span class="op">,</span> Lambda<span class="op">.</span>y<span class="op">,</span> Lambda<span class="op">.</span>z<span class="op">);</span></span>
 <span id="cb20-25"></span>
 <span id="cb20-26">      <span class="pp">#ifdef DEBUG_EIGENVALUES</span></span>
@@ -1316,33 +1176,28 @@
 <span id="cb20-154">      <span class="dt">double</span> rot_z_xy_yz <span class="op">=</span> <span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>x<span class="op">*</span>omega_xy <span class="op">-</span> R<span class="op">.</span>z<span class="op">.</span>z<span class="op">*</span>omega_yz<span class="op">);</span>  <span class="co">// xy rotation minus yz rotation, z components</span></span>
 <span id="cb20-155">      <span class="dt">double</span> rot_z_xy_xz <span class="op">=</span> <span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>y<span class="op">*</span>omega_xy <span class="op">+</span> R<span class="op">.</span>z<span class="op">.</span>z<span class="op">*</span>omega_xz<span class="op">);</span>  <span class="co">// xy rotation plus xz rotation, z components</span></span>
 <span id="cb20-156">      <span class="dt">double</span> rot_z_xz_yz <span class="op">=</span> <span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>x<span class="op">*</span>omega_xz <span class="op">+</span> R<span class="op">.</span>z<span class="op">.</span>y<span class="op">*</span>omega_yz<span class="op">);</span>  <span class="co">// xz rotation plus yz rotation, z components</span></span></code></pre></div></div>
-                <p>Calculate the components of the Omega tensor in the
-                physical coordinate system</p>
-                <p>The Omega tensor represents the rotational part of
-                the velocity gradient tensor and is computed through the
-                following steps:</p>
-                <ol type="1">
-                <li><p>We already have:</p>
-                <ul>
-                <li>R: eigenvector matrix of the conformation
-                tensor</li>
-                <li>rot_*_*_*: pre-computed rotation combinations for
-                each direction</li>
-                </ul></li>
-                <li><p>Mathematical background: Omega = R * Omega_eigen
-                * R^T where Omega_eigen is the rotation tensor in
-                eigenvector space</p></li>
-                <li><p>The components are calculated using the rotation
-                combinations:</p>
-                <ul>
-                <li>rot_i_jk_lm represents combined rotations in the
-                i-direction</li>
-                <li>Each component Omega_ij is a linear combination of
-                these rotations</li>
-                </ul></li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb21-1">      <span class="co">// Compute x-row components of Omega</span></span>
+<p>Calculate the components of the Omega tensor in the physical
+coordinate system</p>
+<p>The Omega tensor represents the rotational part of the velocity
+gradient tensor and is computed through the following steps:</p>
+<ol type="1">
+<li><p>We already have:</p>
+<ul>
+<li>R: eigenvector matrix of the conformation tensor</li>
+<li>rot_*_*_*: pre-computed rotation combinations for each
+direction</li>
+</ul></li>
+<li><p>Mathematical background: Omega = R * Omega_eigen * R^T where
+Omega_eigen is the rotation tensor in eigenvector space</p></li>
+<li><p>The components are calculated using the rotation
+combinations:</p>
+<ul>
+<li>rot_i_jk_lm represents combined rotations in the i-direction</li>
+<li>Each component Omega_ij is a linear combination of these
+rotations</li>
+</ul></li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb21-1">      <span class="co">// Compute x-row components of Omega</span></span>
 <span id="cb21-2">      Omega<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> R<span class="op">.</span>x<span class="op">.</span>y<span class="op">*</span>rot_x_xy_yz  <span class="co">// xy-yz rotation contribution</span></span>
 <span id="cb21-3">                <span class="op">-</span> R<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>rot_x_xy_xz   <span class="co">// xy-xz rotation contribution</span></span>
 <span id="cb21-4">                <span class="op">+</span> R<span class="op">.</span>x<span class="op">.</span>z<span class="op">*</span>rot_x_xz_yz<span class="op">;</span>  <span class="co">// xz-yz rotation contribution</span></span>
@@ -1364,20 +1219,16 @@
 <span id="cb21-20">      Omega<span class="op">.</span>z<span class="op">.</span>x <span class="op">=</span> R<span class="op">.</span>x<span class="op">.</span>y<span class="op">*</span>rot_z_xy_yz <span class="op">-</span> R<span class="op">.</span>x<span class="op">.</span>x<span class="op">*</span>rot_z_xy_xz <span class="op">+</span> R<span class="op">.</span>x<span class="op">.</span>z<span class="op">*</span>rot_z_xz_yz<span class="op">;</span></span>
 <span id="cb21-21">      Omega<span class="op">.</span>z<span class="op">.</span>y <span class="op">=</span> R<span class="op">.</span>y<span class="op">.</span>y<span class="op">*</span>rot_z_xy_yz <span class="op">-</span> R<span class="op">.</span>y<span class="op">.</span>x<span class="op">*</span>rot_z_xy_xz <span class="op">+</span> R<span class="op">.</span>y<span class="op">.</span>z<span class="op">*</span>rot_z_xz_yz<span class="op">;</span></span>
 <span id="cb21-22">      Omega<span class="op">.</span>z<span class="op">.</span>z <span class="op">=</span> R<span class="op">.</span>z<span class="op">.</span>y<span class="op">*</span>rot_z_xy_yz <span class="op">-</span> R<span class="op">.</span>z<span class="op">.</span>x<span class="op">*</span>rot_z_xy_xz <span class="op">+</span> R<span class="op">.</span>z<span class="op">.</span>z<span class="op">*</span>rot_z_xz_yz<span class="op">;</span></span></code></pre></div></div>
-                <p>Note: The resulting Omega tensor is skew-symmetric,
-                meaning: - Omega_ij = -Omega_ji This property is
-                automatically satisfied by the construction above and is
-                essential for preserving the physical meaning of
-                rotation</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb22-1">      <span class="co">// Extract diagonal components of M (velocity gradient tensor in eigenvector basis)</span></span>
+<p>Note: The resulting Omega tensor is skew-symmetric, meaning: -
+Omega_ij = -Omega_ji This property is automatically satisfied by the
+construction above and is essential for preserving the physical meaning
+of rotation</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb22-1">      <span class="co">// Extract diagonal components of M (velocity gradient tensor in eigenvector basis)</span></span>
 <span id="cb22-2">      <span class="dt">double</span> M_diag_x <span class="op">=</span> M<span class="op">.</span>x<span class="op">.</span>x<span class="op">,</span> M_diag_y <span class="op">=</span> M<span class="op">.</span>y<span class="op">.</span>y<span class="op">,</span> M_diag_z <span class="op">=</span> M<span class="op">.</span>z<span class="op">.</span>z<span class="op">;</span></span></code></pre></div></div>
-                <p>Compute B tensor: B = R * diag(M) * R^T - This
-                transforms the diagonal velocity gradient tensor back to
-                the original coordinate system - B is symmetric, so we
-                only need to compute the upper triangle</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb23-1">      <span class="co">// Compute diagonal elements of B</span></span>
+<p>Compute B tensor: B = R * diag(M) * R^T - This transforms the
+diagonal velocity gradient tensor back to the original coordinate system
+- B is symmetric, so we only need to compute the upper triangle</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb23-1">      <span class="co">// Compute diagonal elements of B</span></span>
 <span id="cb23-2">      B<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> M_diag_x<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> M_diag_y<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>y<span class="op">)</span> <span class="op">+</span> M_diag_z<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>x<span class="op">.</span>z<span class="op">);</span></span>
 <span id="cb23-3">      B<span class="op">.</span>y<span class="op">.</span>y <span class="op">=</span> M_diag_x<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>y<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> M_diag_y<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>y<span class="op">.</span>y<span class="op">)</span> <span class="op">+</span> M_diag_z<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>y<span class="op">.</span>z<span class="op">);</span></span>
 <span id="cb23-4">      B<span class="op">.</span>z<span class="op">.</span>z <span class="op">=</span> M_diag_x<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>x<span class="op">)</span> <span class="op">+</span> M_diag_y<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>y<span class="op">)</span> <span class="op">+</span> M_diag_z<span class="op">*</span>sq<span class="op">(</span>R<span class="op">.</span>z<span class="op">.</span>z<span class="op">);</span></span>
@@ -1392,12 +1243,9 @@
 <span id="cb23-13">      B<span class="op">.</span>z<span class="op">.</span>x <span class="op">=</span> B<span class="op">.</span>x<span class="op">.</span>z<span class="op">;</span></span>
 <span id="cb23-14">      B<span class="op">.</span>z<span class="op">.</span>y <span class="op">=</span> B<span class="op">.</span>y<span class="op">.</span>z<span class="op">;</span></span>
 <span id="cb23-15">    <span class="op">}</span></span></code></pre></div></div>
-                <p>We now advance <span
-                class="math inline">\(\Psi\)</span> in time, adding the
-                upper convective contribution. This step 1: _t = 2 +
-                (-)</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb24-1">    <span class="co">// save old values of Psi components</span></span>
+<p>We now advance <span class="math inline">\(\Psi\)</span> in time,
+adding the upper convective contribution. This step 1: _t = 2 + (-)</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb24-1">    <span class="co">// save old values of Psi components</span></span>
 <span id="cb24-2">    <span class="dt">double</span> old_Psi11 <span class="op">=</span> Psi11<span class="op">[];</span></span>
 <span id="cb24-3">    <span class="dt">double</span> old_Psi22 <span class="op">=</span> Psi22<span class="op">[];</span></span>
 <span id="cb24-4">    <span class="dt">double</span> old_Psi33 <span class="op">=</span> Psi33<span class="op">[];</span></span>
@@ -1422,15 +1270,12 @@
 <span id="cb24-23"></span>
 <span id="cb24-24">  <span class="co">// Advection of Psi, which is the log-conformation tensor</span></span>
 <span id="cb24-25">  advection <span class="op">({</span>Psi11<span class="op">,</span> Psi12<span class="op">,</span> Psi13<span class="op">,</span> Psi22<span class="op">,</span> Psi23<span class="op">,</span> Psi33<span class="op">},</span> uf<span class="op">,</span> dt<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="convert-back-to-a-and-t">Convert back to A and
-                T</h3>
-                <p>We now convert the log-conformation tensor Psi back
-                to the conformation tensor A and compute the stress
-                tensor T. This process involves diagonalization,
-                exponentiation of eigenvalues, and application of the
-                relaxation factor.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb25-1">  foreach<span class="op">()</span> <span class="op">{</span></span>
+<h3 id="convert-back-to-a-and-t">Convert back to A and T</h3>
+<p>We now convert the log-conformation tensor Psi back to the
+conformation tensor A and compute the stress tensor T. This process
+involves diagonalization, exponentiation of eigenvalues, and application
+of the relaxation factor.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb25-1">  foreach<span class="op">()</span> <span class="op">{</span></span>
 <span id="cb25-2">    pseudo_t3d A<span class="op">,</span> R<span class="op">;</span></span>
 <span id="cb25-3">    init_pseudo_t3d<span class="op">(&amp;</span>R<span class="op">,</span> <span class="fl">0.0</span><span class="op">);</span></span>
 <span id="cb25-4">    pseudo_v3d Lambda<span class="op">;</span></span>
@@ -1471,11 +1316,9 @@
 <span id="cb25-39">    A<span class="op">.</span>z<span class="op">.</span>y <span class="op">=</span> A<span class="op">.</span>y<span class="op">.</span>z<span class="op">;</span></span>
 <span id="cb25-40">    foreach_dimension<span class="op">()</span></span>
 <span id="cb25-41">      A<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> <span class="fl">1.</span> <span class="op">+</span> <span class="op">(</span>A<span class="op">.</span>x<span class="op">.</span>x <span class="op">-</span> <span class="fl">1.</span><span class="op">)*</span>intFactor<span class="op">;</span></span></code></pre></div></div>
-                <p>Get Aij from A. These commands might look repetitive.
-                But, I do this so that in the future, generalization to
-                tensor only form is easier.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb26-1">    <span class="co">// diagonal terms:</span></span>
+<p>Get Aij from A. These commands might look repetitive. But, I do this
+so that in the future, generalization to tensor only form is easier.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb26-1">    <span class="co">// diagonal terms:</span></span>
 <span id="cb26-2">    A11<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>x<span class="op">.</span>x<span class="op">;</span></span>
 <span id="cb26-3">    A22<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>y<span class="op">.</span>y<span class="op">;</span></span>
 <span id="cb26-4">    A33<span class="op">[]</span> <span class="op">=</span> A<span class="op">.</span>z<span class="op">.</span>z<span class="op">;</span></span>
@@ -1494,30 +1337,21 @@
 <span id="cb26-17">  <span class="op">}</span></span>
 <span id="cb26-18"><span class="op">}</span></span>
 <span id="cb26-19"><span class="pp">#endif</span></span></code></pre></div></div>
-                <h2
-                id="divergence-of-the-viscoelastic-stress-tensor">Divergence
-                of the viscoelastic stress tensor</h2>
-                <p>The viscoelastic stress tensor <span
-                class="math inline">\(\mathbf{T}\)</span> is defined at
-                cell centers, while the corresponding force
-                (acceleration) is defined at cell faces. For each
-                component of the momentum equation, we need to compute
-                the divergence of the corresponding row of the stress
-                tensor.</p>
-                <p>For example, for the x-component in 3D:</p>
-                <p><span class="math display">\[
-                (\nabla \cdot \mathbf{T})_x = \partial_x T_{xx} +
-                \partial_y T_{xy} + \partial_z T_{xz}
-                \]</span></p>
-                <p>The normal stress gradient (e.g. <span
-                class="math inline">\(\partial_x T_{xx}\)</span>) is
-                computed directly from cell-centered values. The shear
-                stress gradients (e.g. <span
-                class="math inline">\(\partial_y T_{xy}\)</span>) are
-                computed using vertex-averaged values to avoid
-                checkerboard instabilities.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb27-1">event acceleration <span class="op">(</span>i<span class="op">++)</span></span>
+<h2 id="divergence-of-the-viscoelastic-stress-tensor">Divergence of the
+viscoelastic stress tensor</h2>
+<p>The viscoelastic stress tensor <span class="math inline">\(\mathbf{T}\)</span> is defined at cell centers,
+while the corresponding force (acceleration) is defined at cell faces.
+For each component of the momentum equation, we need to compute the
+divergence of the corresponding row of the stress tensor.</p>
+<p>For example, for the x-component in 3D:</p>
+<p><span class="math display">\[
+(\nabla \cdot \mathbf{T})_x = \partial_x T_{xx} + \partial_y T_{xy} +
+\partial_z T_{xz}
+\]</span></p>
+<p>The normal stress gradient (e.g.&nbsp;<span class="math inline">\(\partial_x T_{xx}\)</span>) is computed directly
+from cell-centered values. The shear stress gradients (e.g.&nbsp;<span class="math inline">\(\partial_y T_{xy}\)</span>) are computed using
+vertex-averaged values to avoid checkerboard instabilities.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb27-1">event acceleration <span class="op">(</span>i<span class="op">++)</span></span>
 <span id="cb27-2"><span class="op">{</span></span>
 <span id="cb27-3">  face vector av <span class="op">=</span> a<span class="op">;</span></span>
 <span id="cb27-4"></span>
@@ -1596,6 +1430,7 @@
 <span id="cb27-77"><span class="pp">#endif</span></span>
 <span id="cb27-78"><span class="op">}</span></span>
 <span id="cb27-79"></span></code></pre></div></div>
+
             </div>
         </main>
 

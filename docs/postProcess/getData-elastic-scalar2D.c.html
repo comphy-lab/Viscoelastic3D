@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>postProcess/getData-elastic-scalar2D.c | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,187 +411,254 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">postProcess/getData-elastic-scalar2D.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/postProcess/getData-elastic-scalar2D.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
+                
+                <h1 id="simulation-data-extraction-and-processing">Simulation Data
+Extraction and Processing</h1>
+<p>This program extracts and processes data from fluid dynamics
+simulation snapshots, specifically designed for viscoelastic fluid
+simulations with conformation tensor analysis. It computes important
+derived quantities including deformation rate tensor components,
+velocity magnitude, and conformation tensor trace.</p>
+<p>The program interpolates these quantities onto a regular grid and
+outputs the results for further analysis or visualization.</p>
+<p>Accepts both layout families used by this repository:</p>
+<ul>
+<li>Scalar 2D/axi: <code>A11</code>, <code>A12</code>, <code>A22</code>,
+and hoop <code>AThTh</code></li>
+<li>Vanilla tensor 2D/axi: <code>conform_p.x.x</code>,
+<code>conform_p.y.x</code>, <code>conform_p.y.y</code>, and hoop
+<code>conform_qq</code></li>
+</ul>
+<h2 id="usage">Usage</h2>
+<div class="code-block-container"><pre><code>./getData-elastic-scalar2D dump [xmin ymin xmax ymax ny]</code></pre></div>
+<p>With only <code>dump</code>, the restored origin and box size are
+used and <code>ny</code> defaults to 128. <code>VideoAxi.py</code>
+always passes the five bound arguments.</p>
+<h2 id="physics-background">Physics Background</h2>
+<p>This code handles viscoelastic fluid simulation data where the fluid
+stress tensor includes both a viscous component (proportional to the
+deformation rate) and an elastic component (represented by the
+conformation tensor). The trace of the conformation tensor provides a
+measure of polymer stretching in the fluid.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="pp">#include </span><a href="https://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h" rel="noopener noreferrer"><span class="im">"utils.h"</span></a></span>
+<span id="cb2-2"><span class="pp">#include </span><a href="https://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h" rel="noopener noreferrer"><span class="im">"output.h"</span></a></span>
+<span id="cb2-3"></span>
+<span id="cb2-4">scalar f<span class="op">[];</span>            <span class="co">// Volume fraction field</span></span>
+<span id="cb2-5">vector u<span class="op">[];</span>            <span class="co">// Velocity field</span></span>
+<span id="cb2-6"><span class="dt">char</span> filename<span class="op">[</span><span class="dv">512</span><span class="op">];</span>    <span class="co">// Input file name</span></span>
+<span id="cb2-7"><span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">,</span> len<span class="op">;</span>       <span class="co">// Grid dimensions and field count</span></span>
+<span id="cb2-8"><span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">,</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span> <span class="co">// Domain boundaries and grid spacing</span></span></code></pre></div></div>
+<h3 id="derived-fields">Derived Fields</h3>
+<ul>
+<li>D2c: Log10 of squared deformation rate tensor weighted by volume
+fraction</li>
+<li>vel: Magnitude of velocity</li>
+<li>trA: Log10 of excess trace of conformation tensor</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1">scalar D2c<span class="op">[],</span> vel<span class="op">[],</span> trA<span class="op">[];</span></span>
+<span id="cb3-2">scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span>  <span class="co">// List to store output fields</span></span></code></pre></div></div>
+<h3 id="read_double-read_positive_int">read_double(),
+read_positive_int()</h3>
+<p>Strict token conversion for the optional bound arguments.
+<code>ny</code> is capped below <code>INT_MAX</code> so
+<code>ny + 1</code> is a valid matrix height.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="dt">static</span> <span class="dt">int</span> read_double <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> s<span class="op">,</span> <span class="dt">double</span> <span class="op">*</span> v<span class="op">)</span></span>
+<span id="cb4-2"><span class="op">{</span></span>
+<span id="cb4-3">  <span class="dt">char</span> <span class="op">*</span> end<span class="op">;</span></span>
+<span id="cb4-4">  <span class="op">*</span>v <span class="op">=</span> strtod <span class="op">(</span>s<span class="op">,</span> <span class="op">&amp;</span>end<span class="op">);</span></span>
+<span id="cb4-5">  <span class="cf">return</span> end <span class="op">!=</span> s <span class="op">&amp;&amp;</span> <span class="op">*</span>end <span class="op">==</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span> <span class="op">&amp;&amp;</span> isfinite <span class="op">(*</span>v<span class="op">);</span></span>
+<span id="cb4-6"><span class="op">}</span></span>
+<span id="cb4-7"></span>
+<span id="cb4-8"><span class="dt">static</span> <span class="dt">int</span> read_positive_int <span class="op">(</span><span class="dt">const</span> <span class="dt">char</span> <span class="op">*</span> s<span class="op">,</span> <span class="dt">int</span> <span class="op">*</span> v<span class="op">)</span></span>
+<span id="cb4-9"><span class="op">{</span></span>
+<span id="cb4-10">  <span class="dt">char</span> <span class="op">*</span> end<span class="op">;</span></span>
+<span id="cb4-11">  <span class="dt">long</span> n <span class="op">=</span> strtol <span class="op">(</span>s<span class="op">,</span> <span class="op">&amp;</span>end<span class="op">,</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb4-12">  <span class="cf">if</span> <span class="op">(</span>end <span class="op">==</span> s <span class="op">||</span> <span class="op">*</span>end <span class="op">!=</span> <span class="ch">'</span><span class="sc">\0</span><span class="ch">'</span> <span class="op">||</span> n <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> n <span class="op">&gt;=</span> INT_MAX<span class="op">)</span></span>
+<span id="cb4-13">    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb4-14">  <span class="op">*</span>v <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> n<span class="op">;</span></span>
+<span id="cb4-15">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb4-16"><span class="op">}</span></span></code></pre></div></div>
+<h3 id="main-function">Main Function</h3>
+<p>Processes simulation data and computes derived quantities.</p>
+<ul>
+<li>Arguments:
+<ul>
+<li>arguments[1]: Input filename</li>
+<li>arguments[2-5]: Domain boundaries (xmin, ymin, xmax, ymax),
+optional</li>
+<li>arguments[6]: Number of grid points in y-direction (ny),
+optional</li>
+</ul></li>
+</ul>
+<p><code>restore(..., list = all)</code> creates dump-only fields so
+vanilla tensor dumps are visible to <code>lookup_field</code>.
+Conformation components are <strong>not</strong> pre-declared: an empty
+<code>A11[]</code> would otherwise mask a dump that stores
+<code>conform_p</code> instead.</p>
+<ul>
+<li>Returns:
+<ul>
+<li>0 on successful execution, 1 on usage, restore, or layout
+errors</li>
+</ul></li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="dt">int</span> main <span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
+<span id="cb5-2"><span class="op">{</span></span>
+<span id="cb5-3">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">2</span> <span class="op">&amp;&amp;</span> argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-4">    fprintf <span class="op">(</span>fout<span class="op">,</span></span>
+<span id="cb5-5">         <span class="st">"usage: </span><span class="sc">%s</span><span class="st"> dump [xmin ymin xmax ymax ny]</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb5-6">         arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb5-7">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-8">  <span class="op">}</span></span>
+<span id="cb5-9"></span>
+<span id="cb5-10">  <span class="dt">int</span> npath <span class="op">=</span> snprintf <span class="op">(</span>filename<span class="op">,</span> <span class="kw">sizeof</span><span class="op">(</span>filename<span class="op">),</span> <span class="st">"</span><span class="sc">%s</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
+<span id="cb5-11">  <span class="cf">if</span> <span class="op">(</span>npath <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> npath <span class="op">&gt;=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> <span class="kw">sizeof</span><span class="op">(</span>filename<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb5-12">    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: snapshot path too long</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb5-13">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-14">  <span class="op">}</span></span>
+<span id="cb5-15"></span>
+<span id="cb5-16">  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> D2c<span class="op">);</span></span>
+<span id="cb5-17">  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> vel<span class="op">);</span></span>
+<span id="cb5-18">  list <span class="op">=</span> list_add <span class="op">(</span>list<span class="op">,</span> trA<span class="op">);</span></span>
+<span id="cb5-19"></span>
+<span id="cb5-20">  <span class="cf">if</span> <span class="op">(!</span>restore <span class="op">(</span>file <span class="op">=</span> filename<span class="op">,</span> list <span class="op">=</span> all<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb5-21">    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: could not restore '</span><span class="sc">%s</span><span class="st">'</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">],</span> filename<span class="op">);</span></span>
+<span id="cb5-22">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-23">  <span class="op">}</span></span>
+<span id="cb5-24"></span>
+<span id="cb5-25">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">==</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-26">    <span class="cf">if</span> <span class="op">(!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">2</span><span class="op">],</span> <span class="op">&amp;</span>xmin<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb5-27">        <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">3</span><span class="op">],</span> <span class="op">&amp;</span>ymin<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb5-28">        <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">4</span><span class="op">],</span> <span class="op">&amp;</span>xmax<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb5-29">        <span class="op">!</span>read_double <span class="op">(</span>arguments<span class="op">[</span><span class="dv">5</span><span class="op">],</span> <span class="op">&amp;</span>ymax<span class="op">)</span> <span class="op">||</span></span>
+<span id="cb5-30">        <span class="op">!</span>read_positive_int <span class="op">(</span>arguments<span class="op">[</span><span class="dv">6</span><span class="op">],</span> <span class="op">&amp;</span>ny<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb5-31">      fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid xmin ymin xmax ymax ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb5-32">      <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-33">    <span class="op">}</span></span>
+<span id="cb5-34">  <span class="op">}</span></span>
+<span id="cb5-35">  <span class="cf">else</span> <span class="op">{</span></span>
+<span id="cb5-36">    xmin <span class="op">=</span> X0<span class="op">;</span> ymin <span class="op">=</span> Y0<span class="op">;</span></span>
+<span id="cb5-37">    xmax <span class="op">=</span> X0 <span class="op">+</span> L0<span class="op">;</span> ymax <span class="op">=</span> Y0 <span class="op">+</span> L0<span class="op">;</span></span>
+<span id="cb5-38">    ny <span class="op">=</span> <span class="dv">128</span><span class="op">;</span></span>
+<span id="cb5-39">  <span class="op">}</span></span>
+<span id="cb5-40"></span>
+<span id="cb5-41">  <span class="cf">if</span> <span class="op">(</span>ny <span class="op">&lt;=</span> <span class="dv">0</span> <span class="op">||</span> xmax <span class="op">&lt;=</span> xmin <span class="op">||</span> ymax <span class="op">&lt;=</span> ymin<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-42">    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid output grid bounds or ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb5-43">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-44">  <span class="op">}</span></span>
+<span id="cb5-45"></span>
+<span id="cb5-46">  scalar A11 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"A11"</span><span class="op">);</span></span>
+<span id="cb5-47">  scalar A22 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"A22"</span><span class="op">);</span></span>
+<span id="cb5-48">  scalar Aqq <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"AThTh"</span><span class="op">);</span></span>
+<span id="cb5-49">  <span class="cf">if</span> <span class="op">(</span>A11<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> A22<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-50">    A11 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_p.x.x"</span><span class="op">);</span></span>
+<span id="cb5-51">    A22 <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_p.y.y"</span><span class="op">);</span></span>
+<span id="cb5-52">    Aqq <span class="op">=</span> lookup_field <span class="op">(</span><span class="st">"conform_qq"</span><span class="op">);</span></span>
+<span id="cb5-53">  <span class="op">}</span></span>
+<span id="cb5-54"></span>
+<span id="cb5-55">  <span class="cf">if</span> <span class="op">(</span>A11<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> A22<span class="op">.</span>i <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-56">    fprintf <span class="op">(</span>fout<span class="op">,</span></span>
+<span id="cb5-57">         <span class="st">"</span><span class="sc">%s</span><span class="st">: dump '</span><span class="sc">%s</span><span class="st">' has neither A11/A22 nor conform_p</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
+<span id="cb5-58">         arguments<span class="op">[</span><span class="dv">0</span><span class="op">],</span> filename<span class="op">);</span></span>
+<span id="cb5-59">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb5-60">  <span class="op">}</span></span></code></pre></div></div>
+<h2 id="data-processing-workflow">Data Processing Workflow</h2>
+<ol type="1">
+<li>Restore simulation state from snapshot file</li>
+<li>Compute derived quantities at each grid point</li>
+<li>Interpolate fields onto regular grid</li>
+<li>Output data to file</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1">  foreach<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb6-2">    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">);</span></span>
+<span id="cb6-3">    <span class="co">/* On the axis, u_r/r -&gt; du_r/dr by regularity. */</span></span>
+<span id="cb6-4">    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>fabs<span class="op">(</span>y<span class="op">)</span> <span class="op">&gt;</span> <span class="fl">1e-30</span><span class="op">)</span> <span class="op">?</span> u<span class="op">.</span>y<span class="op">[]</span> <span class="op">/</span> y <span class="op">:</span> D11<span class="op">;</span></span>
+<span id="cb6-5">    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">);</span></span>
+<span id="cb6-6">    <span class="dt">double</span> D13 <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="op">((</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">])</span> <span class="op">/</span></span>
+<span id="cb6-7">                        <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">));</span></span>
+<span id="cb6-8">    <span class="dt">double</span> D2 <span class="op">=</span> <span class="op">(</span>sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D22<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> sq<span class="op">(</span>D13<span class="op">));</span></span>
+<span id="cb6-9">    D2c<span class="op">[]</span> <span class="op">=</span> f<span class="op">[]</span> <span class="op">*</span> D2<span class="op">;</span></span>
+<span id="cb6-10"></span>
+<span id="cb6-11">    <span class="cf">if</span> <span class="op">(</span>D2c<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
+<span id="cb6-12">      D2c<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>D2c<span class="op">[])</span> <span class="op">/</span> log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb6-13">    else</span>
+<span id="cb6-14">      D2c<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb6-15"></span>
+<span id="cb6-16">    vel<span class="op">[]</span> <span class="op">=</span> sqrt <span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
+<span id="cb6-17"></span>
+<span id="cb6-18">    <span class="dt">double</span> tr<span class="op">;</span></span>
+<span id="cb6-19">    <span class="cf">if</span> <span class="op">(</span>Aqq<span class="op">.</span>i <span class="op">&gt;=</span> <span class="dv">0</span><span class="op">)</span></span>
+<span id="cb6-20">      tr <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[]</span> <span class="op">+</span> Aqq<span class="op">[])</span> <span class="op">/</span> <span class="fl">3.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb6-21">    else</span>
+<span id="cb6-22">      tr <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[])</span> <span class="op">/</span> <span class="fl">2.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
+<span id="cb6-23">    <span class="cf">if</span> <span class="op">(</span>tr <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span></span>
+<span id="cb6-24">      trA<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>tr<span class="op">)</span> <span class="op">/</span> log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
+<span id="cb6-25">    else</span>
+<span id="cb6-26">      trA<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
+<span id="cb6-27">  <span class="op">}</span></span></code></pre></div></div>
+<h3 id="grid-interpolation-and-output">Grid Interpolation and
+Output</h3>
+<ol type="1">
+<li>Calculate grid spacing based on domain size and ny</li>
+<li>Allocate memory for interpolated field values</li>
+<li>Interpolate field values onto regular grid</li>
+<li>Output grid coordinates and field values</li>
+</ol>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1">  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
+<span id="cb7-2">  Deltay <span class="op">=</span> <span class="op">(</span>ymax <span class="op">-</span> ymin<span class="op">)/</span>ny<span class="op">;</span></span>
+<span id="cb7-3">  <span class="dt">double</span> nx_d <span class="op">=</span> <span class="op">(</span>xmax <span class="op">-</span> xmin<span class="op">)/</span>Deltay<span class="op">;</span></span>
+<span id="cb7-4">  <span class="cf">if</span> <span class="op">(!(</span>Deltay <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">||</span> <span class="op">!</span>isfinite<span class="op">(</span>nx_d<span class="op">)</span> <span class="op">||</span> nx_d <span class="op">&gt;</span> INT_MAX<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-5">    fprintf <span class="op">(</span>fout<span class="op">,</span> <span class="st">"</span><span class="sc">%s</span><span class="st">: invalid output grid bounds or ny</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">0</span><span class="op">]);</span></span>
+<span id="cb7-6">    <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-7">  <span class="op">}</span></span>
+<span id="cb7-8">  nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)</span> nx_d<span class="op">;</span></span>
+<span id="cb7-9">  <span class="cf">if</span> <span class="op">(</span>nx <span class="op">&lt;</span> <span class="dv">1</span><span class="op">)</span></span>
+<span id="cb7-10">    nx <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb7-11">  Deltax <span class="op">=</span> <span class="op">(</span>xmax <span class="op">-</span> xmin<span class="op">)/</span>nx<span class="op">;</span></span>
+<span id="cb7-12">  len <span class="op">=</span> list_len <span class="op">(</span>list<span class="op">);</span></span>
+<span id="cb7-13"></span>
+<span id="cb7-14">  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new <span class="op">(</span>nx<span class="op">,</span> ny <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> len <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span>
+<span id="cb7-15"></span>
+<span id="cb7-16">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-17">    <span class="dt">double</span> x <span class="op">=</span> Deltax <span class="op">*</span> <span class="op">(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
+<span id="cb7-18">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-19">      <span class="dt">double</span> y <span class="op">=</span> Deltay <span class="op">*</span> <span class="op">(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
+<span id="cb7-20">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-21">      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span></span>
+<span id="cb7-22">        field<span class="op">[</span>i<span class="op">][</span>len <span class="op">*</span> j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span> interpolate <span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb7-23">    <span class="op">}</span></span>
+<span id="cb7-24">  <span class="op">}</span></span>
+<span id="cb7-25"></span>
+<span id="cb7-26">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-27">    <span class="dt">double</span> x <span class="op">=</span> Deltax <span class="op">*</span> <span class="op">(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
+<span id="cb7-28">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb7-29">      <span class="dt">double</span> y <span class="op">=</span> Deltay <span class="op">*</span> <span class="op">(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
+<span id="cb7-30">      fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">"</span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb7-31">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-32">      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span></span>
+<span id="cb7-33">        fprintf <span class="op">(</span>fp<span class="op">,</span> <span class="st">" </span><span class="sc">%g</span><span class="st">"</span><span class="op">,</span> field<span class="op">[</span>i<span class="op">][</span>len <span class="op">*</span> j <span class="op">+</span> k<span class="op">++]);</span></span>
+<span id="cb7-34">      fputc <span class="op">(</span><span class="ch">'</span><span class="sc">\n</span><span class="ch">'</span><span class="op">,</span> fp<span class="op">);</span></span>
+<span id="cb7-35">    <span class="op">}</span></span>
+<span id="cb7-36">  <span class="op">}</span></span>
+<span id="cb7-37"></span>
+<span id="cb7-38">  fflush <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb7-39">  fclose <span class="op">(</span>fp<span class="op">);</span></span>
+<span id="cb7-40">  matrix_free <span class="op">(</span>field<span class="op">);</span></span>
+<span id="cb7-41"></span>
+<span id="cb7-42">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-43"><span class="op">}</span></span></code></pre></div></div>
 
-                <h1
-                id="simulation-data-extraction-and-processing">Simulation
-                Data Extraction and Processing</h1>
-                <p>This program extracts and processes data from fluid
-                dynamics simulation snapshots, specifically designed for
-                viscoelastic fluid simulations with conformation tensor
-                analysis. It computes important derived quantities
-                including deformation rate tensor components, velocity
-                magnitude, and conformation tensor trace.</p>
-                <p>The program interpolates these quantities onto a
-                regular grid and outputs the results for further
-                analysis or visualization.</p>
-                <h2 id="physics-background">Physics Background</h2>
-                <p>This code handles viscoelastic fluid simulation data
-                where the fluid stress tensor includes both a viscous
-                component (proportional to the deformation rate) and an
-                elastic component (represented by the conformation
-                tensor). The trace of the conformation tensor provides a
-                measure of polymer stretching in the fluid.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#include </span><a href="http://basilisk.fr/src/utils.h" title="Link to Basilisk source for utils.h"><span class="im">"utils.h"</span></a></span>
-<span id="cb1-2"><span class="pp">#include </span><a href="http://basilisk.fr/src/output.h" title="Link to Basilisk source for output.h"><span class="im">"output.h"</span></a></span>
-<span id="cb1-3"></span>
-<span id="cb1-4">scalar f<span class="op">[];</span>            <span class="co">// Volume fraction field</span></span>
-<span id="cb1-5">vector u<span class="op">[];</span>            <span class="co">// Velocity field</span></span>
-<span id="cb1-6">scalar A11<span class="op">[],</span> A12<span class="op">[],</span> A22<span class="op">[];</span> <span class="co">// Conformation tensor components</span></span>
-<span id="cb1-7">scalar conform_qq<span class="op">[];</span>   <span class="co">// Additional conformation tensor component</span></span>
-<span id="cb1-8"></span>
-<span id="cb1-9"><span class="dt">char</span> filename<span class="op">[</span><span class="dv">80</span><span class="op">];</span>     <span class="co">// Input file name</span></span>
-<span id="cb1-10"><span class="dt">int</span> nx<span class="op">,</span> ny<span class="op">,</span> len<span class="op">;</span>       <span class="co">// Grid dimensions and field count</span></span>
-<span id="cb1-11"><span class="dt">double</span> xmin<span class="op">,</span> ymin<span class="op">,</span> xmax<span class="op">,</span> ymax<span class="op">,</span> Deltax<span class="op">,</span> Deltay<span class="op">;</span> <span class="co">// Domain boundaries and grid spacing</span></span></code></pre></div></div>
-                <h3 id="derived-fields">Derived Fields</h3>
-                <ul>
-                <li>D2c: Log10 of squared deformation rate tensor
-                weighted by volume fraction</li>
-                <li>vel: Magnitude of velocity</li>
-                <li>trA: Log10 of excess trace of conformation
-                tensor</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1">scalar D2c<span class="op">[],</span> vel<span class="op">[],</span> trA<span class="op">[];</span></span>
-<span id="cb2-2">scalar <span class="op">*</span> list <span class="op">=</span> NULL<span class="op">;</span>  <span class="co">// List to store output fields</span></span></code></pre></div></div>
-                <h3 id="main-function">Main Function</h3>
-                <p>Processes simulation data and computes derived
-                quantities</p>
-                <ul>
-                <li>Arguments:
-                <ul>
-                <li>arguments[1]: Input filename</li>
-                <li>arguments[2-5]: Domain boundaries (xmin, ymin, xmax,
-                ymax)</li>
-                <li>arguments[6]: Number of grid points in y-direction
-                (ny)</li>
-                </ul></li>
-                <li>Returns:
-                <ul>
-                <li>0 on successful execution</li>
-                </ul></li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">char</span> <span class="dt">const</span> <span class="op">*</span>arguments<span class="op">[])</span></span>
-<span id="cb3-2"><span class="op">{</span></span>
-<span id="cb3-3">  sprintf<span class="op">(</span>filename<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%s</span><span class="st">&quot;</span><span class="op">,</span> arguments<span class="op">[</span><span class="dv">1</span><span class="op">]);</span></span>
-<span id="cb3-4">  xmin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">2</span><span class="op">]);</span> ymin <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">3</span><span class="op">]);</span></span>
-<span id="cb3-5">  xmax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">4</span><span class="op">]);</span> ymax <span class="op">=</span> atof<span class="op">(</span>arguments<span class="op">[</span><span class="dv">5</span><span class="op">]);</span></span>
-<span id="cb3-6">  ny <span class="op">=</span> atoi<span class="op">(</span>arguments<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
-<span id="cb3-7"></span>
-<span id="cb3-8">  <span class="co">// Initialize list of fields to output</span></span>
-<span id="cb3-9">  list <span class="op">=</span> list_add<span class="op">(</span>list<span class="op">,</span> D2c<span class="op">);</span></span>
-<span id="cb3-10">  list <span class="op">=</span> list_add<span class="op">(</span>list<span class="op">,</span> vel<span class="op">);</span></span>
-<span id="cb3-11">  list <span class="op">=</span> list_add<span class="op">(</span>list<span class="op">,</span> trA<span class="op">);</span></span></code></pre></div></div>
-                <h2 id="data-processing-workflow">Data Processing
-                Workflow</h2>
-                <ol type="1">
-                <li>Restore simulation state from snapshot file</li>
-                <li>Compute derived quantities at each grid point</li>
-                <li>Interpolate fields onto regular grid</li>
-                <li>Output data to file</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1">  restore<span class="op">(</span>file <span class="op">=</span> filename<span class="op">);</span></span></code></pre></div></div>
-                <h3 id="field-computation">Field Computation</h3>
-                <p>For each cell, compute: - Components of the
-                deformation rate tensor D - Squared magnitude of D
-                weighted by volume fraction - Velocity magnitude -
-                Excess trace of the conformation tensor</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1">  foreach<span class="op">()</span> <span class="op">{</span></span>
-<span id="cb5-2">    <span class="co">// Compute deformation rate tensor components</span></span>
-<span id="cb5-3">    <span class="dt">double</span> D11 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">);</span></span>
-<span id="cb5-4">    <span class="dt">double</span> D22 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>y<span class="op">[]</span> <span class="op">/</span> y<span class="op">);</span></span>
-<span id="cb5-5">    <span class="dt">double</span> D33 <span class="op">=</span> <span class="op">(</span>u<span class="op">.</span>x<span class="op">[</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">])</span> <span class="op">/</span> <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">);</span></span>
-<span id="cb5-6">    <span class="dt">double</span> D13 <span class="op">=</span> <span class="fl">0.5</span> <span class="op">*</span> <span class="op">((</span>u<span class="op">.</span>y<span class="op">[</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>y<span class="op">[-</span><span class="dv">1</span><span class="op">,</span> <span class="dv">0</span><span class="op">]</span> <span class="op">+</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="dv">1</span><span class="op">]</span> <span class="op">-</span> u<span class="op">.</span>x<span class="op">[</span><span class="dv">0</span><span class="op">,</span> <span class="op">-</span><span class="dv">1</span><span class="op">])</span> <span class="op">/</span></span>
-<span id="cb5-7">                        <span class="op">(</span><span class="dv">2</span> <span class="op">*</span> Delta<span class="op">));</span></span>
-<span id="cb5-8">    <span class="dt">double</span> D2 <span class="op">=</span> <span class="op">(</span>sq<span class="op">(</span>D11<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D22<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>D33<span class="op">)</span> <span class="op">+</span> <span class="fl">2.0</span> <span class="op">*</span> sq<span class="op">(</span>D13<span class="op">));</span></span>
-<span id="cb5-9">    D2c<span class="op">[]</span> <span class="op">=</span> f<span class="op">[]</span> <span class="op">*</span> D2<span class="op">;</span></span>
-<span id="cb5-10"></span>
-<span id="cb5-11">    <span class="co">// Take log10 of D2c for better visualization</span></span>
-<span id="cb5-12">    <span class="cf">if</span> <span class="op">(</span>D2c<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-13">      D2c<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>D2c<span class="op">[])</span> <span class="op">/</span> log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
-<span id="cb5-14">    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb5-15">      D2c<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb5-16">    <span class="op">}</span></span>
-<span id="cb5-17"></span>
-<span id="cb5-18">    <span class="co">// Compute velocity magnitude</span></span>
-<span id="cb5-19">    vel<span class="op">[]</span> <span class="op">=</span> sqrt<span class="op">(</span>sq<span class="op">(</span>u<span class="op">.</span>x<span class="op">[])</span> <span class="op">+</span> sq<span class="op">(</span>u<span class="op">.</span>y<span class="op">[]));</span></span>
-<span id="cb5-20"></span>
-<span id="cb5-21">    <span class="co">// Compute excess trace of conformation tensor</span></span>
-<span id="cb5-22">    trA<span class="op">[]</span> <span class="op">=</span> <span class="op">(</span>A11<span class="op">[]</span> <span class="op">+</span> A22<span class="op">[]</span> <span class="op">+</span> conform_qq<span class="op">[])</span> <span class="op">/</span> <span class="fl">3.0</span> <span class="op">-</span> <span class="fl">1.0</span><span class="op">;</span></span>
-<span id="cb5-23"></span>
-<span id="cb5-24">    <span class="co">// Take log10 of trA for better visualization</span></span>
-<span id="cb5-25">    <span class="cf">if</span> <span class="op">(</span>trA<span class="op">[]</span> <span class="op">&gt;</span> <span class="fl">0.</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-26">      trA<span class="op">[]</span> <span class="op">=</span> log<span class="op">(</span>trA<span class="op">[])</span> <span class="op">/</span> log<span class="op">(</span><span class="dv">10</span><span class="op">);</span></span>
-<span id="cb5-27">    <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb5-28">      trA<span class="op">[]</span> <span class="op">=</span> <span class="op">-</span><span class="dv">10</span><span class="op">;</span></span>
-<span id="cb5-29">    <span class="op">}</span></span>
-<span id="cb5-30">  <span class="op">}</span></span></code></pre></div></div>
-                <h3 id="grid-interpolation-and-output">Grid
-                Interpolation and Output</h3>
-                <ol type="1">
-                <li>Calculate grid spacing based on domain size and
-                ny</li>
-                <li>Allocate memory for interpolated field values</li>
-                <li>Interpolate field values onto regular grid</li>
-                <li>Output grid coordinates and field values</li>
-                </ol>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1">  <span class="dt">FILE</span> <span class="op">*</span> fp <span class="op">=</span> ferr<span class="op">;</span></span>
-<span id="cb6-2">  Deltay <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)((</span>ymax <span class="op">-</span> ymin<span class="op">)</span> <span class="op">/</span> <span class="op">(</span>ny<span class="op">));</span></span>
-<span id="cb6-3">  nx <span class="op">=</span> <span class="op">(</span><span class="dt">int</span><span class="op">)((</span>xmax <span class="op">-</span> xmin<span class="op">)</span> <span class="op">/</span> Deltay<span class="op">);</span></span>
-<span id="cb6-4">  Deltax <span class="op">=</span> <span class="op">(</span><span class="dt">double</span><span class="op">)((</span>xmax <span class="op">-</span> xmin<span class="op">)</span> <span class="op">/</span> <span class="op">(</span>nx<span class="op">));</span></span>
-<span id="cb6-5">  len <span class="op">=</span> list_len<span class="op">(</span>list<span class="op">);</span></span>
-<span id="cb6-6"></span>
-<span id="cb6-7">  <span class="co">// Allocate memory for field values</span></span>
-<span id="cb6-8">  <span class="dt">double</span> <span class="op">**</span> field <span class="op">=</span> <span class="op">(</span><span class="dt">double</span> <span class="op">**)</span> matrix_new<span class="op">(</span>nx<span class="op">,</span> ny <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> len <span class="op">*</span> <span class="kw">sizeof</span><span class="op">(</span><span class="dt">double</span><span class="op">));</span></span>
-<span id="cb6-9"></span>
-<span id="cb6-10">  <span class="co">// Interpolate field values onto regular grid</span></span>
-<span id="cb6-11">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-12">    <span class="dt">double</span> x <span class="op">=</span> Deltax <span class="op">*</span> <span class="op">(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
-<span id="cb6-13">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-14">      <span class="dt">double</span> y <span class="op">=</span> Deltay <span class="op">*</span> <span class="op">(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
-<span id="cb6-15">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-16">      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-17">        field<span class="op">[</span>i<span class="op">][</span>len <span class="op">*</span> j <span class="op">+</span> k<span class="op">++]</span> <span class="op">=</span> interpolate<span class="op">(</span>s<span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb6-18">      <span class="op">}</span></span>
-<span id="cb6-19">    <span class="op">}</span></span>
-<span id="cb6-20">  <span class="op">}</span></span>
-<span id="cb6-21"></span>
-<span id="cb6-22">  <span class="co">// Output grid coordinates and field values</span></span>
-<span id="cb6-23">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> nx<span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-24">    <span class="dt">double</span> x <span class="op">=</span> Deltax <span class="op">*</span> <span class="op">(</span>i <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> xmin<span class="op">;</span></span>
-<span id="cb6-25">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> ny<span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb6-26">      <span class="dt">double</span> y <span class="op">=</span> Deltay <span class="op">*</span> <span class="op">(</span>j <span class="op">+</span> <span class="fl">1.</span><span class="op">/</span><span class="dv">2</span><span class="op">)</span> <span class="op">+</span> ymin<span class="op">;</span></span>
-<span id="cb6-27">      fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot;</span><span class="sc">%g</span><span class="st"> </span><span class="sc">%g</span><span class="st">&quot;</span><span class="op">,</span> x<span class="op">,</span> y<span class="op">);</span></span>
-<span id="cb6-28">      <span class="dt">int</span> k <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-29">      <span class="cf">for</span> <span class="op">(</span>scalar s in list<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-30">        fprintf<span class="op">(</span>fp<span class="op">,</span> <span class="st">&quot; </span><span class="sc">%g</span><span class="st">&quot;</span><span class="op">,</span> field<span class="op">[</span>i<span class="op">][</span>len <span class="op">*</span> j <span class="op">+</span> k<span class="op">++]);</span></span>
-<span id="cb6-31">      <span class="op">}</span></span>
-<span id="cb6-32">      fputc<span class="op">(</span><span class="ch">&#39;</span><span class="sc">\n</span><span class="ch">&#39;</span><span class="op">,</span> fp<span class="op">);</span></span>
-<span id="cb6-33">    <span class="op">}</span></span>
-<span id="cb6-34">  <span class="op">}</span></span>
-<span id="cb6-35"></span>
-<span id="cb6-36">  <span class="co">// Clean up</span></span>
-<span id="cb6-37">  fflush<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb6-38">  fclose<span class="op">(</span>fp<span class="op">);</span></span>
-<span id="cb6-39">  matrix_free<span class="op">(</span>field<span class="op">);</span></span>
-<span id="cb6-40"></span>
-<span id="cb6-41">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
-<span id="cb6-42"><span class="op">}</span></span></code></pre></div></div>
             </div>
         </main>
 

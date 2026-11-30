@@ -13,7 +13,7 @@
       // Handle localStorage access errors (private browsing, cookies disabled)
       console.warn('Unable to access localStorage:', storageError);
     }
-
+    
     let prefersDark = false;
     try {
       prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -21,7 +21,7 @@
       // Handle matchMedia access errors (unsupported browsers)
       console.warn('Unable to check media query:', mediaError);
     }
-
+    
     const theme = saved ? saved : (prefersDark ? 'dark' : 'light');
     document.documentElement.setAttribute('data-theme', theme);
     // Add theme class for CSS targeting
@@ -55,20 +55,20 @@
       --color-primary: #0066cc;
       --color-secondary: #036;
       --color-accent: #0099ff;
-
+      
       /* UI elements */
       --color-header-bg: #f5f5f5;
       --color-footer-bg: #2d2e33;
       --color-border: #e0e0e0;
       --color-input-bg: #f9f9f9;
-
+      
       /* Component colors */
       --color-preloader-bg: #ffffff;
       --color-loader: #0066cc;
       --color-card-bg: #ffffff;
       --color-code-bg: #f5f5f5;
     }
-
+    
     /* Dark theme variables applied via media query when JS is disabled */
     @media (prefers-color-scheme: dark) {
       :root:not(.theme-set) {
@@ -78,13 +78,13 @@
         --color-primary: #4d9fff;
         --color-secondary: #88ccff;
         --color-accent: #00bfff;
-
+        
         /* UI elements - dark mode */
         --color-header-bg: #121212;
         --color-footer-bg: #121212;
         --color-border: #333;
         --color-input-bg: #2d2d2d;
-
+        
         /* Component colors - dark mode */
         --color-preloader-bg: #1a1a1a;
         --color-loader: #4d9fff;
@@ -92,7 +92,7 @@
         --color-code-bg: #2d2d2d;
       }
     }
-
+    
     /* When JS sets the theme explicitly via data attribute */
     [data-theme="dark"] {
       /* Base colors - dark mode */
@@ -101,36 +101,36 @@
       --color-primary: #4d9fff;
       --color-secondary: #88ccff;
       --color-accent: #00bfff;
-
+      
       /* UI elements - dark mode */
       --color-header-bg: #121212;
       --color-footer-bg: #121212;
       --color-border: #333;
       --color-input-bg: #2d2d2d;
-
+      
       /* Component colors - dark mode */
       --color-preloader-bg: #1a1a1a;
       --color-loader: #4d9fff;
       --color-card-bg: #222;
       --color-code-bg: #2d2d2d;
     }
-
+    
     /* Prevent transition flashes during initial load */
     html:not(.transitions-enabled) * {
       transition: none !important;
     }
-
+    
     /* Apply theme to preloader and early elements */
     #preloader {
       background-color: var(--color-preloader-bg);
       color: var(--color-text);
     }
-
+    
     #loader {
       border-color: var(--color-loader);
       border-top-color: transparent;
     }
-
+    
     /* Noscript warning */
     .noscript-warning {
       background-color: var(--color-primary);
@@ -143,7 +143,7 @@
       right: 0;
       z-index: 1000;
     }
-
+    
     /* Theme indicator for no-JS */
     .theme-indicator {
       padding: 5px 10px;
@@ -152,12 +152,12 @@
       color: var(--color-text);
       text-align: center;
     }
-
+    
     /* Hide JS-only elements when no JS */
     .no-js .js-only {
       display: none !important;
     }
-
+    
     /* Show no-JS alternatives */
     .js .no-js-only {
       display: none !important;
@@ -168,7 +168,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="base-url" content="..">
   <title>simulationCases/testEigenDecomposition.c | ElastoFlow: 2D/3D Viscoelastic Fluid Simulation Framework</title>
-
+  
   <!-- Critical CSS for fastest paint -->
   <style>
       .s-intro__title {
@@ -178,19 +178,19 @@
       .s-header {
           visibility: visible;
       }
-
+      
       /* Ensure theme toggle properly styled immediately */
       .theme-toggle {
           background-color: var(--color-background);
           color: var(--color-text);
       }
-
+      
       /* Control SVG visibility based on theme */
       [data-theme="dark"] .theme-toggle-icon.sun,
       :root:not([data-theme="dark"]) .theme-toggle-icon.moon {
           display: block;
       }
-
+      
       [data-theme="dark"] .theme-toggle-icon.moon,
       :root:not([data-theme="dark"]) .theme-toggle-icon.sun {
           display: none;
@@ -201,7 +201,7 @@
   <meta name="description" content="This module implements the diagonalization of 3D symmetric matrices through eigendecomposition, allowing the computation of eigenvalues and eigenvectors for ...">
   <meta name="author" content="CoMPhy Lab">
   <meta name="robots" content="index, follow">
-  <meta name="keywords" content="checks, computes, eigen_decomposition.h, maps, math.h, stdio.h, stdlib.h, struct, testeigendecomposition, that">
+  <meta name="keywords" content="checks, computes, eigen_decomposition.h, maps, math.h, stdio.h, stdlib.h, struct, that, verifies">
   <meta name="msapplication-TileColor" content="#da532c">
   <meta name="theme-color" content="#ffffff">
   <meta name="apple-mobile-web-app-title" content="CoMPhy Lab">
@@ -250,7 +250,7 @@
   <!-- MathJax safe mode with links off: maths in page text cannot create links of any kind -->
   <script>window.MathJax = {loader: {load: ['ui/safe']}, options: {safeOptions: {allow: {URLs: 'none'}}}};</script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous" id="MathJax-script"></script>
-
+  
   <!-- Optimize page load performance -->
   <script>
     // Preconnect to critical domains
@@ -258,21 +258,21 @@
       'https://cdnjs.cloudflare.com',
       'https://cdn.jsdelivr.net'
     ];
-
+    
     preconnectDomains.forEach(domain => {
       const link = document.createElement('link');
       link.rel = 'preconnect';
       link.href = domain;
       link.crossOrigin = 'anonymous';
       document.head.appendChild(link);
-
+      
       // Also add DNS prefetch as fallback
       const dnsLink = document.createElement('link');
       dnsLink.rel = 'dns-prefetch';
       dnsLink.href = domain;
       document.head.appendChild(dnsLink);
     });
-
+    
     // Detect when document is fully loaded to remove preloader
     window.addEventListener('load', function() {
       const preloader = document.getElementById('preloader');
@@ -299,11 +299,11 @@
         document.head.appendChild(link);
         return link;
       }
-
+      
       // Check if we're on localhost
       if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
         // Use hardcoded version numbers for reliable loading
-
+        
         // Load Font Awesome using multiple CDNs to maximize reliability for local development
         loadStylesheet('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css');
         // Backup CDN if the first one fails
@@ -324,7 +324,7 @@
       // Mark page as JS-enabled and manage transitions
       document.documentElement.classList.remove('no-js');
       document.documentElement.classList.add('js');
-
+      
       // Allow CSS transitions after initial load to prevent transition flashes
       window.addEventListener('DOMContentLoaded', () => {
           setTimeout(() => {
@@ -332,6 +332,7 @@
           }, 100); // Short delay to ensure DOM is ready
       });
   </script>
+  <meta name="comphy-docs-sanitiser" content="1">
 </head>
 <body id="top">
 <script>window.repoName = "Viscoelastic3D";</script>
@@ -410,80 +411,67 @@
 
         <!-- Main content -->
         <main class="content">
-
+            
             <div class="page-content">
-
+                
                                 <h1 class="page-title">simulationCases/testEigenDecomposition.c</h1>
-
-
+                
+                                
                                 <div class="raw-file-button-container">
                     <a href="https://github.com/comphy-lab/Viscoelastic3D/raw/main/simulationCases/testEigenDecomposition.c" class="raw-file-button" target="_blank">
                         <i class="fa-brands fa-github"></i> See raw file
                     </a>
                 </div>
-
-                <h1
-                id="d-matrix-diagonalization-and-eigendecomposition">3D
-                Matrix Diagonalization and Eigendecomposition</h1>
-                <p>This module implements the diagonalization of 3D
-                symmetric matrices through eigendecomposition, allowing
-                the computation of eigenvalues and eigenvectors for 3x3
-                symmetric matrices. The implementation follows standard
-                linear algebra approaches to compute <span
-                class="math inline">\(A = R \times \Lambda \times
-                R^T\)</span> where:</p>
-                <ul>
-                <li><span class="math inline">\(A\)</span> is the
-                original symmetric matrix</li>
-                <li><span class="math inline">\(R\)</span> is the
-                orthogonal matrix of eigenvectors</li>
-                <li><span class="math inline">\(\Lambda\)</span> is the
-                diagonal matrix of eigenvalues</li>
-                </ul>
-                <h2 id="numerical-parameters">Numerical Parameters</h2>
-                <ul>
-                <li>EPSILON: Used for floating-point comparisons to
-                zero</li>
-                <li>RELATIVE_TOLERANCE: Used for relative error checks
-                in verification</li>
-                </ul>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+                
+                <h1 id="d-matrix-diagonalization-and-eigendecomposition">3D Matrix
+Diagonalization and Eigendecomposition</h1>
+<p>This module implements the diagonalization of 3D symmetric matrices
+through eigendecomposition, allowing the computation of eigenvalues and
+eigenvectors for 3x3 symmetric matrices. The implementation follows
+standard linear algebra approaches to compute <span class="math inline">\(A = R \times \Lambda \times R^T\)</span>
+where:</p>
+<ul>
+<li><span class="math inline">\(A\)</span> is the original symmetric
+matrix</li>
+<li><span class="math inline">\(R\)</span> is the orthogonal matrix of
+eigenvectors</li>
+<li><span class="math inline">\(\Lambda\)</span> is the diagonal matrix
+of eigenvalues</li>
+</ul>
+<h2 id="numerical-parameters">Numerical Parameters</h2>
+<ul>
+<li>EPSILON: Used for floating-point comparisons to zero</li>
+<li>RELATIVE_TOLERANCE: Used for relative error checks in
+verification</li>
+</ul>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
 <span id="cb1-2"><span class="pp">#include </span><span class="im">&lt;math.h&gt;</span></span>
 <span id="cb1-3"><span class="pp">#include </span><span class="im">&lt;stdlib.h&gt;</span></span>
-<span id="cb1-4"><span class="pp">#include </span><a href="../src-local/eigen_decomposition.h.html" title="Link to local documentation for eigen_decomposition.h"><span class="im">"eigen_decomposition.h"</span></a></span>
+<span id="cb1-4"><span class="pp">#include </span><a href="../src-local/eigen_decomposition.h.html" title="Link to local documentation for eigen_decomposition.h" rel="noopener noreferrer"><span class="im">"eigen_decomposition.h"</span></a></span>
 <span id="cb1-5"></span>
 <span id="cb1-6"><span class="pp">#define EPSILON </span><span class="fl">1e-9</span><span class="pp"></span><span class="dv">24</span><span class="pp"></span></span>
 <span id="cb1-7"><span class="pp">#define RELATIVE_TOLERANCE </span><span class="fl">1e-6</span><span class="pp"></span><span class="dv">25</span><span class="pp"></span></span>
 <span id="cb1-8"><span class="pp">#define sq</span><span class="op">(</span><span class="pp">x</span><span class="op">)</span><span class="pp"> </span><span class="op">((</span><span class="pp">x</span><span class="op">)*(</span><span class="pp">x</span><span class="op">))</span><span class="pp"></span><span class="dv">26</span><span class="pp"></span><span class="dv">27</span><span class="pp"></span></span></code></pre></div></div>
-                <h2 id="data-structures">Data Structures</h2>
-                <h3 id="d-vector">3D Vector</h3>
-                <p>Represents a 3D vector with long double precision
-                components.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> <span class="dt">long</span> <span class="dt">double</span> x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_v3d<span class="op">;</span></span></code></pre></div></div>
-                <h3 id="d-tensormatrix">3D Tensor/Matrix</h3>
-                <p>Represents a 3x3 matrix or tensor with long double
-                precision components. Organized as three row vectors (x,
-                y, z).</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> pseudo_v3d x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_t3d<span class="op">;</span></span></code></pre></div></div>
-                <h3 id="diagonalization_3d">diagonalization_3D</h3>
-                <p>Performs eigendecomposition of a 3D symmetric
-                matrix.</p>
-                <p>This function computes the eigenvalues and
-                eigenvectors of a 3x3 symmetric matrix using the
-                eigen_decomposition function. It handles special cases
-                where the matrix is already diagonal.</p>
-                <p>Parameters: - Lambda: Output parameter to store the
-                eigenvalues - R: Output parameter to store the
-                eigenvectors as columns of R - A: Input symmetric matrix
-                to be diagonalized</p>
-                <p>The function maps the struct-based representation to
-                arrays for computation and then maps the results back to
-                the struct-based representation.</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="dt">static</span> <span class="dt">void</span> diagonalization_3D<span class="op">(</span>pseudo_v3d<span class="op">*</span> Lambda<span class="op">,</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span> pseudo_t3d<span class="op">*</span> A<span class="op">)</span></span>
+<h2 id="data-structures">Data Structures</h2>
+<h3 id="d-vector">3D Vector</h3>
+<p>Represents a 3D vector with long double precision components.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> <span class="dt">long</span> <span class="dt">double</span> x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_v3d<span class="op">;</span></span></code></pre></div></div>
+<h3 id="d-tensormatrix">3D Tensor/Matrix</h3>
+<p>Represents a 3x3 matrix or tensor with long double precision
+components. Organized as three row vectors (x, y, z).</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb3-1"><span class="kw">typedef</span> <span class="kw">struct</span> <span class="op">{</span> pseudo_v3d x<span class="op">,</span> y<span class="op">,</span> z<span class="op">;</span> <span class="op">}</span> pseudo_t3d<span class="op">;</span></span></code></pre></div></div>
+<h3 id="diagonalization_3d">diagonalization_3D</h3>
+<p>Performs eigendecomposition of a 3D symmetric matrix.</p>
+<p>This function computes the eigenvalues and eigenvectors of a 3x3
+symmetric matrix using the eigen_decomposition function. It handles
+special cases where the matrix is already diagonal.</p>
+<p>Parameters: - Lambda: Output parameter to store the eigenvalues - R:
+Output parameter to store the eigenvectors as columns of R - A: Input
+symmetric matrix to be diagonalized</p>
+<p>The function maps the struct-based representation to arrays for
+computation and then maps the results back to the struct-based
+representation.</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb4-1"><span class="dt">static</span> <span class="dt">void</span> diagonalization_3D<span class="op">(</span>pseudo_v3d<span class="op">*</span> Lambda<span class="op">,</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span> pseudo_t3d<span class="op">*</span> A<span class="op">)</span></span>
 <span id="cb4-2"><span class="op">{</span></span>
 <span id="cb4-3">  <span class="co">// Check if the matrix is already diagonal</span></span>
 <span id="cb4-4">  <span class="cf">if</span> <span class="op">(</span>sq<span class="op">(</span>A<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>A<span class="op">-&gt;</span>x<span class="op">.</span>z<span class="op">)</span> <span class="op">+</span> sq<span class="op">(</span>A<span class="op">-&gt;</span>y<span class="op">.</span>z<span class="op">)</span> <span class="op">&lt;</span> <span class="fl">1e-15</span><span class="op">)</span> <span class="op">{</span></span>
@@ -513,48 +501,38 @@
 <span id="cb4-28">  R<span class="op">-&gt;</span>y<span class="op">.</span>x <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span> R<span class="op">-&gt;</span>y<span class="op">.</span>y <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span> R<span class="op">-&gt;</span>y<span class="op">.</span>z <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">1</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
 <span id="cb4-29">  R<span class="op">-&gt;</span>z<span class="op">.</span>x <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">0</span><span class="op">];</span> R<span class="op">-&gt;</span>z<span class="op">.</span>y <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">1</span><span class="op">];</span> R<span class="op">-&gt;</span>z<span class="op">.</span>z <span class="op">=</span> eigenvectors<span class="op">[</span><span class="dv">2</span><span class="op">][</span><span class="dv">2</span><span class="op">];</span></span>
 <span id="cb4-30"><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="print_pseudo_t3d">print_pseudo_t3d</h3>
-                <p>Prints a 3x3 matrix to standard output with
-                formatting.</p>
-                <p>Parameters: - name: Label for the matrix output -
-                matrix: Pointer to the 3x3 matrix to be printed</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="dt">void</span> print_pseudo_t3d<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> name<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> matrix<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb5-2">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%s</span><span class="st">:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">);</span></span>
-<span id="cb5-3">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">&quot;</span><span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>z<span class="op">);</span></span>
-<span id="cb5-4">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">&quot;</span><span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>z<span class="op">);</span></span>
-<span id="cb5-5">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">&quot;</span><span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>z<span class="op">);</span></span>
-<span id="cb5-6">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<h3 id="print_pseudo_t3d">print_pseudo_t3d</h3>
+<p>Prints a 3x3 matrix to standard output with formatting.</p>
+<p>Parameters: - name: Label for the matrix output - matrix: Pointer to
+the 3x3 matrix to be printed</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb5-1"><span class="dt">void</span> print_pseudo_t3d<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> name<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> matrix<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2">  printf<span class="op">(</span><span class="st">"</span><span class="sc">%s</span><span class="st">:</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> name<span class="op">);</span></span>
+<span id="cb5-3">  printf<span class="op">(</span><span class="st">"</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">"</span><span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>x<span class="op">.</span>z<span class="op">);</span></span>
+<span id="cb5-4">  printf<span class="op">(</span><span class="st">"</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">"</span><span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>y<span class="op">.</span>z<span class="op">);</span></span>
+<span id="cb5-5">  printf<span class="op">(</span><span class="st">"</span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n</span><span class="st">"</span><span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>x<span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>y<span class="op">,</span> matrix<span class="op">-&gt;</span>z<span class="op">.</span>z<span class="op">);</span></span>
+<span id="cb5-6">  printf<span class="op">(</span><span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb5-7"><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="print_pseudo_v3d">print_pseudo_v3d</h3>
-                <p>Prints a 3D vector to standard output with
-                formatting.</p>
-                <p>Parameters: - name: Label for the vector output -
-                vector: Pointer to the 3D vector to be printed</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="dt">void</span> print_pseudo_v3d<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> name<span class="op">,</span> <span class="dt">const</span> pseudo_v3d<span class="op">*</span> vector<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb6-2">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">%s</span><span class="st">: </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n\n</span><span class="st">&quot;</span><span class="op">,</span> name<span class="op">,</span> vector<span class="op">-&gt;</span>x<span class="op">,</span> vector<span class="op">-&gt;</span>y<span class="op">,</span> vector<span class="op">-&gt;</span>z<span class="op">);</span></span>
+<h3 id="print_pseudo_v3d">print_pseudo_v3d</h3>
+<p>Prints a 3D vector to standard output with formatting.</p>
+<p>Parameters: - name: Label for the vector output - vector: Pointer to
+the 3D vector to be printed</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb6-1"><span class="dt">void</span> print_pseudo_v3d<span class="op">(</span><span class="dt">const</span> <span class="dt">char</span><span class="op">*</span> name<span class="op">,</span> <span class="dt">const</span> pseudo_v3d<span class="op">*</span> vector<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2">  printf<span class="op">(</span><span class="st">"</span><span class="sc">%s</span><span class="st">: </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf</span><span class="st"> </span><span class="sc">%12.9Lf\n\n</span><span class="st">"</span><span class="op">,</span> name<span class="op">,</span> vector<span class="op">-&gt;</span>x<span class="op">,</span> vector<span class="op">-&gt;</span>y<span class="op">,</span> vector<span class="op">-&gt;</span>z<span class="op">);</span></span>
 <span id="cb6-3"><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="verify_orthonormality">verify_orthonormality</h3>
-                <p>Verifies that the eigenvectors form an orthonormal
-                basis.</p>
-                <p>This function checks two key properties of
-                eigenvectors: 1. Each eigenvector has unit norm
-                (normalized) 2. Eigenvectors are mutually orthogonal
-                (dot product is zero)</p>
-                <p>Parameters: - R: Matrix containing eigenvectors as
-                columns</p>
-                <p>Returns: - 1 if eigenvectors are orthonormal - 0
-                otherwise, with diagnostic messages printed to
-                stdout</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><span class="dt">int</span> verify_orthonormality<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">)</span> <span class="op">{</span></span>
+<h3 id="verify_orthonormality">verify_orthonormality</h3>
+<p>Verifies that the eigenvectors form an orthonormal basis.</p>
+<p>This function checks two key properties of eigenvectors: 1. Each
+eigenvector has unit norm (normalized) 2. Eigenvectors are mutually
+orthogonal (dot product is zero)</p>
+<p>Parameters: - R: Matrix containing eigenvectors as columns</p>
+<p>Returns: - 1 if eigenvectors are orthonormal - 0 otherwise, with
+diagnostic messages printed to stdout</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb7-1"><span class="dt">int</span> verify_orthonormality<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb7-2">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb7-3">    <span class="dt">long</span> <span class="dt">double</span> norm <span class="op">=</span> sq<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">])</span> <span class="op">+</span> sq<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">3</span><span class="op">])</span></span>
 <span id="cb7-4">                      <span class="op">+</span> sq<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">6</span><span class="op">]);</span></span>
 <span id="cb7-5">    <span class="cf">if</span> <span class="op">(</span>fabsl<span class="op">(</span>norm <span class="op">-</span> <span class="fl">1.0</span><span class="bu">L</span><span class="op">)</span> <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-6">      printf<span class="op">(</span><span class="st">&quot;Eigenvector </span><span class="sc">%d</span><span class="st"> is not normalized. Norm = </span><span class="sc">%Lf\n</span><span class="st">&quot;</span><span class="op">,</span> i<span class="op">,</span> sqrtl<span class="op">(</span>norm<span class="op">));</span></span>
+<span id="cb7-6">      printf<span class="op">(</span><span class="st">"Eigenvector </span><span class="sc">%d</span><span class="st"> is not normalized. Norm = </span><span class="sc">%Lf\n</span><span class="st">"</span><span class="op">,</span> i<span class="op">,</span> sqrtl<span class="op">(</span>norm<span class="op">));</span></span>
 <span id="cb7-7">      <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb7-8">    <span class="op">}</span></span>
 <span id="cb7-9"></span>
@@ -563,7 +541,7 @@
 <span id="cb7-12">                                <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>j<span class="op">+</span><span class="dv">3</span><span class="op">]</span> <span class="op">+</span></span>
 <span id="cb7-13">                                <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">6</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>j<span class="op">+</span><span class="dv">6</span><span class="op">];</span></span>
 <span id="cb7-14">      <span class="cf">if</span> <span class="op">(</span>fabsl<span class="op">(</span>dot_product<span class="op">)</span> <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb7-15">        printf<span class="op">(</span><span class="st">&quot;Eigenvectors </span><span class="sc">%d</span><span class="st"> and </span><span class="sc">%d</span><span class="st"> are not orthogonal. Dot product = </span><span class="sc">%Lf\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb7-15">        printf<span class="op">(</span><span class="st">"Eigenvectors </span><span class="sc">%d</span><span class="st"> and </span><span class="sc">%d</span><span class="st"> are not orthogonal. Dot product = </span><span class="sc">%Lf\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb7-16">               i<span class="op">,</span> j<span class="op">,</span> dot_product<span class="op">);</span></span>
 <span id="cb7-17">        <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb7-18">      <span class="op">}</span></span>
@@ -571,21 +549,18 @@
 <span id="cb7-20">  <span class="op">}</span></span>
 <span id="cb7-21">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb7-22"><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="verify_diagonalization">verify_diagonalization</h3>
-                <p>Verifies that the matrix is properly diagonalized by
-                computing R^T * A * R and checking if it approximates a
-                diagonal matrix with eigenvalues.</p>
-                <p>Parameters: - A: Original matrix - R: Matrix of
-                eigenvectors - Lambda: Vector of eigenvalues</p>
-                <p>Returns: - 1 if diagonalization is verified - 0
-                otherwise, with diagnostic messages printed to
-                stdout</p>
-                <p>The function checks two properties: 1. Diagonal
-                elements match the eigenvalues within relative tolerance
-                2. Off-diagonal elements are approximately zero</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><span class="dt">int</span> verify_diagonalization<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
+<h3 id="verify_diagonalization">verify_diagonalization</h3>
+<p>Verifies that the matrix is properly diagonalized by computing R^T *
+A * R and checking if it approximates a diagonal matrix with
+eigenvalues.</p>
+<p>Parameters: - A: Original matrix - R: Matrix of eigenvectors -
+Lambda: Vector of eigenvalues</p>
+<p>Returns: - 1 if diagonalization is verified - 0 otherwise, with
+diagnostic messages printed to stdout</p>
+<p>The function checks two properties: 1. Diagonal elements match the
+eigenvalues within relative tolerance 2. Off-diagonal elements are
+approximately zero</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb8-1"><span class="dt">int</span> verify_diagonalization<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
 <span id="cb8-2">                           <span class="dt">const</span> pseudo_v3d<span class="op">*</span> Lambda<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb8-3">  pseudo_t3d temp<span class="op">,</span> diagonalized<span class="op">;</span></span>
 <span id="cb8-4"></span>
@@ -611,7 +586,7 @@
 <span id="cb8-24">  <span class="op">}</span></span>
 <span id="cb8-25"></span>
 <span id="cb8-26">  <span class="co">// Print the diagonalized matrix</span></span>
-<span id="cb8-27">  print_pseudo_t3d<span class="op">(</span><span class="st">&quot;Diagonalized matrix: (R^T * A * R)&quot;</span><span class="op">,</span> <span class="op">&amp;</span>diagonalized<span class="op">);</span></span>
+<span id="cb8-27">  print_pseudo_t3d<span class="op">(</span><span class="st">"Diagonalized matrix: (R^T * A * R)"</span><span class="op">,</span> <span class="op">&amp;</span>diagonalized<span class="op">);</span></span>
 <span id="cb8-28"></span>
 <span id="cb8-29">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb8-30">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
@@ -620,14 +595,14 @@
 <span id="cb8-33">                                    <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>Lambda<span class="op">)[</span>i<span class="op">])</span> <span class="op">/</span></span>
 <span id="cb8-34">                                    <span class="op">(</span>fabsl<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>Lambda<span class="op">)[</span>i<span class="op">])</span> <span class="op">+</span> EPSILON<span class="op">);</span></span>
 <span id="cb8-35">        <span class="cf">if</span> <span class="op">(</span>relative_error <span class="op">&gt;</span> RELATIVE_TOLERANCE<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-36">          printf<span class="op">(</span><span class="st">&quot;Diagonal element (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">) does not match eigenvalue. </span><span class="sc">%Lf</span><span class="st"> != </span><span class="sc">%Lf</span><span class="st"> &quot;</span></span>
-<span id="cb8-37">                 <span class="st">&quot;(relative error: </span><span class="sc">%Lf</span><span class="st">)</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb8-36">          printf<span class="op">(</span><span class="st">"Diagonal element (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">) does not match eigenvalue. </span><span class="sc">%Lf</span><span class="st"> != </span><span class="sc">%Lf</span><span class="st"> "</span></span>
+<span id="cb8-37">                 <span class="st">"(relative error: </span><span class="sc">%Lf</span><span class="st">)</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb8-38">                 i<span class="op">,</span> j<span class="op">,</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>diagonalized<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">],</span></span>
 <span id="cb8-39">                 <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>Lambda<span class="op">)[</span>i<span class="op">],</span> relative_error<span class="op">);</span></span>
 <span id="cb8-40">        <span class="op">}</span></span>
 <span id="cb8-41">      <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
 <span id="cb8-42">        <span class="cf">if</span> <span class="op">(</span>fabsl<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>diagonalized<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">])</span> <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb8-43">          printf<span class="op">(</span><span class="st">&quot;Off-diagonal element (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">) is not zero. Value = </span><span class="sc">%Lf\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb8-43">          printf<span class="op">(</span><span class="st">"Off-diagonal element (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">) is not zero. Value = </span><span class="sc">%Lf\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb8-44">                 i<span class="op">,</span> j<span class="op">,</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>diagonalized<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">]);</span></span>
 <span id="cb8-45">        <span class="op">}</span></span>
 <span id="cb8-46">      <span class="op">}</span></span>
@@ -635,112 +610,98 @@
 <span id="cb8-48">  <span class="op">}</span></span>
 <span id="cb8-49">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb8-50"><span class="op">}</span></span></code></pre></div></div>
-                <h3 id="verify_eigenpairs">verify_eigenpairs</h3>
-                <p>Verifies that <span class="math inline">\(A \times v
-                = \lambda \times v\)</span> for each eigenpair.</p>
-                <p>This function checks the fundamental eigenvalue
-                equation by: 1. Computing <span class="math inline">\(A
-                \times v\)</span> for each eigenvector 2. Computing
-                <span class="math inline">\(\lambda \times v\)</span>
-                for each eigenvector 3. Comparing the results for
-                approximate equality</p>
-                <p>Parameters: - A: Original matrix - R: Matrix
-                containing eigenvectors as columns - Lambda: Vector of
-                eigenvalues</p>
-                <p>Returns: - 1 if all eigenpairs are verified - 0
-                otherwise, with diagnostic messages printed to
-                stdout</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><span class="dt">int</span> verify_eigenpairs<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
+<h3 id="verify_eigenpairs">verify_eigenpairs</h3>
+<p>Verifies that <span class="math inline">\(A \times v = \lambda \times
+v\)</span> for each eigenpair.</p>
+<p>This function checks the fundamental eigenvalue equation by: 1.
+Computing <span class="math inline">\(A \times v\)</span> for each
+eigenvector 2. Computing <span class="math inline">\(\lambda \times
+v\)</span> for each eigenvector 3. Comparing the results for approximate
+equality</p>
+<p>Parameters: - A: Original matrix - R: Matrix containing eigenvectors
+as columns - Lambda: Vector of eigenvalues</p>
+<p>Returns: - 1 if all eigenpairs are verified - 0 otherwise, with
+diagnostic messages printed to stdout</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb9-1"><span class="dt">int</span> verify_eigenpairs<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
 <span id="cb9-2">                      <span class="dt">const</span> pseudo_v3d<span class="op">*</span> Lambda<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-3">  printf<span class="op">(</span><span class="st">&quot;Verifying A * v = λ * v for each eigenpair:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb9-3">  printf<span class="op">(</span><span class="st">"Verifying A * v = λ * v for each eigenpair:</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb9-4">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
 <span id="cb9-5">    pseudo_v3d Av <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">},</span> lambda_v <span class="op">=</span> <span class="op">{</span><span class="dv">0</span><span class="op">};</span></span>
 <span id="cb9-6"></span>
 <span id="cb9-7">    <span class="co">// Compute A * v</span></span>
 <span id="cb9-8">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-9">      <span class="op">((</span><span class="dt">double</span><span class="op">*)&amp;</span>Av<span class="op">)[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">]</span> <span class="op">+</span></span>
-<span id="cb9-10">                          <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">3</span><span class="op">]</span> <span class="op">+</span></span>
-<span id="cb9-11">                          <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">+</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">6</span><span class="op">];</span></span>
+<span id="cb9-9">      <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>Av<span class="op">)[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">]</span> <span class="op">+</span></span>
+<span id="cb9-10">                          <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">+</span><span class="dv">1</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">3</span><span class="op">]</span> <span class="op">+</span></span>
+<span id="cb9-11">                          <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>j<span class="op">*</span><span class="dv">3</span><span class="op">+</span><span class="dv">2</span><span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span><span class="dv">6</span><span class="op">];</span></span>
 <span id="cb9-12">    <span class="op">}</span></span>
 <span id="cb9-13"></span>
 <span id="cb9-14">    <span class="co">// Compute λ * v</span></span>
 <span id="cb9-15">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-16">      <span class="op">((</span><span class="dt">double</span><span class="op">*)&amp;</span>lambda_v<span class="op">)[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>Lambda<span class="op">)[</span>i<span class="op">]</span> <span class="op">*</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span>j<span class="op">*</span><span class="dv">3</span><span class="op">];</span></span>
-<span id="cb9-17">    <span class="op">}</span></span>
-<span id="cb9-18"></span>
-<span id="cb9-19">    printf<span class="op">(</span><span class="st">&quot;Eigenpair </span><span class="sc">%d</span><span class="st">:</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb9-20">    printf<span class="op">(</span><span class="st">&quot;A * v = </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf\n</span><span class="st">&quot;</span><span class="op">,</span> Av<span class="op">.</span>x<span class="op">,</span> Av<span class="op">.</span>y<span class="op">,</span> Av<span class="op">.</span>z<span class="op">);</span></span>
-<span id="cb9-21">    printf<span class="op">(</span><span class="st">&quot;λ * v = </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf\n</span><span class="st">&quot;</span><span class="op">,</span> lambda_v<span class="op">.</span>x<span class="op">,</span> lambda_v<span class="op">.</span>y<span class="op">,</span> lambda_v<span class="op">.</span>z<span class="op">);</span></span>
-<span id="cb9-22"></span>
-<span id="cb9-23">    <span class="co">// Check if A * v ≈ λ * v</span></span>
-<span id="cb9-24">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
-<span id="cb9-25">      <span class="cf">if</span> <span class="op">(</span>fabs<span class="op">(((</span><span class="dt">double</span><span class="op">*)&amp;</span>Av<span class="op">)[</span>j<span class="op">]</span> <span class="op">-</span> <span class="op">((</span><span class="dt">double</span><span class="op">*)&amp;</span>lambda_v<span class="op">)[</span>j<span class="op">])</span> <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-26">        printf<span class="op">(</span><span class="st">&quot;Mismatch for eigenpair </span><span class="sc">%d</span><span class="st">, component </span><span class="sc">%d\n</span><span class="st">&quot;</span><span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> j <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
-<span id="cb9-27">      <span class="op">}</span></span>
-<span id="cb9-28">    <span class="op">}</span></span>
-<span id="cb9-29">    printf<span class="op">(</span><span class="st">&quot;Verification A * v = λ * v for each eigenpair done. &quot;</span></span>
-<span id="cb9-30">           <span class="st">&quot;See the messages above!</span><span class="sc">\n\n</span><span class="st">&quot;</span><span class="op">);</span></span>
-<span id="cb9-31">  <span class="op">}</span></span>
-<span id="cb9-32">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
-<span id="cb9-33"><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="verify_eigendecomposition">verify_eigendecomposition</h3>
-                <p>Main verification function that combines all
-                verification tests.</p>
-                <p>This function verifies the eigendecomposition by: 1.
-                Checking orthonormality of eigenvectors 2. Verifying
-                diagonalization (<span class="math inline">\(R^T \times
-                A \times R \approx \Lambda\)</span>) 3. Confirming the
-                eigenpair equation (<span class="math inline">\(A \times
-                v = \lambda \times v\)</span>)</p>
-                <p>Parameters: - A: Original matrix - R: Matrix of
-                eigenvectors - Lambda: Vector of eigenvalues</p>
-                <p>Returns: - 1 when verification completes - Messages
-                about verification status are printed to stdout</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><span class="dt">int</span> verify_eigendecomposition<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
+<span id="cb9-16">      <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>lambda_v<span class="op">)[</span>j<span class="op">]</span> <span class="op">=</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>Lambda<span class="op">)[</span>i<span class="op">]</span> <span class="op">*</span></span>
+<span id="cb9-17">                                     <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>R<span class="op">)[</span>i<span class="op">+</span>j<span class="op">*</span><span class="dv">3</span><span class="op">];</span></span>
+<span id="cb9-18">    <span class="op">}</span></span>
+<span id="cb9-19"></span>
+<span id="cb9-20">    printf<span class="op">(</span><span class="st">"Eigenpair </span><span class="sc">%d</span><span class="st">:</span><span class="sc">\n</span><span class="st">"</span><span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-21">    printf<span class="op">(</span><span class="st">"A * v = </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf\n</span><span class="st">"</span><span class="op">,</span> Av<span class="op">.</span>x<span class="op">,</span> Av<span class="op">.</span>y<span class="op">,</span> Av<span class="op">.</span>z<span class="op">);</span></span>
+<span id="cb9-22">    printf<span class="op">(</span><span class="st">"λ * v = </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf</span><span class="st"> </span><span class="sc">%8.4Lf\n</span><span class="st">"</span><span class="op">,</span> lambda_v<span class="op">.</span>x<span class="op">,</span> lambda_v<span class="op">.</span>y<span class="op">,</span> lambda_v<span class="op">.</span>z<span class="op">);</span></span>
+<span id="cb9-23"></span>
+<span id="cb9-24">    <span class="co">// Check if A * v ≈ λ * v</span></span>
+<span id="cb9-25">    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> j <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> j <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> j<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb9-26">      <span class="cf">if</span> <span class="op">(</span>fabsl<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>Av<span class="op">)[</span>j<span class="op">]</span> <span class="op">-</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>lambda_v<span class="op">)[</span>j<span class="op">])</span> <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb9-27">        printf<span class="op">(</span><span class="st">"Mismatch for eigenpair </span><span class="sc">%d</span><span class="st">, component </span><span class="sc">%d\n</span><span class="st">"</span><span class="op">,</span> i <span class="op">+</span> <span class="dv">1</span><span class="op">,</span> j <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span>
+<span id="cb9-28">      <span class="op">}</span></span>
+<span id="cb9-29">    <span class="op">}</span></span>
+<span id="cb9-30">    printf<span class="op">(</span><span class="st">"Verification A * v = λ * v for each eigenpair done. "</span></span>
+<span id="cb9-31">           <span class="st">"See the messages above!</span><span class="sc">\n\n</span><span class="st">"</span><span class="op">);</span></span>
+<span id="cb9-32">  <span class="op">}</span></span>
+<span id="cb9-33">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb9-34"><span class="op">}</span></span></code></pre></div></div>
+<h3 id="verify_eigendecomposition">verify_eigendecomposition</h3>
+<p>Main verification function that combines all verification tests.</p>
+<p>This function verifies the eigendecomposition by: 1. Checking
+orthonormality of eigenvectors 2. Verifying diagonalization (<span class="math inline">\(R^T \times A \times R \approx \Lambda\)</span>) 3.
+Confirming the eigenpair equation (<span class="math inline">\(A \times
+v = \lambda \times v\)</span>)</p>
+<p>Parameters: - A: Original matrix - R: Matrix of eigenvectors -
+Lambda: Vector of eigenvalues</p>
+<p>Returns: - 1 when verification completes - Messages about
+verification status are printed to stdout</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb10-1"><span class="dt">int</span> verify_eigendecomposition<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
 <span id="cb10-2">                             <span class="dt">const</span> pseudo_v3d<span class="op">*</span> Lambda<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb10-3">  <span class="cf">if</span> <span class="op">(!</span>verify_orthonormality<span class="op">(</span>R<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb10-4">    printf<span class="op">(</span><span class="st">&quot;Eigenvectors are not orthonormal.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-4">    printf<span class="op">(</span><span class="st">"Eigenvectors are not orthonormal.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-5">  <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb10-6">    printf<span class="op">(</span><span class="st">&quot;Eigenvectors are orthonormal.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-6">    printf<span class="op">(</span><span class="st">"Eigenvectors are orthonormal.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-7">  <span class="op">}</span></span>
-<span id="cb10-8">  printf<span class="op">(</span><span class="st">&quot;</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-8">  printf<span class="op">(</span><span class="st">"</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-9"></span>
 <span id="cb10-10">  <span class="cf">if</span> <span class="op">(!</span>verify_diagonalization<span class="op">(</span>A<span class="op">,</span> R<span class="op">,</span> Lambda<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb10-11">    printf<span class="op">(</span><span class="st">&quot;Matrix is not properly diagonalized.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-11">    printf<span class="op">(</span><span class="st">"Matrix is not properly diagonalized.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-12">  <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb10-13">    printf<span class="op">(</span><span class="st">&quot;Matrix is properly diagonalized.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-13">    printf<span class="op">(</span><span class="st">"Matrix is properly diagonalized.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-14">  <span class="op">}</span></span>
 <span id="cb10-15"></span>
 <span id="cb10-16">  <span class="cf">if</span> <span class="op">(!</span>verify_eigenpairs<span class="op">(</span>A<span class="op">,</span> R<span class="op">,</span> Lambda<span class="op">))</span> <span class="op">{</span></span>
-<span id="cb10-17">    printf<span class="op">(</span><span class="st">&quot;Eigenpair verification failed.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-17">    printf<span class="op">(</span><span class="st">"Eigenpair verification failed.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-18">  <span class="op">}</span> <span class="cf">else</span> <span class="op">{</span></span>
-<span id="cb10-19">    printf<span class="op">(</span><span class="st">&quot;Eigenpair verification passed.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-19">    printf<span class="op">(</span><span class="st">"Eigenpair verification passed.</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-20">  <span class="op">}</span></span>
 <span id="cb10-21"></span>
-<span id="cb10-22">  printf<span class="op">(</span><span class="st">&quot;Eigendecomposition verification completed. See the messages above!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb10-22">  printf<span class="op">(</span><span class="st">"Eigendecomposition verification completed. See the messages above!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb10-23">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb10-24"><span class="op">}</span></span></code></pre></div></div>
-                <h3
-                id="verify_reconstruction">verify_reconstruction</h3>
-                <p>Verifies that <span class="math inline">\(A = R
-                \times \Lambda \times R^T\)</span> by reconstructing
-                <span class="math inline">\(A\)</span> from the
-                eigendecomposition.</p>
-                <p>This function: 1. Creates a diagonal matrix from the
-                eigenvalues 2. Computes <span class="math inline">\(R
-                \times \Lambda \times R^T\)</span> 3. Compares the
-                result with the original matrix <span
-                class="math inline">\(A\)</span></p>
-                <p>Parameters: - A: Original matrix - R: Matrix of
-                eigenvectors - Lambda: Vector of eigenvalues</p>
-                <p>Returns: - 1 when verification completes -
-                Differences between original and reconstructed matrices
-                are printed to stdout</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><span class="dt">int</span> verify_reconstruction<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
+<h3 id="verify_reconstruction">verify_reconstruction</h3>
+<p>Verifies that <span class="math inline">\(A = R \times \Lambda \times
+R^T\)</span> by reconstructing <span class="math inline">\(A\)</span>
+from the eigendecomposition.</p>
+<p>This function: 1. Creates a diagonal matrix from the eigenvalues 2.
+Computes <span class="math inline">\(R \times \Lambda \times
+R^T\)</span> 3. Compares the result with the original matrix <span class="math inline">\(A\)</span></p>
+<p>Parameters: - A: Original matrix - R: Matrix of eigenvectors -
+Lambda: Vector of eigenvalues</p>
+<p>Returns: - 1 when verification completes - Differences between
+original and reconstructed matrices are printed to stdout</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb11-1"><span class="dt">int</span> verify_reconstruction<span class="op">(</span><span class="dt">const</span> pseudo_t3d<span class="op">*</span> A<span class="op">,</span> <span class="dt">const</span> pseudo_t3d<span class="op">*</span> R<span class="op">,</span></span>
 <span id="cb11-2">                         <span class="dt">const</span> pseudo_v3d<span class="op">*</span> Lambda<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb11-3">  pseudo_t3d Lambda_diag<span class="op">,</span> temp<span class="op">,</span> A_reconstructed<span class="op">;</span></span>
 <span id="cb11-4"></span>
@@ -774,7 +735,7 @@
 <span id="cb11-32">    <span class="op">}</span></span>
 <span id="cb11-33">  <span class="op">}</span></span>
 <span id="cb11-34"></span>
-<span id="cb11-35">  print_pseudo_t3d<span class="op">(</span><span class="st">&quot;Reconstructed A = R * Lambda * R^T&quot;</span><span class="op">,</span> <span class="op">&amp;</span>A_reconstructed<span class="op">);</span></span>
+<span id="cb11-35">  print_pseudo_t3d<span class="op">(</span><span class="st">"Reconstructed A = R * Lambda * R^T"</span><span class="op">,</span> <span class="op">&amp;</span>A_reconstructed<span class="op">);</span></span>
 <span id="cb11-36"></span>
 <span id="cb11-37">  <span class="co">// Compare original A with reconstructed A</span></span>
 <span id="cb11-38">  <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> <span class="dv">3</span><span class="op">;</span> i<span class="op">++)</span> <span class="op">{</span></span>
@@ -782,70 +743,63 @@
 <span id="cb11-40">      <span class="dt">long</span> <span class="dt">double</span> diff <span class="op">=</span> fabsl<span class="op">(((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">]</span> <span class="op">-</span></span>
 <span id="cb11-41">                              <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>A_reconstructed<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">]);</span></span>
 <span id="cb11-42">      <span class="cf">if</span> <span class="op">(</span>diff <span class="op">&gt;</span> EPSILON<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb11-43">        printf<span class="op">(</span><span class="st">&quot;Mismatch at (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">): original = </span><span class="sc">%Lf</span><span class="st">, reconstructed = </span><span class="sc">%Lf</span><span class="st">, &quot;</span></span>
-<span id="cb11-44">               <span class="st">&quot;difference = </span><span class="sc">%Lf\n</span><span class="st">&quot;</span><span class="op">,</span></span>
+<span id="cb11-43">        printf<span class="op">(</span><span class="st">"Mismatch at (</span><span class="sc">%d</span><span class="st">,</span><span class="sc">%d</span><span class="st">): original = </span><span class="sc">%Lf</span><span class="st">, reconstructed = </span><span class="sc">%Lf</span><span class="st">, "</span></span>
+<span id="cb11-44">               <span class="st">"difference = </span><span class="sc">%Lf\n</span><span class="st">"</span><span class="op">,</span></span>
 <span id="cb11-45">               i<span class="op">,</span> j<span class="op">,</span> <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)</span>A<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">],</span></span>
 <span id="cb11-46">               <span class="op">((</span><span class="dt">long</span> <span class="dt">double</span><span class="op">*)&amp;</span>A_reconstructed<span class="op">)[</span>i<span class="op">*</span><span class="dv">3</span> <span class="op">+</span> j<span class="op">],</span> diff<span class="op">);</span></span>
 <span id="cb11-47">      <span class="op">}</span></span>
 <span id="cb11-48">    <span class="op">}</span></span>
 <span id="cb11-49">  <span class="op">}</span></span>
 <span id="cb11-50"></span>
-<span id="cb11-51">  printf<span class="op">(</span><span class="st">&quot;A = R * Lambda * R^T verification completed. See the messages above!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb11-51">  printf<span class="op">(</span><span class="st">"A = R * Lambda * R^T verification completed. See the messages above!</span><span class="sc">\n</span><span class="st">"</span><span class="op">);</span></span>
 <span id="cb11-52">  <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
 <span id="cb11-53"><span class="op">}</span></span></code></pre></div></div>
-                <h2 id="main-function">Main Function</h2>
-                <p>Entry point of the program that demonstrates matrix
-                diagonalization and verification.</p>
-                <p>The function: 1. Initializes a symmetric matrix A
-                (default or from command line arguments) 2. Performs
-                eigendecomposition to compute eigenvalues and
-                eigenvectors 3. Runs verification procedures to confirm
-                the correctness of the results</p>
-                <p>Command-line usage:</p>
-                <div class="code-block-container"><pre><code>./program A11 A12 A13 A22 A23 A33</code></pre></div>
-                <p>Where A11…A33 are the elements of the symmetric
-                matrix</p>
-                <p>If no arguments are provided, a default matrix is
-                used:</p>
-                <div class="code-block-container"><pre><code>A = [ 1  2  3 ]
+<h2 id="main-function">Main Function</h2>
+<p>Entry point of the program that demonstrates matrix diagonalization
+and verification.</p>
+<p>The function: 1. Initializes a symmetric matrix A (default or from
+command line arguments) 2. Performs eigendecomposition to compute
+eigenvalues and eigenvectors 3. Runs verification procedures to confirm
+the correctness of the results</p>
+<p>Command-line usage:</p>
+<div class="code-block-container"><pre><code>./program A11 A12 A13 A22 A23 A33</code></pre></div>
+<p>Where A11…A33 are the elements of the symmetric matrix</p>
+<p>If no arguments are provided, a default matrix is used:</p>
+<div class="code-block-container"><pre><code>A = [ 1  2  3 ]
     [ 2  4  5 ]
     [ 3  5 -6 ]</code></pre></div>
-                <p>Returns: - 0 on successful execution</p>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
+<p>Returns: - 0 on successful execution</p>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb14-1"><span class="dt">int</span> main<span class="op">(</span><span class="dt">int</span> argc<span class="op">,</span> <span class="dt">char</span> <span class="op">*</span>argv<span class="op">[])</span> <span class="op">{</span></span>
 <span id="cb14-2">  pseudo_t3d A<span class="op">,</span> R<span class="op">;</span></span>
 <span id="cb14-3">  pseudo_v3d Lambda<span class="op">;</span></span>
 <span id="cb14-4"></span>
 <span id="cb14-5">  <span class="co">// Initialize A with the given values</span></span></code></pre></div></div>
-                <h2 id="matrix-initialization-options">Matrix
-                Initialization Options</h2>
-                <p>Uncomment one of the following blocks to use a
-                specific test matrix:</p>
-                <h3 id="diagonal-not-identity-matrix">Diagonal (not
-                identity) matrix:</h3>
-                <div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 0; A.x.z = 0;
+<h2 id="matrix-initialization-options">Matrix Initialization
+Options</h2>
+<p>Uncomment one of the following blocks to use a specific test
+matrix:</p>
+<h3 id="diagonal-not-identity-matrix">Diagonal (not identity)
+matrix:</h3>
+<div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 0; A.x.z = 0;
 A.y.x = 0; A.y.y = 2;  A.y.z = 0;
 A.z.x = 0;  A.z.y = 0;  A.z.z = 3;</code></pre></div>
-                <h3 id="identity-matrix">Identity matrix:</h3>
-                <div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 0; A.x.z = 0;
+<h3 id="identity-matrix">Identity matrix:</h3>
+<div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 0; A.x.z = 0;
 A.y.x = 0; A.y.y = 1;  A.y.z = 0;
 A.z.x = 0;  A.z.y = 0;  A.z.z = 1;</code></pre></div>
-                <h3 id="non-diagonal-matrix">Non-diagonal matrix:</h3>
-                <div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 2; A.x.z = 3;
+<h3 id="non-diagonal-matrix">Non-diagonal matrix:</h3>
+<div class="code-block-container"><pre><code>A.x.x = 1;  A.x.y = 2; A.x.z = 3;
 A.y.x = 2; A.y.y = 4;  A.y.z = 5;
 A.z.x = 3;  A.z.y = 5;  A.z.z = -6;</code></pre></div>
-                <h3 id="small-magnitude-matrix">Small magnitude
-                matrix:</h3>
-                <div class="code-block-container"><pre><code>A.x.x = 1e-6;  A.x.y = 0; A.x.z = 0;
+<h3 id="small-magnitude-matrix">Small magnitude matrix:</h3>
+<div class="code-block-container"><pre><code>A.x.x = 1e-6;  A.x.y = 0; A.x.z = 0;
 A.y.x = 0; A.y.y = 1e-12;  A.y.z = 0;
 A.z.x = 0;  A.z.y = 0;  A.z.z = 1e-10;</code></pre></div>
-                <h3 id="large-magnitude-matrix">Large magnitude
-                matrix:</h3>
-                <div class="code-block-container"><pre><code>A.x.x = 100;  A.x.y = 100; A.x.z = 10;
+<h3 id="large-magnitude-matrix">Large magnitude matrix:</h3>
+<div class="code-block-container"><pre><code>A.x.x = 100;  A.x.y = 100; A.x.z = 10;
 A.y.x = 100; A.y.y = 10;  A.y.z = 1;
 A.z.x = 10;  A.z.y = 1;  A.z.z = 0.1;</code></pre></div>
-                <div class="code-block-container"><div class="code-block-container"><pre
-                class="sourceCode c"><code class="sourceCode c"><span id="cb20-1">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
+<div class="code-block-container"><div class="code-block-container"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb20-1">  <span class="cf">if</span> <span class="op">(</span>argc <span class="op">!=</span> <span class="dv">7</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb20-2">    A<span class="op">.</span>x<span class="op">.</span>x <span class="op">=</span> <span class="dv">1</span><span class="op">;</span>  A<span class="op">.</span>x<span class="op">.</span>y <span class="op">=</span> <span class="dv">2</span><span class="op">;</span> A<span class="op">.</span>x<span class="op">.</span>z <span class="op">=</span> <span class="dv">3</span><span class="op">;</span></span>
 <span id="cb20-3">    A<span class="op">.</span>y<span class="op">.</span>x <span class="op">=</span> <span class="dv">2</span><span class="op">;</span> A<span class="op">.</span>y<span class="op">.</span>y <span class="op">=</span> <span class="dv">4</span><span class="op">;</span>  A<span class="op">.</span>y<span class="op">.</span>z <span class="op">=</span> <span class="dv">5</span><span class="op">;</span></span>
 <span id="cb20-4">    A<span class="op">.</span>z<span class="op">.</span>x <span class="op">=</span> <span class="dv">3</span><span class="op">;</span>  A<span class="op">.</span>z<span class="op">.</span>y <span class="op">=</span> <span class="dv">5</span><span class="op">;</span>  A<span class="op">.</span>z<span class="op">.</span>z <span class="op">=</span> <span class="op">-</span><span class="dv">6</span><span class="op">;</span></span>
@@ -856,12 +810,12 @@ A.z.x = 10;  A.z.y = 1;  A.z.z = 0.1;</code></pre></div>
 <span id="cb20-9">    A<span class="op">.</span>z<span class="op">.</span>x <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">3</span><span class="op">]);</span>  A<span class="op">.</span>z<span class="op">.</span>y <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">5</span><span class="op">]);</span>  A<span class="op">.</span>z<span class="op">.</span>z <span class="op">=</span> atof<span class="op">(</span>argv<span class="op">[</span><span class="dv">6</span><span class="op">]);</span></span>
 <span id="cb20-10">  <span class="op">}</span></span>
 <span id="cb20-11"></span>
-<span id="cb20-12">  print_pseudo_t3d<span class="op">(</span><span class="st">&quot;Original matrix A&quot;</span><span class="op">,</span> <span class="op">&amp;</span>A<span class="op">);</span></span>
+<span id="cb20-12">  print_pseudo_t3d<span class="op">(</span><span class="st">"Original matrix A"</span><span class="op">,</span> <span class="op">&amp;</span>A<span class="op">);</span></span>
 <span id="cb20-13"></span>
 <span id="cb20-14">  diagonalization_3D<span class="op">(&amp;</span>Lambda<span class="op">,</span> <span class="op">&amp;</span>R<span class="op">,</span> <span class="op">&amp;</span>A<span class="op">);</span></span>
 <span id="cb20-15"></span>
-<span id="cb20-16">  print_pseudo_t3d<span class="op">(</span><span class="st">&quot;Eigenvectors R&quot;</span><span class="op">,</span> <span class="op">&amp;</span>R<span class="op">);</span></span>
-<span id="cb20-17">  print_pseudo_v3d<span class="op">(</span><span class="st">&quot;Eigenvalues Lambda&quot;</span><span class="op">,</span> <span class="op">&amp;</span>Lambda<span class="op">);</span></span>
+<span id="cb20-16">  print_pseudo_t3d<span class="op">(</span><span class="st">"Eigenvectors R"</span><span class="op">,</span> <span class="op">&amp;</span>R<span class="op">);</span></span>
+<span id="cb20-17">  print_pseudo_v3d<span class="op">(</span><span class="st">"Eigenvalues Lambda"</span><span class="op">,</span> <span class="op">&amp;</span>Lambda<span class="op">);</span></span>
 <span id="cb20-18"></span>
 <span id="cb20-19">  verify_eigendecomposition<span class="op">(&amp;</span>A<span class="op">,</span> <span class="op">&amp;</span>R<span class="op">,</span> <span class="op">&amp;</span>Lambda<span class="op">);</span></span>
 <span id="cb20-20"></span>
@@ -870,6 +824,7 @@ A.z.x = 10;  A.z.y = 1;  A.z.z = 0.1;</code></pre></div>
 <span id="cb20-23"></span>
 <span id="cb20-24">  <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
 <span id="cb20-25"><span class="op">}</span></span></code></pre></div></div>
+
             </div>
         </main>
 
