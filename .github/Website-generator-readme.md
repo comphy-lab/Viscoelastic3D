@@ -27,7 +27,9 @@
 ├── scripts/                   # Build and deployment scripts
 │   ├── build.sh               # Build script
 │   ├── deploy.sh              # Deployment script
-│   └── generate_docs.py       # Documentation generator
+│   ├── generate_docs.py       # Documentation generator
+│   ├── html_safety.py         # HTML sanitiser/escaping for repository content
+│   └── requirements.txt       # Python dependencies (nh3)
 └── workflows/                 # GitHub Actions workflows
 ```
 
@@ -126,7 +128,7 @@ If the documentation generation fails:
 
 1. Check the error messages from the `build.sh` script.
 2. Verify that all required paths and files exist.
-3. Ensure that Pandoc is installed and accessible.
+3. Ensure that Pandoc is installed and accessible, and that the Python dependencies are installed (`pip install -r .github/scripts/requirements.txt`).
 4. Check that the Python script has the necessary permissions.
 
 ## Additional Information
