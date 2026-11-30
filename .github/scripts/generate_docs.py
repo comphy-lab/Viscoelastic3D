@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-import os, subprocess, re, shutil, argparse, html, json
+import os, subprocess, re, shutil, argparse, html, json, secrets
 from pathlib import Path
 from urllib.parse import quote
+from urllib.parse import quote as url_quote
 from typing import Dict, List, Optional, Any, Union
+
+# Single sanitising path for repository-derived HTML (requires nh3; see
+# requirements.txt). Import failure is fatal on purpose: never publish
+# unsanitised pages.
+from html_safety import escape_html, sanitize_html, script_json
 
 # Parse args
 parser = argparse.ArgumentParser(description='Generate docs from source files')
@@ -289,49 +295,72 @@ def process_shell_file(file_path: Path) -> str:
         content = content.replace("=false", "=\\false")
         return f"# {file_path.name}\n\n```bash\n{content}\n```"
 
-def inert_notebook_text(value: str) -> str:
-    """Render notebook-supplied text as one line of plain text.
+# Generator-owned loader for the nbviewer fallback. It reads the notebook id
+# from data-notebook-id attributes; no repository value is ever placed in JS.
+NOTEBOOK_IFRAME_SCRIPT = """<script>
+(function() {
+    function showError(iframe) {
+        var errorDiv = document.getElementById('notebook-error-' + iframe.getAttribute('data-notebook-id'));
+        if (iframe && errorDiv) {
+            iframe.style.display = 'none';
+            errorDiv.style.display = 'block';
+        }
+    }
+    function checkLoaded(iframe) {
+        try {
+            var doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+            if (doc && (doc.title.indexOf('404') !== -1 ||
+                        doc.body.textContent.indexOf('404 Not Found') !== -1)) {
+                showError(iframe);
+            }
+        } catch (e) {}
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+        var iframes = document.querySelectorAll('iframe.notebook-iframe[data-notebook-id]');
+        Array.prototype.forEach.call(iframes, function(iframe) {
+            iframe.addEventListener('load', function() {
+                setTimeout(function() { checkLoaded(iframe); }, 1000);
+            });
+            iframe.addEventListener('error', function() { showError(iframe); });
+        });
+    });
+})();
+</script>"""
 
-    The text is used both in raw HTML and in a Markdown heading, where pandoc
-    would read braces as heading attributes, brackets as links and backticks as
-    a fence. Every ASCII character that is not a letter, digit or space is
-    written as a numeric character reference, which is text in both places.
-    """
-    text = "".join(ch for ch in " ".join(value.split()) if ord(ch) >= 32)
-    return "".join(ch if ch == " " or ch.isalnum() or ord(ch) > 126 else f"&#{ord(ch)};"
-                   for ch in text)
 
-
-def seo_metadata_comment(metadata: dict) -> str:
-    """Serialise metadata so no value can end the surrounding HTML comment."""
-    encoded = json.dumps(metadata).replace("<", "\\u003c").replace(">", "\\u003e")
-    return f"<!--SEO_METADATA:{encoded}-->"
+def notebook_dom_id(notebook_filename: str) -> str:
+    """Return a DOM-id-safe token derived from a notebook filename."""
+    token = re.sub(r'[^A-Za-z0-9_-]', '-', notebook_filename)
+    return token or "notebook"
 
 
 def process_jupyter_notebook(file_path: Path) -> str:
     """
-    Generates an HTML snippet to embed a Jupyter notebook with preview, download, and external viewing options.
-    
-    Reads the notebook file, extracts the title, description, and up to three key features from the first markdown cell (if present), and sanitizes metadata for safe HTML embedding. The output includes a preview iframe (using nbviewer), download and external links (nbviewer, Colab), and fallback messaging if the preview cannot be loaded. SEO metadata is embedded in an HTML comment for later extraction.
-    
+    Builds the trusted HTML body for a Jupyter notebook page.
+
+    The notebook is embedded through an nbviewer iframe with download and
+    external viewing links (this generator does not render notebooks locally).
+    Notebook-derived strings are HTML-escaped and URLs percent-encoded, so the
+    returned HTML is safe to place in the page template as-is.
+
     Args:
         file_path: Path to the Jupyter notebook file.
-    
+
     Returns:
-        A Markdown-formatted string containing the HTML embed for the notebook, including metadata and interactive elements.
+        An SEO-metadata comment followed by the notebook page body HTML.
     """
     notebook_filename = file_path.name
     try:
         with open(file_path, 'r', encoding='utf-8') as f:
             notebook_content = f.read()
-        
+
         rel_path = file_path.relative_to(REPO_ROOT).parent
-        notebook_path = notebook_filename if rel_path.as_posix() == '.' else f"{rel_path}/{notebook_filename}"
-            
+        notebook_path = notebook_filename if rel_path.as_posix() == '.' else f"{rel_path.as_posix()}/{notebook_filename}"
+
         notebook_title = notebook_filename
         notebook_description = ""
         notebook_features = []
-        
+
         try:
             notebook_data = json.loads(notebook_content)
             for cell in notebook_data.get('cells', []):
@@ -349,78 +378,61 @@ def process_jupyter_notebook(file_path: Path) -> str:
                         break
         except (json.JSONDecodeError, UnicodeDecodeError):
             pass
-            
+
         if not notebook_description:
             notebook_description = f"This notebook provides visualization and analysis related to {notebook_filename.split('.')[0].replace('-', ' ').replace('_', ' ')}."
-            
+
         if not notebook_features:
             notebook_features = [
                 "Visualization of data and results",
                 "Analysis of simulation outputs",
                 "Interactive exploration of parameters"
             ]
-        
-        # Clean all strings to prevent HTML injection and attribute issues
-        # This is critical to prevent meta tag corruption
-        
-        # Step 1: Remove all HTML tags from the description
+
         notebook_description = re.sub(r'<[^>]*>', '', notebook_description)
-        
-        # Step 2: Remove any potential content that might break attributes
-        notebook_description = re.sub(r'["\'>]', '', notebook_description)
-        
-        # Step 3: Create a highly sanitized version for use in meta tags
-        meta_safe_description = re.sub(r'[^\w\s.,;:!?()-]', '', notebook_description)
-        meta_safe_description = meta_safe_description.strip()
+        meta_safe_description = re.sub(r'[^\w\s.,;:!?()-]', '', notebook_description).strip()
         if len(meta_safe_description) > 160:
             meta_safe_description = meta_safe_description[:157] + "..."
-        
-        # Properly escape all content for HTML use
-        safe_filename_link = quote(notebook_filename, safe="")
-        notebook_path = quote(str(notebook_path), safe="/")
-        notebook_id = re.sub(r'[^A-Za-z0-9_-]', '-', notebook_filename)
-        safe_notebook_title = inert_notebook_text(notebook_title)
-        safe_notebook_description = inert_notebook_text(notebook_description)
-        safe_notebook_features = [inert_notebook_text(f) for f in notebook_features]
-        features_html = "\n".join([f'<li>{feature}</li>' for feature in safe_notebook_features])
-        
-        # Store meta description for later use in SEO metadata
-        seo_metadata = {
-            "title": notebook_title,
-            "description": meta_safe_description,
-            "meta_tags": f'<meta name="description" content="{meta_safe_description}">\n'
-        }
-        
-        embed_html = f"""# {safe_notebook_title}
 
-```{{=html}}
-<div class="jupyter-notebook-embed">
-    <h2>Jupyter Notebook: {safe_notebook_title}</h2>
-    
+        safe_title = escape_html(notebook_title)
+        safe_description = escape_html(notebook_description)
+        features_html = "\n".join(f'<li>{escape_html(feature)}</li>' for feature in notebook_features)
+
+        # URLs: percent-encode path components, then escape for the attribute.
+        quoted_path = url_quote(notebook_path, safe='/')
+        quoted_repo = f"comphy-lab/{url_quote(REPO_NAME, safe='')}"
+        download_href = escape_html(url_quote(notebook_filename, safe=''))
+        nbviewer_href = escape_html(f"https://nbviewer.org/github/{quoted_repo}/blob/main/{quoted_path}")
+        colab_href = escape_html(f"https://colab.research.google.com/github/{quoted_repo}/blob/main/{quoted_path}")
+        dom_id = escape_html(notebook_dom_id(notebook_filename))
+
+        seo_metadata = {"title": notebook_title, "description": meta_safe_description}
+
+        body_html = f"""<div class="jupyter-notebook-embed">
+    <h2>Jupyter Notebook: {safe_title}</h2>
+
     <div class="notebook-action-buttons">
-        <a href="{safe_filename_link}" download class="notebook-btn download-btn">
+        <a href="{download_href}" download class="notebook-btn download-btn">
             <i class="fa-solid fa-download"></i> Download Notebook
         </a>
-        <a href="https://nbviewer.org/github/comphy-lab/{REPO_NAME}/blob/main/{notebook_path}" 
-           target="_blank" class="notebook-btn view-btn">
+        <a href="{nbviewer_href}" target="_blank" rel="noopener noreferrer" class="notebook-btn view-btn">
             <i class="fa-solid fa-eye"></i> View in nbviewer
         </a>
-        <a href="https://colab.research.google.com/github/comphy-lab/{REPO_NAME}/blob/main/{notebook_path}" 
-           target="_blank" class="notebook-btn colab-btn">
+        <a href="{colab_href}" target="_blank" rel="noopener noreferrer" class="notebook-btn colab-btn">
             <i class="fa-solid fa-play"></i> Open in Colab
         </a>
     </div>
-    
+
     <div class="notebook-preview">
         <h3>About this notebook</h3>
-        <p>{safe_notebook_description}</p>
-        
+        <p>{safe_description}</p>
+
         <h3>Key Features:</h3>
         <ul>
             {features_html}
         </ul>
     </div>
-    
+
     <div class="notebook-tip">
         <p><strong>Tip:</strong> For the best interactive experience, download the notebook or open it in Google Colab.</p>
     </div>
@@ -428,13 +440,12 @@ def process_jupyter_notebook(file_path: Path) -> str:
     <!-- Embedded Jupyter Notebook -->
     <div class="embedded-notebook">
         <h3>Notebook Preview</h3>
-        <div id="notebook-container-{notebook_id}" >
-            <iframe id="notebook-iframe-{notebook_id}" 
-                    src="https://nbviewer.org/github/comphy-lab/{REPO_NAME}/blob/main/{notebook_path}" 
-                    width="100%" height="800px" frameborder="0"
-                    onload="checkIframeLoaded('{notebook_id}')"
-                    onerror="handleIframeError('{notebook_id}')"></iframe>
-            <div id="notebook-error-{notebook_id}" 
+        <div id="notebook-container-{dom_id}">
+            <iframe id="notebook-iframe-{dom_id}" class="notebook-iframe"
+                    data-notebook-id="{dom_id}"
+                    src="{nbviewer_href}"
+                    width="100%" height="800px" frameborder="0"></iframe>
+            <div id="notebook-error-{dom_id}"
                  class="notebook-error-message" style="display: none;">
                 <div class="error-container">
                     <i class="fa-solid fa-exclamation-triangle"></i>
@@ -452,49 +463,13 @@ def process_jupyter_notebook(file_path: Path) -> str:
     </div>
 </div>
 
-<script>
-    function checkIframeLoaded(id) {{
-        try {{
-            const iframe = document.getElementById('notebook-iframe-' + id);
-            const iframeContent = iframe.contentWindow || iframe.contentDocument;
-            try {{
-                if (iframeContent.document.title.includes('404') || 
-                    iframeContent.document.body.textContent.includes('404 Not Found')) {{
-                    handleIframeError(id);
-                }}
-            }} catch (e) {{}}
-        }} catch (e) {{
-            handleIframeError(id);
-        }}
-    }}
-    
-    function handleIframeError(id) {{
-        const iframe = document.getElementById('notebook-iframe-' + id);
-        const errorDiv = document.getElementById('notebook-error-' + id);
-        
-        if (iframe && errorDiv) {{
-            iframe.style.display = 'none';
-            errorDiv.style.display = 'block';
-        }}
-    }}
-    
-    document.addEventListener('DOMContentLoaded', function() {{
-        const iframes = document.querySelectorAll('iframe[id^="notebook-iframe-"]');
-        iframes.forEach(iframe => {{
-            iframe.addEventListener('load', function() {{
-                const id = iframe.id.replace('notebook-iframe-', '');
-                setTimeout(function() {{ checkIframeLoaded(id); }}, 1000);
-            }});
-        }});
-    }});
-</script>
-```
+{NOTEBOOK_IFRAME_SCRIPT}
 """
-        # Add metadata to the embed_html for extraction later
-        embed_html = seo_metadata_comment(seo_metadata) + "\n" + embed_html
-        return embed_html
-    except Exception as e:
-        return "# Notebook\n\nError processing notebook."
+        # script_json escapes <, > and &, so the comment cannot be closed early.
+        return f"<!--SEO_METADATA:{script_json(seo_metadata)}-->\n" + body_html
+    except Exception:
+        return "<h1>Notebook</h1>\n<p>Error processing notebook.</p>"
+
 
 def process_python_file(file_path: Path) -> str:
     """
@@ -626,19 +601,125 @@ def prepare_pandoc_input(file_path: Path, literate_c_script: Path) -> str:
     else:  # C/C++ files
         return process_c_file(file_path, literate_c_script)
 
-def run_pandoc(pandoc_input: str, output_html_path: Path, template_path: Path, 
+# Pages written by this sanitising generator carry this marker; incremental
+# builds regenerate any existing page without it (pre-sanitiser output).
+SANITISED_PAGE_MARKER = '<meta name="comphy-docs-sanitiser" content="1">'
+# Generator-owned stamp written only after a complete sanitising build. Page
+# bodies are repository-controlled (pre-sanitiser pages can contain the marker
+# text), so an incremental build trusts existing pages only when this stamp
+# matches; otherwise it forces a clean rebuild, which also drops orphaned
+# legacy pages.
+SANITISER_VERSION = '1'
+SANITISER_STAMP = DOCS_DIR / '.comphy-docs-sanitiser'
+
+
+def sanitised_output_trusted() -> bool:
+    """True when DOCS_DIR was last fully built by this sanitiser version."""
+    try:
+        return SANITISER_STAMP.read_text(encoding='utf-8').strip() == SANITISER_VERSION
+    except OSError:
+        return False
+PANDOC_MARKDOWN_FORMAT = 'markdown+smart+raw_html+tex_math_dollars'
+PANDOC_INDEX_FORMAT = 'markdown+tex_math_dollars+raw_html'
+_SEO_COMMENT_RE = re.compile(r'\A\s*<!--SEO_METADATA:.*?-->\s*', re.DOTALL)
+
+
+def pandoc_fragment(markdown_input: str, input_format: str = PANDOC_MARKDOWN_FORMAT,
+                    fragment_filter=None, body_transform=None) -> Optional[str]:
+    """
+    Converts repository Markdown to an HTML body fragment and sanitises it.
+
+    raw_html stays enabled so READMEs and literate-C comments keep their
+    inline HTML (figures, alignment, details blocks); the allowlist sanitiser,
+    not the input format, is the trust boundary. Pandoc's ``{=html}`` raw
+    blocks cannot be disabled through the input format either, so dropping
+    raw_html alone would not be sufficient.
+
+    Args:
+        fragment_filter: Optional transform of the raw fragment applied BEFORE
+            sanitising (e.g. Basilisk declaration anchors, whose ids come from a
+            repository .tags file).
+        body_transform: Optional regex-based body transformation (code-block
+            wrappers, link and #include rewriting). Its output is sanitised again,
+            so no transformation runs on the final HTML unsanitised.
+
+    Returns:
+        Sanitised HTML, or None if Pandoc fails.
+    """
+    cmd = ['pandoc', '-f', input_format, '-t', 'html5', '--mathjax']
+    debug_print(f"  [Debug Pandoc] Fragment command: {' '.join(cmd)}")
+    process = subprocess.run(cmd, input=markdown_input, text=True, capture_output=True)
+    if process.returncode != 0:
+        print(f"Error running pandoc: {process.stderr}")
+        return None
+    fragment = process.stdout
+    if fragment_filter is not None:
+        fragment = fragment_filter(fragment)
+    fragment = sanitize_html(fragment)
+    if body_transform is not None:
+        fragment = sanitize_html(body_transform(fragment))
+    return fragment
+
+
+def render_page(body_html: str, output_html_path: Path, template_path: Path,
+                variables: Dict[str, str], extra_args: Optional[List[str]] = None) -> bool:
+    """
+    Renders the page template around an already-safe HTML body.
+
+    The template pass sees only a random placeholder, so repository content
+    cannot set template variables through YAML metadata, and every ``-V``
+    value is HTML-escaped (Pandoc inserts ``-V`` values verbatim).
+
+    Args:
+        body_html: Sanitised or generator-built HTML for ``$body$``.
+        output_html_path: Path to write the generated HTML file.
+        template_path: Path to the Pandoc HTML template.
+        variables: Template variables (raw values; escaped here).
+        extra_args: Extra Pandoc arguments (e.g. ``['-V', 'mathjax=null']``).
+
+    Returns:
+        True on success.
+    """
+    token = f"CoMPhyDocsBody{secrets.token_hex(16)}"
+    cmd = ['pandoc', '-f', 'markdown', '-t', 'html5', '--standalone', '--mathjax',
+           '--template', str(template_path)]
+    for key, value in variables.items():
+        cmd.extend(['-V', f'{key}={escape_html(value)}'])
+    if extra_args:
+        cmd.extend(extra_args)
+
+    debug_print(f"  [Debug Pandoc] Template command: {' '.join(cmd)}")
+    process = subprocess.run(cmd, input=token, text=True, capture_output=True)
+    if process.returncode != 0:
+        print(f"Error running pandoc: {process.stderr}")
+        return False
+
+    page = process.stdout
+    placeholder = f"<p>{token}</p>"
+    if page.count(placeholder) != 1:
+        print(f"Error: template body placeholder not found exactly once for {output_html_path}")
+        return False
+    page = page.replace(placeholder, body_html)
+    page = page.replace('</head>', f'  {SANITISED_PAGE_MARKER}\n</head>', 1)
+    output_html_path.write_text(page, encoding='utf-8')
+    return True
+
+
+def run_pandoc(pandoc_input: str, output_html_path: Path, template_path: Path,
                base_url: str, wiki_title: str, page_url: str, page_title: str,
                asset_path_prefix: str, seo_metadata: Dict[str, str] = None,
-               source_path: str = None) -> str:
+               source_path: str = None, body_is_html: bool = False,
+               fragment_filter=None, body_transform=None) -> bool:
     """
-               Converts Markdown input to standalone HTML using Pandoc.
-               
-               Runs Pandoc with a custom template and variables for SEO metadata, repository info, and asset paths to generate an HTML file from Markdown input. Handles SEO metadata and fixes malformed meta description tags. Returns Pandoc's standard output as a string.
-               
-               Note: HTML cleaning (removal of empty anchor tags) is now handled by the separate clean_html.py script.
-               
+               Converts page content to standalone HTML using Pandoc and the project template.
+
+               Repository Markdown is converted to a fragment and sanitised with
+               ``sanitize_html`` before it is placed in the template. Only the
+               generator's own notebook body (``body_is_html=True``, already escaped
+               and sanitised by ``process_jupyter_notebook``) bypasses that step.
+
                Args:
-                   pandoc_input: Markdown content to convert.
+                   pandoc_input: Markdown content to convert, or trusted body HTML.
                    output_html_path: Path to write the generated HTML file.
                    template_path: Path to the Pandoc HTML template.
                    base_url: Base URL for the documentation site.
@@ -648,105 +729,45 @@ def run_pandoc(pandoc_input: str, output_html_path: Path, template_path: Path,
                    asset_path_prefix: Relative path prefix for assets.
                    seo_metadata: Optional dictionary with SEO metadata (description, keywords, image).
                    source_path: Optional source file path for reference.
-               
+                   body_is_html: True only for generator-built notebook bodies.
+
                Returns:
-                   The standard output from the Pandoc process as a string, or an empty string if Pandoc fails.
+                   True if the page was written, False otherwise.
                """
     if seo_metadata is None:
         seo_metadata = {}
-    
-    # Determine if this is for a shell script file
-    is_shell_script = output_html_path.name.endswith('.sh.html') or output_html_path.name == 'Makefile.html'
-    
-    pandoc_cmd = [
-        'pandoc',
-        '-f', 'markdown+smart+raw_html+tex_math_dollars',
-        '-t', 'html5',
-        '--standalone',
-        '--mathjax',
-        '--template', str(template_path),
-        '-V', f'base={base_url}',
-        '-V', f'wikititle={wiki_title}',
-        '-V', f'pageUrl={page_url}',
-        '-V', f'pagetitle={page_title}',
-        '-V', f'reponame={REPO_NAME}',
-        '-V', f'description={seo_metadata.get("description", "")}',
-        '-V', f'keywords={seo_metadata.get("keywords", "")}',
-        '-V', f'image={seo_metadata.get("image", "")}',
-        '-V', f'asset_path_prefix={asset_path_prefix}',
-        '-V', f'repo_name={REPO_NAME}',
-        '-V', f'source_path={source_path if source_path else ""}',
-    ]
-    
-    # For shell scripts and Jupyter notebooks, explicitly set mathjax to null to avoid template variable conflicts
-    is_jupyter_html = output_html_path.name.endswith('.ipynb.html')
-    if is_shell_script or is_jupyter_html:
-        pandoc_cmd.extend(['-V', 'mathjax=null'])
-        
-    pandoc_cmd.extend(['-o', str(output_html_path)])
-    
-    debug_print(f"  [Debug Pandoc] Command: {' '.join(pandoc_cmd)}")
-    debug_print(f"  [Debug Pandoc] Input content length: {len(pandoc_input)} chars")
-    
-    process = subprocess.run(pandoc_cmd, input=pandoc_input, text=True, capture_output=True)
-    
-    debug_print(f"  [Debug Pandoc] Return Code: {process.returncode}")
-    if process.stdout: debug_print(f"  [Debug Pandoc] STDOUT:\n{process.stdout}")
-    if process.stderr: debug_print(f"  [Debug Pandoc] STDERR:\n{process.stderr}")
-    
-    if process.returncode != 0:
-        print(f"Error running pandoc: {process.stderr}")
-        return ""
-    
-    try:
-        with open(output_html_path, 'r', encoding='utf-8') as f:
-            content = f.read()
-        
-        # Fix any malformed meta description tags, especially for Jupyter notebooks
-        desc_meta_pattern = r'<meta\s+name="description"\s+content="([^"]*(?:target|href|class|style|onclick)[^"]*)"[^>]*>'
-        if re.search(desc_meta_pattern, content):
-            print(f"  Fixing malformed meta description tag in {output_html_path.name}")
-            # Remove the problematic description meta tags
-            content = re.sub(desc_meta_pattern, '', content)
-            
-            # Add a clean description meta tag in the head section if we have a description
-            if seo_metadata and "description" in seo_metadata and seo_metadata["description"]:
-                # Extra sanitization to be absolutely safe
-                clean_desc = re.sub(r'<[^>]*>', '', seo_metadata.get("description", ""))
-                clean_desc = re.sub(r'["\'<>\\\]', '', clean_desc)
-                clean_desc = html.escape(clean_desc)
-                
-                head_pos = content.find('</head>')
-                if head_pos > 0:
-                    meta_tag = f'  <meta name="description" content="{clean_desc}">\n  '
-                    content = content[:head_pos] + meta_tag + content[head_pos:]
-        
-        # Check if file has proper HTML structure
-        if '<!DOCTYPE' not in content or '<html' not in content:
-            print(f"Warning: Generated HTML for {output_html_path} is missing DOCTYPE or html tag")
-            fixed_content = f"""<!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml">
-<head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
-    <title>{wiki_title} - {page_title}</title>
-    <meta name="description" content="{seo_metadata.get('description', '')}" />
-    <meta name="keywords" content="{seo_metadata.get('keywords', '')}" />
-</head>
-<body>
-{content}
-</body>
-</html>"""
-            content = fixed_content
-            
-        with open(output_html_path, 'w', encoding='utf-8') as f:
-            f.write(content)
-            
-    except Exception as e:
-        print(f"Error verifying HTML structure: {e}")
-    
-    return process.stdout
 
-def post_process_python_shell_html(html_content: str) -> str:
+    if body_is_html:
+        body_html = _SEO_COMMENT_RE.sub('', pandoc_input, count=1)
+    else:
+        body_html = pandoc_fragment(pandoc_input, fragment_filter=fragment_filter,
+                                    body_transform=body_transform)
+        if body_html is None:
+            return False
+
+    variables = {
+        'base': base_url,
+        'wikititle': wiki_title,
+        'pageUrl': page_url,
+        'pagetitle': page_title,
+        'reponame': REPO_NAME,
+        'description': seo_metadata.get("description", ""),
+        'keywords': seo_metadata.get("keywords", ""),
+        'image': seo_metadata.get("image", ""),
+        'asset_path_prefix': asset_path_prefix,
+        'repo_name': REPO_NAME,
+        'source_path': url_quote(source_path, safe='/') if source_path else "",
+    }
+
+    # For shell scripts and Jupyter notebooks, explicitly set mathjax to null to avoid template variable conflicts
+    is_shell_script = output_html_path.name.endswith('.sh.html') or output_html_path.name == 'Makefile.html'
+    is_jupyter_html = output_html_path.name.endswith('.ipynb.html')
+    extra_args = ['-V', 'mathjax=null'] if (is_shell_script or is_jupyter_html) else []
+
+    return render_page(body_html, output_html_path, template_path, variables, extra_args)
+
+
+def transform_python_shell_body(html_content: str) -> str:
     """
     Enhances HTML generated from Python or shell files for improved display and navigation.
     
@@ -821,11 +842,21 @@ def post_process_python_shell_html(html_content: str) -> str:
         return link_tag
     
     processed_html = re.sub(
-        r'<a[^>]+href="[^"]+">[^<]+</a>',
+        r'<a[^>]+href="[^"]+"[^>]*>[^<]+</a>',
         fix_doc_links,
         processed_html
     )
     
+    return processed_html
+
+
+def post_process_python_shell_html(html_content: str) -> str:
+    """
+    Page-level clean-up after templating: drops the template's dynamic-path
+    scripts and injects the repository metadata script. Body transformations
+    live in ``transform_python_shell_body`` and run before the final sanitise.
+    """
+    processed_html = html_content
     # Remove dynamic path related scripts
     processed_html = re.sub(r'<script[^>]*>\s*// Dynamic base path resolution.*?</script>', '', processed_html, flags=re.DOTALL)
     processed_html = re.sub(r'<script[^>]*>\s*// Helper function to create dynamic asset paths.*?</script>', '', processed_html, flags=re.DOTALL)
@@ -833,7 +864,7 @@ def post_process_python_shell_html(html_content: str) -> str:
     processed_html = re.sub(r'<script[^>]*>\s*function\s+assetPath.*?</script>', '', processed_html, flags=re.DOTALL)
 
     # Add repoName variable
-    repo_script = f'\n<script>window.repoName = "{REPO_NAME}";</script>\n'
+    repo_script = f'\n<script>window.repoName = {script_json(REPO_NAME)};</script>\n'
     processed_html = re.sub(r'<body[^>]*>', lambda m: m.group(0) + repo_script, processed_html)
 
     return processed_html
@@ -891,8 +922,8 @@ def run_awk_post_processing(html_content: str, file_path: Path,
         if temp_output_path.exists():
             temp_output_path.unlink()
 
-def post_process_c_html(html_content: str, file_path: Path, 
-                      repo_root: Path, darcsit_dir: Path, docs_dir: Path) -> str:
+def transform_c_body(html_content: str, file_path: Path,
+                     repo_root: Path, darcsit_dir: Path, docs_dir: Path) -> str:
     """
                       Post-processes HTML generated from C or C++ source files for enhanced documentation.
                       
@@ -971,8 +1002,12 @@ def post_process_c_html(html_content: str, file_path: Path,
         span_tag_open = match.group(2)
         filename = match.group(3)
         span_tag_close = match.group(4)
+        # group(3) is HTML text from sanitised output; recover the plain name
+        # for URL/attribute use and keep the original markup for display.
+        display_filename = filename
+        filename = html.unescape(re.sub(r'<[^>]*>', '', filename))
         
-        original_span_tag = f'{span_tag_open}\"{filename}\"{span_tag_close}'
+        original_span_tag = f'{span_tag_open}&quot;{display_filename}&quot;{span_tag_close}'
         
         check_filename = filename.split('/')[-1]
         local_file_path = repo_root / 'src-local' / check_filename
@@ -987,22 +1022,32 @@ def post_process_c_html(html_content: str, file_path: Path,
                 link_url = target_html_path.as_uri()
             link_title = f"Link to local documentation for {filename}"
         else:
-            link_url = f"http://basilisk.fr/src/{filename}"
+            link_url = f"https://basilisk.fr/src/{url_quote(filename, safe='/')}"
             link_title = f"Link to Basilisk source for {filename}"
         
-        return f'{prefix}<a href="{link_url}" title="{link_title}">{original_span_tag}</a>'
+        return (f'{prefix}<a href="{escape_html(link_url)}" '
+                f'title="{escape_html(link_title)}">{original_span_tag}</a>')
     
     include_pattern = r'(<span class="pp">#include\s*</span>)(<span class=\"im\">)(?:\"|&quot;)(.*?)(?:\"|&quot;)(</span>)'
     cleaned_html = re.sub(include_pattern, create_include_link, cleaned_html, flags=re.DOTALL)
     
+    return cleaned_html
+
+
+def post_process_c_html(html_content: str) -> str:
+    """
+    Page-level clean-up after templating for C/H pages (template scripts and
+    repository metadata). Body transformations live in ``transform_c_body``.
+    """
+    cleaned_html = html_content
     # Remove script tags related to dynamic paths
     cleaned_html = re.sub(r'<script[^>]*>\s*// Dynamic base path resolution.*?</script>', '', cleaned_html, flags=re.DOTALL)
     cleaned_html = re.sub(r'<script[^>]*>\s*// Helper function to create dynamic asset paths.*?</script>', '', cleaned_html, flags=re.DOTALL)
     cleaned_html = re.sub(r'<script[^>]*>\s*window\.basePath\s*=.*?</script>', '', cleaned_html, flags=re.DOTALL)
     cleaned_html = re.sub(r'<script[^>]*>\s*function\s+assetPath.*?</script>', '', cleaned_html, flags=re.DOTALL)
-    
+
     # Add repoName variable
-    repo_script = f'\n<script>window.repoName = "{REPO_NAME}";</script>\n'
+    repo_script = f'\n<script>window.repoName = {script_json(REPO_NAME)};</script>\n'
     cleaned_html = re.sub(r'<body[^>]*>', lambda m: m.group(0) + repo_script, cleaned_html)
     
     return cleaned_html
@@ -1175,11 +1220,12 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
                                      Handles copying Jupyter notebooks, prepares input for Pandoc conversion, extracts SEO metadata, and applies appropriate post-processing for Python, shell, Markdown, Jupyter, or C/C++ files. Inserts JavaScript for code block copy functionality. Returns True on success, False on error.
                                      """
     
-    # Function to ensure script tags are properly sanitized during the conversion process
+    # Markup clean-up before Pandoc. This is NOT a security control: all
+    # repository-derived HTML is sanitised by html_safety.sanitize_html.
     def sanitize_pandoc_input(input_content: str) -> str:
         """
-        Pre-processes Pandoc input to prevent script-related issues in the output HTML.
-        Removes any malformed HTML constructs that could cause problems after conversion.
+        Pre-processes Pandoc input to avoid malformed anchors in the output HTML.
+        Security filtering happens after conversion, in ``pandoc_fragment``.
         """
         # Convert self-closing a tags to proper a tags to avoid malformed HTML after conversion
         input_content = re.sub(r'<a([^>]*)/>',
@@ -1218,8 +1264,9 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
         # Prepare pandoc input
         pandoc_input_content = prepare_pandoc_input(file_path, literate_c_script)
         
-        # Apply additional pre-processing to sanitize input
-        pandoc_input_content = sanitize_pandoc_input(pandoc_input_content)
+        # Markup clean-up (notebook bodies are generator-built HTML)
+        if not is_jupyter_notebook:
+            pandoc_input_content = sanitize_pandoc_input(pandoc_input_content)
         
         # Calculate relative URL path
         page_url = (base_url + output_html_path.relative_to(repo_root / 'docs').as_posix()).replace('//', '/')
@@ -1239,8 +1286,25 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
         # Get source path relative to repo root
         source_path = file_path.relative_to(repo_root).as_posix()
         
+        # Basilisk declaration anchors (C/H only) are added to the raw fragment so
+        # the sanitiser sees them; their ids come from the repository .tags file.
+        is_c_like = file_path.suffix.lower() in {'.c', '.h'} or (
+            not is_jupyter_notebook and file_path.suffix.lower() not in
+            {'.md', '.py', '.sh'} and file_path.name != 'Makefile')
+        declaration_anchor_filter = (
+            (lambda fragment: run_awk_post_processing(fragment, file_path, repo_root, darcsit_dir))
+            if is_c_like else None)
+
+        if is_c_like:
+            body_transform = lambda fragment: transform_c_body(
+                fragment, file_path, repo_root, darcsit_dir, docs_dir)
+        elif is_jupyter_notebook:
+            body_transform = None  # generator-built body (process_jupyter_notebook)
+        else:
+            body_transform = transform_python_shell_body
+
         # Run pandoc for conversion
-        pandoc_stdout = run_pandoc(
+        if not run_pandoc(
             pandoc_input_content, 
             output_html_path, 
             template_path, 
@@ -1250,8 +1314,13 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
             page_title,
             asset_path_prefix,
             seo_metadata,
-            source_path
-        )
+            source_path,
+            body_is_html=is_jupyter_notebook,
+            fragment_filter=declaration_anchor_filter,
+            body_transform=body_transform,
+        ):
+            print(f"  Error: failed to render {file_path}")
+            return False
         
         # Determine file type for post-processing
         is_python_file = file_path.suffix.lower() == '.py'
@@ -1272,11 +1341,8 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
             with open(output_html_path, 'r', encoding='utf-8') as f:
                 html_content = f.read()
             
-            # Use awk for post-processing
-            processed_html = run_awk_post_processing(html_content, file_path, repo_root, darcsit_dir)
-            
-            # Further post-process
-            cleaned_html = post_process_c_html(processed_html, file_path, repo_root, darcsit_dir, docs_dir)
+            # Declaration anchors were added before sanitisation (run_pandoc)
+            cleaned_html = post_process_c_html(html_content)
             
             with open(output_html_path, 'w', encoding='utf-8') as f:
                 f.write(cleaned_html)
@@ -1289,6 +1355,16 @@ def process_file_with_page2html_logic(file_path: Path, output_html_path: Path, r
     except Exception as e:
         print(f"  Error processing {file_path}: {e}")
         return False
+
+def _md_text(value: str) -> str:
+    """Render a repository string as literal Markdown text (no HTML, no emphasis)."""
+    return re.sub(r'([\\`*_\[\]<>!])', r'\\\1', escape_html(value))
+
+
+def _md_url(path: str) -> str:
+    """Percent-encode a repository path for use as a Markdown link target."""
+    return url_quote(path, safe='/.-_~')
+
 
 def convert_directory_tree_to_html(readme_content: str) -> str:
     """
@@ -1334,6 +1410,10 @@ def convert_directory_tree_to_html(readme_content: str) -> str:
         description = parts[1] if len(parts) > 1 else ''
         
         is_dir = path.endswith('/')
+        # Tree entries are plain text: escape names and descriptions so the
+        # README cannot inject markup through the site map.
+        safe_path = _md_text(path)
+        safe_description = escape_html(description)
         
         if indent_level > prev_indent:
             if path_stack and prev_indent >= 0:
@@ -1350,9 +1430,9 @@ def convert_directory_tree_to_html(readme_content: str) -> str:
         if is_dir:
             dir_name = path.rstrip('/')
             if dir_name == "basilisk/src":
-                item_html += f"**{path}** - {description}"
+                item_html += f"**{safe_path}** - {safe_description}"
             else:
-                item_html += f"**[{path}]({dir_name})** - {description}"
+                item_html += f"**[{safe_path}]({_md_url(dir_name)})** - {safe_description}"
             
             if len(path_stack) <= indent_level:
                 path_stack.append(dir_name)
@@ -1364,7 +1444,7 @@ def convert_directory_tree_to_html(readme_content: str) -> str:
             file_path = f"{parent_path}/{path}" if parent_path else path
             file_path = file_path.lstrip('/')
             
-            item_html += f"**[{path}]({file_path}.html)** - {description}"
+            item_html += f"**[{safe_path}]({_md_url(file_path)}.html)** - {safe_description}"
         
         html_structure.append(item_html)
         prev_indent = indent_level
@@ -1404,7 +1484,8 @@ def generate_directory_index(directory_name: str, directory_path: Path, generate
                 html_content = html_path.read_text(encoding='utf-8')
                 desc_match = re.search(r'<meta\s+name="description"\s+content="([^"]+)"', html_content)
                 if desc_match:
-                    description = desc_match.group(1).strip()
+                    # Stored attribute-escaped; unescape here, escape on output.
+                    description = html.unescape(desc_match.group(1)).strip()
                     if len(description) > 120:
                         description = description[:117] + "..."
                     info["description"] = description
@@ -1430,7 +1511,7 @@ def generate_directory_index(directory_name: str, directory_path: Path, generate
             formatted_dir_name = "Post-Processing Tools"
             
         # Create TOC content
-        toc_html = f"<h1>{formatted_dir_name}</h1>\n\n"
+        toc_html = f"<h1>{escape_html(formatted_dir_name)}</h1>\n\n"
         
         if directory_files:
             toc_html += '<div class="documentation-section">\n'
@@ -1450,12 +1531,14 @@ def generate_directory_index(directory_name: str, directory_path: Path, generate
                 elif file_extension in [".ipynb"]:
                     file_type_class = "file-jupyter"
                     
-                file_name = info["name"]
-                
+                file_name = escape_html(info["name"])
+                file_href = escape_html(url_quote(info["html_path"].as_posix(), safe='/'))
+                file_desc = escape_html(info["description"])
+
                 toc_html += f'<tr>\n'
                 toc_html += f'  <td class="file-icon"><span class="{file_type_class}"></span></td>\n'
-                toc_html += f'  <td class="file-link" style="padding-right: 2em;"><a href="{info["html_path"]}" class="doc-link-button">{file_name}</a></td>\n'
-                toc_html += f'  <td class="file-desc">{info["description"]}</td>\n'
+                toc_html += f'  <td class="file-link" style="padding-right: 2em;"><a href="{file_href}" class="doc-link-button">{file_name}</a></td>\n'
+                toc_html += f'  <td class="file-desc">{file_desc}</td>\n'
                 toc_html += f'</tr>\n'
                 
             toc_html += '</table>\n'
@@ -1464,7 +1547,7 @@ def generate_directory_index(directory_name: str, directory_path: Path, generate
             toc_html += '<p>No documentation files found in this directory.</p>\n'
             
         # Replace template variables
-        page_title = f"{formatted_dir_name} | Documentation"
+        page_title = escape_html(f"{formatted_dir_name} | Documentation")
         html_content = template_content
         html_content = html_content.replace("$if(pagetitle)$$pagetitle$$endif$$if(wikititle)$ | $wikititle$$endif$", page_title)
         html_content = html_content.replace(
@@ -1473,9 +1556,9 @@ def generate_directory_index(directory_name: str, directory_path: Path, generate
         )
         html_content = html_content.replace(
             "$if(keywords)$$keywords$$else$fluid dynamics, CFD, Basilisk, multiphase flow, computational physics$endif$", 
-            f"fluid dynamics, CFD, Basilisk, {directory_name}, documentation"
+            escape_html(f"fluid dynamics, CFD, Basilisk, {directory_name}, documentation")
         )
-        html_content = html_content.replace("$if(reponame)$$reponame$$else$Documentation$endif$", REPO_NAME)
+        html_content = html_content.replace("$if(reponame)$$reponame$$else$Documentation$endif$", escape_html(REPO_NAME))
         
         # Replace asset prefix based on depth
         asset_path_prefix = calculate_asset_prefix(index_path, docs_dir)
@@ -1564,7 +1647,9 @@ def generate_index(readme_path: Path, index_path: Path, generated_files: Dict[Pa
         if top_dir not in grouped_links:
             grouped_links[top_dir] = []
         
-        grouped_links[top_dir].append(f"- [{relative_original_path}]({relative_html_path})")
+        grouped_links[top_dir].append(
+            f"- [{_md_text(relative_original_path.as_posix())}]({_md_url(relative_html_path.as_posix())})"
+        )
 
     # Add root directory section
     if 'root' in grouped_links and grouped_links['root']:
@@ -1588,31 +1673,25 @@ def generate_index(readme_path: Path, index_path: Path, generated_files: Dict[Pa
     # Use "." as asset path prefix for main index
     asset_path_prefix = "."
     
-    pandoc_cmd = [
-        'pandoc',
-        '-f', 'markdown+tex_math_dollars+raw_html',
-        '-t', 'html5',
-        '--standalone',
-        '--mathjax',
-        '--template', str(TEMPLATE_PATH),
-        '-V', f'wikititle={WIKI_TITLE}',
-        '-V', f'reponame={REPO_NAME}',
-        '-V', 'base=/',
-        '-V', 'notitle=true',
-        '-V', f'pagetitle={WIKI_TITLE}',
-        '-V', f'asset_path_prefix={asset_path_prefix}',
-        '-o', str(index_path)
-    ]
-
-    debug_print(f"  [Debug Index] Target path: {index_path}")
-    debug_print(f"  [Debug Index] Command: {' '.join(pandoc_cmd)}")
-
-    process = subprocess.run(pandoc_cmd, input=final_readme_content, text=True, capture_output=True, check=False)
-
-    if process.returncode != 0:
-        print(f"Error generating index.html: {process.stderr}")
+    body_html = pandoc_fragment(final_readme_content, PANDOC_INDEX_FORMAT,
+                                body_transform=transform_python_shell_body)
+    if body_html is None:
+        print("Error generating index.html: Pandoc failed")
         return False
-    
+
+    variables = {
+        'wikititle': WIKI_TITLE,
+        'reponame': REPO_NAME,
+        'base': '/',
+        'notitle': 'true',
+        'pagetitle': WIKI_TITLE,
+        'asset_path_prefix': asset_path_prefix,
+    }
+    debug_print(f"  [Debug Index] Target path: {index_path}")
+    if not render_page(body_html, index_path, TEMPLATE_PATH, variables):
+        print("Error generating index.html")
+        return False
+
     # Post-process index.html for code blocks
     try:
         with open(index_path, 'r', encoding='utf-8') as f_in:
@@ -1682,7 +1761,7 @@ def generate_sitemap(docs_dir: Path, generated_files: Dict[Path, Path]) -> bool:
                 url_path = str(relative_path).replace('\\', '/')
                 
                 f.write('  <url>\n')
-                f.write(f'    <loc>{BASE_DOMAIN}/{url_path}</loc>\n')
+                f.write(f'    <loc>{escape_html(BASE_DOMAIN + "/" + url_quote(url_path, safe="/"))}</loc>\n')
                 f.write('    <changefreq>monthly</changefreq>\n')
                 
                 # Higher priority for important files
@@ -1937,15 +2016,30 @@ def main():
         # Create docs directory
         DOCS_DIR.mkdir(exist_ok=True)
         
+        force_rebuild = FORCE_REBUILD
+        if not force_rebuild and not sanitised_output_trusted():
+            print("\nExisting docs were not built by this sanitising generator "
+                  f"(no {SANITISER_STAMP.name} v{SANITISER_VERSION}); forcing a clean rebuild.")
+            force_rebuild = True
+
         # Clean docs if force-rebuild enabled
-        if FORCE_REBUILD:
+        if force_rebuild:
+            SANITISER_STAMP.unlink(missing_ok=True)
             print("\nForce rebuild enabled. Cleaning docs directory...")
+            cleanup_failures = 0
             for html_file in DOCS_DIR.rglob('*.html'):
                 try:
                     html_file.unlink()
                     debug_print(f"Removed {html_file}")
                 except Exception as e:
-                    print(f"Warning: Could not remove {html_file}: {e}")
+                    cleanup_failures += 1
+                    print(f"Error: Could not remove {html_file}: {e}")
+            if cleanup_failures:
+                # A page that survives the clean may be pre-sanitiser output;
+                # never stamp (or publish) a tree that still contains it.
+                print(f"Error: {cleanup_failures} existing page(s) could not be removed; "
+                      "fix permissions and rebuild. Docs left unstamped.")
+                raise SystemExit(1)
         
         # Copy assets
         print("\nCopying assets...")
@@ -1973,7 +2067,8 @@ def main():
             output_html_path.parent.mkdir(parents=True, exist_ok=True)
             
             # Skip if not forced and file exists
-            if not FORCE_REBUILD and output_html_path.exists():
+            if not force_rebuild and output_html_path.exists() and \
+                    SANITISED_PAGE_MARKER in output_html_path.read_text(encoding='utf-8', errors='replace'):
                 print(f"  Skipping existing file: {output_html_path.relative_to(DOCS_DIR)}")
                 generated_files[file_path] = output_html_path
                 continue
@@ -2014,6 +2109,7 @@ def main():
         print("\nGenerating sitemap...")
         generate_sitemap(DOCS_DIR, generated_files)
         
+        SANITISER_STAMP.write_text(SANITISER_VERSION + "\n", encoding='utf-8')
         print("\nDocumentation generation complete.")
         print(f"Output generated in: {DOCS_DIR}")
 
