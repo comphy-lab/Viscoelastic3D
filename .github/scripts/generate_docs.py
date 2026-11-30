@@ -2010,7 +2010,7 @@ def main():
     Creates the documentation output directory, optionally cleans existing HTML files if force rebuild is enabled, copies all required assets, processes each supported source file into HTML with appropriate post-processing, generates index pages for directories and the main index from README.md, and creates robots.txt and sitemap.xml for search engines. Also copies additional JavaScript files required for Basilisk integration and cleans up temporary files.
     """
     if not validate_config():
-        return
+        return 1
     
     try:
         # Create docs directory
@@ -2046,13 +2046,13 @@ def main():
         assets_dir = REPO_ROOT / '.github' / 'assets'
         if not copy_assets(assets_dir, DOCS_DIR):
             print("Failed to copy assets.")
-            return
+            return 1
         
         # Find source files
         source_files = find_source_files(REPO_ROOT, SOURCE_DIRS)
         if not source_files:
             print("No source files found.")
-            return
+            return 1
         
         # Dictionary for generated files
         generated_files = {}
@@ -2100,7 +2100,7 @@ def main():
         print("\nGenerating main index.html...")
         if not generate_index(README_PATH, INDEX_PATH, generated_files, DOCS_DIR, REPO_ROOT):
             print("Failed to generate index.html.")
-            return
+            return 1
         
         # Generate robots.txt and sitemap
         print("\nGenerating robots.txt...")
@@ -2110,6 +2110,12 @@ def main():
         generate_sitemap(DOCS_DIR, generated_files)
         
         SANITISER_STAMP.write_text(SANITISER_VERSION + "\n", encoding='utf-8')
+        # Completion token for build.sh: written only after the stamp, i.e. after a
+        # complete build, and unique to this invocation.
+        _completion_file = os.environ.get('COMPHY_DOCS_COMPLETION_FILE')
+        if _completion_file:
+            Path(_completion_file).write_text(
+                os.environ.get('COMPHY_DOCS_COMPLETION_TOKEN', ''), encoding='utf-8')
         print("\nDocumentation generation complete.")
         print(f"Output generated in: {DOCS_DIR}")
 
@@ -2137,4 +2143,5 @@ def main():
                 print(f"Warning: Could not delete temporary template file: {e}")
 
 if __name__ == "__main__":
-    main()
+    # Non-zero when the build gave up, so build.sh can fail closed.
+    raise SystemExit(main())
